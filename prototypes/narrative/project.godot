@@ -1,0 +1,13 @@
+config_version=5
+
+[application]
+config/name="Museum of Tomorrow — Narrative Prototype"
+run/main_scene="res://walkthrough.tscn"
+config/features=PackedStringArray("4.5", "GL Compatibility")
+
+[display]
+window/size/viewport_width=1100
+window/size/viewport_height=820
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
