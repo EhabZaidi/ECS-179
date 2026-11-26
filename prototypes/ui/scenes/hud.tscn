@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://go3h14i87bbv"]
 
+[ext_resource type="Script" uid="uid://crnjyrw4vamsr" path="res://scripts/hud.gd" id="1_ahhtf"]
+
 [node name="HUD" type="CanvasLayer" unique_id=1220715037]
+script = ExtResource("1_ahhtf")
 
 [node name="Control" type="Control" parent="." unique_id=573730992]
 layout_mode = 3

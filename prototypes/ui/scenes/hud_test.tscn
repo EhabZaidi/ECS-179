@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dw668o2m77wn1"]
+
+[ext_resource type="Script" uid="uid://iq7e8s2ybytm" path="res://scripts/hud_test.gd" id="1_tt3h6"]
+[ext_resource type="PackedScene" uid="uid://go3h14i87bbv" path="res://scenes/hud.tscn" id="2_lbtyl"]
+
+[node name="HUDTest" type="Node" unique_id=539959666]
+script = ExtResource("1_tt3h6")
+
+[node name="HUD" parent="." unique_id=1220715037 instance=ExtResource("2_lbtyl")]
