@@ -2,7 +2,7 @@
 
 ## Description
 
-Godot prototype for the UI and input controls of The Museum of Tomorrow. It allows us to develop and test the UI independently before integrating it into the main game.
+Godot prototype for the UI and input controls of The Museum of Tomorrow. It allows to develop and test the UI independently before integrating it into the main game.
 
 ## Implemented Features
 
@@ -13,19 +13,28 @@ Godot prototype for the UI and input controls of The Museum of Tomorrow. It allo
 - Dynamic objective updates.
 - Inventory and pause hints.
 - Screen-relative positioning using anchors.
-- Separate testing scene for input and HUD functionality.
+- Inventory interface with a darkened background.
+- Inventory opening and closing functionality.
+- Placeholder descriptions arranged using VBoxContainer.
+- Separate testing scene for input, HUD and inventory functionality.
 
 ## Controls
 
-| Action        | Input Action  | Key    |
-| ------------- | ------------- | ------ |
-| Move forward  | move_forward  | W      |
-| Move backward | move_backward | S      |
-| Move left     | move_left     | A      |
-| Move right    | move_right    | D      |
-| Interact      | interact      | E      |
-| Inventory     | inventory     | I      |
-| Pause         | pause         | Escape |
+| Action | Input Action | Key |
+|---|---|---|
+| Move forward | move_forward | W |
+| Move backward | move_backward | S |
+| Move left | move_left | A |
+| Move right | move_right | D |
+| Interact | interact | E |
+| Inventory | inventory | I |
+| Pause | pause | Escape |
+
+## Scenes
+
+- hud.tscn: Displays the main HUD.
+- inventory.tscn: Displays the inventory interface.
+- hud_test.tscn: Combines the HUD and inventory for independent testing.
 
 ## Scripts
 
@@ -37,47 +46,75 @@ Controls the HUD and contains the following functions:
 - hide_interaction_prompt(): Hides the interaction prompt.
 - update_objective(): Updates the current objective.
 
+### inventory.gd
+
+Controls the inventory interface and contains the following functions:
+
+- open_inventory(): Displays the inventory.
+- close_inventory(): Hides the inventory.
+- toggle_inventory(): Switches between opening and closing the inventory.
+
+The inventory is hidden when the scene first loads.
+
 ### hud_test.gd
 
-Tests all seven input actions and the HUD functions independently of the main game.
+Tests all seven input actions, HUD functions and inventory functionality independently of the main game.
 
 ## How to Run
 
 1. Open Godot 4.7.2.
 2. Import prototypes/ui/project.godot.
-3. Press F5 to run the normal HUD.
-4. Open scenes/hud_test.tscn and press F6 to run the testing scene.
+3. Press F5 or Run Project to display the normal HUD.
+4. Open scenes/hud_test.tscn and select Run Current Scene (F6) to test the HUD and inventory functionality.
+5. Press I to open and close the inventory.
 
 ## Testing Results - November 25
 
-| Test                       | Result |
-| -------------------------- | ------ |
-| All seven keyboard inputs  | Pass   |
-| Display interaction prompt | Pass   |
-| Change interaction prompt  | Pass   |
-| Hide interaction prompt    | Pass   |
-| Update objective           | Pass   |
-| Reset HUD                  | Pass   |
-| Single input detection     | Pass   |
-| Viewport resizing          | Pass   |
-| Debugger check             | Pass   |
+| Test | Result |
+|---|---|
+| All seven keyboard inputs | Pass |
+| Display interaction prompt | Pass |
+| Change interaction prompt | Pass |
+| Hide interaction prompt | Pass |
+| Update objective | Pass |
+| Reset HUD | Pass |
+| Single input detection | Pass |
+| Viewport resizing | Pass |
+| Debugger check | Pass |
 
-All tests were performed manually in Godot on an Apple M1 MacBook Air.
+## Testing Results - November 26
 
-The testing scene uses temporary keyboard-triggered events to test the HUD. These are not actual gameplay behaviours.
+| Test | Result |
+|---|---|
+| Inventory hidden at startup | Pass |
+| Open inventory | Pass |
+| Close inventory | Pass |
+| Single inventory input detection | Pass |
+| Repeated inventory toggling | Pass |
+| Placeholder description layout | Pass |
+| Darkened background | Pass |
+| Existing HUD and input functionality | Pass |
+| Inventory reset on restart | Pass |
+| Debugger check | Pass |
 
 ## Current Progress
 
-The basic HUD and input controls are implemented and tested. The interaction prompts and objectives can now be updated through GDScript functions. The HUD is not yet connected to the player controller or shared gameplay logic.
+The basic HUD, input controls and inventory interface are implemented and tested independently. The inventory can be opened and closed using the I key within the testing scene.
+
+The inventory currently displays three placeholder descriptions. Actual collected descriptions will be supplied by the shared gameplay logic during integration.
+
+The UI is not yet connected to the player controller or shared gameplay state.
 
 ## Next Steps
 
-- Develop inventory and description reading UI.
+- Connect the inventory to collected description data.
+- Develop the description reading interface.
 - Implement placement feedback.
-- Integrate the HUD with the player controller and game logic.
+- Develop the pause menu.
+- Implement gameplay pausing and mouse handling.
+- Integrate the UI with the player controller and game logic.
 - Continue gameplay testing.
 
 Developer: Shloak Gehani
 
-Last updated: November 25, 2026
-
+Last updated: November 26, 2026

@@ -1,7 +1,9 @@
 extends Node
 
-# Get the HUD scene so we can test its functions
+# Get the HUD scene
 @onready var hud = $HUD
+# Get the inventory scene
+@onready var inventory = $Inventory
 
 # Check for keyboard inputs every frame
 func _process(_delta):
@@ -29,9 +31,10 @@ func _process(_delta):
 		print("E - Interact")
 		hud.update_objective("Find the fire description")
 
-	# Test the inventory input
+	# Test the inventory input by opening and closing it
 	if Input.is_action_just_pressed("inventory"):
 		print("I - Inventory")
+		inventory.toggle_inventory()
 
 	# Test pause input and reset the HUD
 	if Input.is_action_just_pressed("pause"):
