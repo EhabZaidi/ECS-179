@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bf3bn0g2v4555" path="res://scenes/inventory.tscn" id="3_lbtyl"]
 
 [node name="HUDTest" type="Node" unique_id=539959666]
+process_mode = 3
 script = ExtResource("1_tt3h6")
 
 [node name="HUD" parent="." unique_id=1220715037 instance=ExtResource("2_lbtyl")]

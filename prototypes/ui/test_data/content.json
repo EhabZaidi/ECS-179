@@ -1,0 +1,24 @@
+{
+  "intro": "The closing announcement ended ten minutes ago. The front doors will not open. Somewhere beyond the galleries, a display light switches on.",
+  "cards": [
+    {
+      "id": "fire_1987",
+      "exhibit": "fire_exhibit",
+      "title": "The Great Museum Fire - 1987",
+      "text": "A devastating fire consumed the eastern gallery in 1987. The heat weakened the wall beside the locked gallery door until it collapsed, leaving a passage into the curator's gallery. The cause of the fire was never established."
+    },
+    {
+      "id": "curator_missing",
+      "exhibit": "curator_exhibit",
+      "title": "The Disappearance of the Curator",
+      "text": "The curator was last seen in a private office adjoining this gallery. The office door stood on the eastern wall. On the desk lay the key to the central archive. No record of the curator's departure was ever discovered."
+    },
+    {
+      "id": "escape_future",
+      "exhibit": "final_exhibit",
+      "title": "The Visitor Who Left",
+      "text": "The last visitor refused the museum's account. They crossed the galleries, opened the southern lobby doors, and stepped into the morning. The Collector remained inside. The visitor's place in the collection stayed empty."
+    }
+  ],
+  "ending": "Morning reaches the steps of the museum. Behind you, a display light goes dark. For the first time, the label inside says nothing about tomorrow."
+}
