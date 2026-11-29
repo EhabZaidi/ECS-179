@@ -1,92 +1,154 @@
 extends CanvasLayer
 
-# Get Control node that has the inventory UI
+# Get inventory nodes
 @onready var inventory_ui: Control = $Control
-
-# Get inventory panel and description list
 @onready var inventory_panel: Panel = $Control/InventoryPanel
 @onready var description_list: VBoxContainer = $Control/InventoryPanel/DescriptionList
-
-# Get reading panel and its contents
+# Get reading panel nodes
 @onready var reading_panel: Panel = $Control/ReadingPanel
 @onready var reading_title: Label = $Control/ReadingPanel/ReadingTitle
 @onready var reading_text: Label = $Control/ReadingPanel/ReadingText
 @onready var back_button: Button = $Control/ReadingPanel/BackButton
+# Get  selection button
+@onready var select_button: Button = $Control/InventoryPanel/SelectButton
 
-# Runs when inventory is first loaded
+# Store the highlighted and confirmed description IDs
+var pending_card_id: String = ""
+var selected_card_id: String = ""
+
+# Set up the inventory when game starts
 func _ready():
-	# Hide the inventory when the game starts
 	close_inventory()
-
-	# Connect the back button to its function
 	back_button.pressed.connect(back_to_inventory)
+	select_button.pressed.connect(select_description)
+	update_select_button()
 
-# Shows the inventory
+# Open inventory
 func open_inventory():
 	inventory_ui.visible = true
 	inventory_panel.visible = true
 	reading_panel.visible = false
 
-# Hides the inventory
+# Close inventory
 func close_inventory():
 	inventory_ui.visible = false
 	reading_panel.visible = false
 	inventory_panel.visible = true
 
-# Switches between opening and closing the inventory
+# Toggle inventory
 func toggle_inventory():
 	if inventory_ui.visible:
 		close_inventory()
 	else:
 		open_inventory()
 
-# Updates the descriptions displayed in the inventory
+# Update descriptions displayed in the inventory
 func update_inventory(collected_ids: Array[String], cards: Array):
-	# Remove the old inventory entries
+	# Clear selections if the descriptions are no longer collected
+	if !(pending_card_id in collected_ids):
+		pending_card_id = ""
+
+	if !(selected_card_id in collected_ids):
+		selected_card_id = ""
+
+	# Remove the old inventory rows
 	for child in description_list.get_children():
 		description_list.remove_child(child)
 		child.queue_free()
 
-	# Check which descriptions have been collected
+	# Group the toggles so only one can be selected at a time
+	var selection_group = ButtonGroup.new()
+	selection_group.allow_unpress = true
+
+	# Go through every description
+	# Only display descriptions the player has collected
 	for card in cards:
 		if card["id"] in collected_ids:
-			# Creates a button for the collected description
-			var button = Button.new()
-			button.text = card["title"]
-			button.custom_minimum_size = Vector2(0, 50)
-			button.add_theme_font_size_override("font_size", 22)
-			button.add_theme_stylebox_override("normal", back_button.get_theme_stylebox("normal"))
-			button.add_theme_stylebox_override("hover", back_button.get_theme_stylebox("hover"))
-			button.add_theme_stylebox_override("pressed", back_button.get_theme_stylebox("pressed"))
+			create_description_row(card, selection_group)
 
-			# Open the description when its button is pressed
-			button.pressed.connect(read_description.bind(card))
-
-			# Add the button to the description list
-			description_list.add_child(button)
-
-	# Displays a message if there are no descriptions
+	# Display a message if the inventory is empty
 	if description_list.get_child_count() == 0:
 		var empty_label = Label.new()
 		empty_label.text = "No descriptions collected"
 		empty_label.add_theme_font_size_override("font_size", 22)
 		description_list.add_child(empty_label)
+	update_select_button()
 
-# Displays the selected description
+# Create one row containing a toggle and a description button
+func create_description_row(card: Dictionary, selection_group: ButtonGroup):
+	# Create a horizontal container for both elements
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	# Create the circular selection toggle
+	# Create a visible selection button
+	var toggle = Button.new()
+	toggle.text = "Pick"
+	toggle.custom_minimum_size = Vector2(90, 50)
+	toggle.toggle_mode = true
+	toggle.button_group = selection_group
+	toggle.add_theme_font_size_override("font_size", 18)	# Restore the previously highlighted description
+	toggle.button_pressed = card["id"] == pending_card_id
+	# Remember the description when its toggle is clicked
+	toggle.toggled.connect(toggle_description.bind(card["id"]))
+	# Create the button used to read the description
+	var button = Button.new()
+	button.text = card["title"]
+	button.custom_minimum_size = Vector2(0, 50)
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.add_theme_font_size_override("font_size", 22)
+	# Copy the appearance of our existing BackButton
+	button.add_theme_stylebox_override("normal", back_button.get_theme_stylebox("normal"))
+	button.add_theme_stylebox_override("hover", back_button.get_theme_stylebox("hover"))
+	button.add_theme_stylebox_override("pressed", back_button.get_theme_stylebox("pressed"))
+	# Open the reading panel when the title is clicked
+	button.pressed.connect(read_description.bind(card))
+	# Add the toggle and button to the horizontal row
+	row.add_child(toggle)
+	row.add_child(button)
+	# Add the completed row to the inventory list
+	description_list.add_child(row)
+
+# Remember which description is highlighted
+func toggle_description(pressed: bool, card_id: String):
+	if pressed:
+		pending_card_id = card_id
+	elif pending_card_id == card_id:
+		pending_card_id = ""
+	update_select_button()
+
+# Update selection button text
+func update_select_button():
+	# Disable the button if no description is highlighted
+	select_button.disabled = pending_card_id == ""
+	# Show whether highlighted description is confirmed
+	if pending_card_id != "" && pending_card_id == selected_card_id:
+		select_button.text = "Selected for Placement"
+	else:
+		select_button.text = "Select to Place Exhibit"
+
+# Confirm the highlighted description for placement
+func select_description():
+	if pending_card_id != "":
+		selected_card_id = pending_card_id
+		update_select_button()
+		print("Selected description: ", selected_card_id)
+
+# Return confirmed description ID for exhibit placement
+func get_selected_card_id():
+	return selected_card_id
+
+# Display the description's contents
 func read_description(card: Dictionary):
-	# Update the title and description text
 	reading_title.text = card["title"]
 	reading_text.text = card["text"]
-
-	# Hide inventory panel and show reading panel
 	inventory_panel.visible = false
 	reading_panel.visible = true
 
-# Returns the player to the inventory
+# Return to the inventory from the reading panel
 func back_to_inventory():
 	reading_panel.visible = false
 	inventory_panel.visible = true
 
-# Checks whether the inventory interface is open
+# Check whether the inventory is open
 func is_inventory_open():
 	return inventory_ui.visible

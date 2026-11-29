@@ -1,171 +1,463 @@
-# Museum of Tomorrow - UI Prototype
+# The Museum of Tomorrow - UI Prototype
 
-## Description
+## Overview
 
-Godot prototype for the UI and input controls of The Museum of Tomorrow. It allows the team to develop and test the UI independently before integrating it into the main game.
+This is the independent UI and input testing prototype for The Museum of Tomorrow. The purpose of this prototype is to develop and test the game's HUD, inventory, description reading, description selection, interaction feedback and menu interfaces before integrating them into the main game.
 
-## Implemented Features
+## Responsibilities
 
-- Input Map for keyboard controls.
-- HUD using CanvasLayer and Control nodes.
-- Centered crosshair.
+- HUD development
+- Input configuration and testing
+- Inventory interface
+- Description reading and selection
+- Collection and placement feedback
+- Objective display
+- Pause and resume functionality
+- Capture and retry screens
+- Ending and restart screens
+- Gameplay and UI testing
+- Integration with the main game
+
+## Running the Prototype
+
+1. Open Godot.
+2. Import the project.godot file located in prototypes/ui.
+3. Open scenes/hud_test.tscn.
+4. Run the current scene using F6 or Run Current Scene.
+
+Running the project normally using F5 only displays the HUD scene. The hud_test scene is required to test the complete UI functionality.
+
+## Input Controls
+
+| Key | Action |
+| --- | --- |
+| W | Move forward |
+| A | Move left |
+| S | Move backward |
+| D | Move right |
+| E | Interact |
+| I | Open or close inventory |
+| Esc | Pause |
+
+These are the intended gameplay controls. Movement and interaction with actual 3D objects will be handled by the main game.
+
+## Test Controls
+
+The following controls are used in hud_test.tscn to simulate gameplay interactions.
+
+| Key | Test Action |
+| --- | --- |
+| W | Approach the curator exhibit |
+| A | Approach the fire description |
+| S | Move away from the current object |
+| D | Approach the fire exhibit |
+| Q | Approach the curator description |
+| E | Collect or place a description |
+| I | Open or close inventory |
+| Esc | Clear interaction prompt and feedback |
+
+Q is a testing-only input and is not intended as a final gameplay control.
+
+## Project Structure
+
+### Scenes
+
+- scenes/hud.tscn
+  - Main gameplay HUD.
+  - Crosshair, interaction prompt and objective.
+  - Inventory and pause hints.
+  - Feedback label and timer.
+
+- scenes/inventory.tscn
+  - Inventory interface.
+  - Dynamic description list.
+  - Description reading panel.
+  - Description selection buttons.
+  - Back to Inventory button.
+
+- scenes/hud_test.tscn
+  - Independent testing scene.
+  - Contains instances of the HUD and inventory.
+  - Tests inputs, inventory, puzzle interactions and feedback.
+
+### Scripts
+
+- scripts/hud.gd
+  - Displays and hides interaction prompts.
+  - Updates the current objective.
+  - Displays successful and unsuccessful feedback.
+  - Hides feedback after the timer finishes.
+
+- scripts/inventory.gd
+  - Opens and closes the inventory.
+  - Dynamically displays collected descriptions.
+  - Creates description rows and selection buttons.
+  - Displays the contents of descriptions.
+  - Stores the highlighted and confirmed description IDs.
+  - Returns the selected description ID for placement.
+
+- scripts/hud_test.gd
+  - Tests keyboard inputs.
+  - Simulates approaching descriptions and exhibits.
+  - Handles inventory pausing and mouse visibility.
+  - Connects the UI to the test puzzle state.
+  - Tests description collection and placement.
+  - Updates the inventory and objective when the puzzle state changes.
+
+### Test Data
+
+- test_data/content.json
+  - Contains description IDs, titles and narrative text.
+  - Used Pritul's narrative prototype.
+  - The fire description title uses a regular hyphen in this test copy.
+  - Used to dynamically generate the inventory.
+
+- test_data/puzzle_state.gd
+  - Used Pritul's narrative prototype.
+  - Provides collection, placement and progression logic.
+  - Used for testing the UI against existing puzzle logic.
+  - Not intended to be a separate production gameplay system.
+
+## Development Progress
+
+### Day 1 - November 24
+
+Initial HUD and Input Controls
+
+- Created the independent Godot UI prototype.
+- Created the main HUD scene.
+- Added a crosshair.
+- Added an interaction prompt.
+- Added an objective label.
+- Added inventory and pause control hints.
+- Configured keyboard input actions.
+- Created the UI development branch.
+
+### Day 2 - November 25
+
+Dynamic HUD and Input Testing
+
+- Created the HUD testing scene.
+- Implemented dynamic interaction prompts.
+- Implemented functions to show and hide prompts.
+- Implemented dynamic objective updates.
+- Tested movement and interaction inputs.
+- Verified HUD functionality independently of the main game.
+
+### Day 3 - November 26
+
+Inventory Interface
+
+- Created the inventory scene.
+- Added the inventory background and panel.
+- Created the description list.
+- Implemented inventory opening and closing.
+- Implemented inventory toggling using I.
+- Connected the inventory to the HUD testing scene.
+- Tested inventory visibility and input functionality.
+
+### Day 4 - November 27
+
+Dynamic Inventory and Description Reading
+
+- Loaded description data from content.json.
+- Dynamically generated buttons for collected descriptions.
+- Added an empty inventory message.
+- Created the description reading panel.
+- Displayed description titles and full narrative text.
+- Implemented the Back to Inventory button.
+- Styled description buttons.
+- Implemented gameplay pausing while the inventory is open.
+- Implemented mouse visibility and restoration.
+- Prevented gameplay inputs while reading descriptions.
+- Tested inventory navigation and description reading.
+
+### Day 5 - November 28
+
+Collection, Selection and Placement Feedback
+
+- Added the FeedbackLabel to the HUD.
+- Added the FeedbackTimer.
+- Implemented green feedback for successful interactions.
+- Implemented red feedback for unsuccessful interactions.
+- Implemented automatic feedback removal after 5 seconds.
+- Configured the timer to restart when new feedback appears.
+- Connected the UI to Pritul's existing puzzle state.
+- Replaced hardcoded interaction outcomes with puzzle state results.
+- Implemented dynamic inventory updates after collection.
+- Implemented dynamic objective updates after successful placement.
+- Added Pick buttons beside collected descriptions.
+- Implemented single-description highlighting using ButtonGroup.
+- Added the Select to Place Exhibit button.
+- Separated reading from description selection.
+- Implemented confirmed description selection.
+- Connected selected descriptions to exhibit placement.
+- Tested switching between multiple descriptions.
+- Tested correct and incorrect description placements.
+- Verified that descriptions remain in the inventory after placement.
+
+## HUD Functionality
+
+The HUD provides the player with information during gameplay.
+
+### Crosshair
+
+Displays the center of the player's view to assist with interactions.
+
+### Interaction Prompt
+
+Displays the available interaction when the player approaches an interactive object.
+
+Examples:
+
+- [E] Inspect Exhibit
+- [E] Collect Description
+- [E] Place Description
+
+### Objective
+
+Displays the player's current objective.
+
+The testing scene retrieves the objective directly from the puzzle state and updates it whenever the state changes.
+
+### Feedback
+
+Displays the result of a player's interaction.
+
+Successful feedback is displayed in green.
+
+Unsuccessful feedback is displayed in red.
+
+Examples:
+
+- Description collected.
+- Exhibit rewritten.
+- You already have this description.
+- This description belongs to a different exhibit.
+- Select a description from your inventory first.
+- The fire exhibit has already been rewritten.
+
+Feedback automatically disappears after 5 seconds. Displaying a new message restarts the timer.
+
+## Inventory Functionality
+
+The inventory displays descriptions that the player has collected.
+
+The inventory is initially empty and updates whenever a description is collected.
+
+### Reading a Description
+
+1. Press I to open the inventory.
+2. Click the title of a collected description.
+3. Read the description in the reading panel.
+4. Click Back to Inventory to return to the inventory list.
+
+Reading a description does not select it for placement.
+
+### Selecting a Description
+
+1. Press I to open the inventory.
+2. Click Pick beside the desired description.
+3. Click Select to Place Exhibit to confirm the selection.
+4. Press I to return to gameplay.
+
+Only one description can be highlighted at a time.
+
+Highlighting another description does not change the confirmed description until the selection button is pressed.
+
+The confirmed description remains selected when the inventory is closed and reopened.
+
+### Placing a Description
+
+1. Confirm a description in the inventory.
+2. Close the inventory.
+3. Approach an exhibit.
+4. Press E to attempt placement.
+5. Receive successful or unsuccessful feedback.
+
+The player can select different descriptions and attempt different combinations.
+
+The puzzle state determines whether the selected description matches the exhibit.
+
+Descriptions are not removed from the inventory after successful placement.
+
+## Description Data
+
+| Description | Card ID | Matching Exhibit |
+| --- | --- | --- |
+| The Great Museum Fire - 1987 | fire_1987 | fire_exhibit |
+| The Disappearance of the Curator | curator_missing | curator_exhibit |
+| The Visitor Who Left | escape_future | final_exhibit |
+
+All three descriptions are included in the narrative data.
+
+The current UI interaction tests cover the fire and curator descriptions and their corresponding exhibits. The final archive puzzle will be tested during later integration.
+
+## Gameplay Pausing
+
+When the inventory is opened:
+
+- Gameplay is paused.
+- The mouse cursor becomes visible.
+- Gameplay inputs are blocked by the testing script.
+- Inventory buttons remain interactive.
+- Descriptions can be read and selected.
+
+When the inventory is closed:
+
+- Gameplay resumes.
+- The previous mouse mode is restored.
+- Gameplay inputs become available again.
+
+The testing scene uses Always process mode so that UI inputs remain available while gameplay is paused.
+
+Actual player movement and mouse capture will need to be tested after integration.
+
+## Integration Functions
+
+### HUD
+
+- show_interaction_prompt(prompt)
+- hide_interaction_prompt()
+- update_objective(objective)
+- show_feedback(message, success)
+- hide_feedback()
+
+### Inventory
+
+- open_inventory()
+- close_inventory()
+- toggle_inventory()
+- update_inventory(collected_ids, cards)
+- create_description_row(card, selection_group)
+- toggle_description(pressed, card_id)
+- update_select_button()
+- select_description()
+- get_selected_card_id()
+- read_description(card)
+- back_to_inventory()
+- is_inventory_open()
+
+The get_selected_card_id() function provides the confirmed description ID to the gameplay interaction system.
+
+The HUD and inventory do not perform puzzle validation themselves. They display information provided by the gameplay system.
+
+## Testing Completed
+
+### HUD Testing
+
+- HUD visibility.
+- Crosshair visibility.
 - Dynamic interaction prompts.
+- Interaction prompt removal.
 - Dynamic objective updates.
-- Inventory and pause hints.
-- Screen-relative positioning using anchors.
-- Inventory opening and closing functionality.
-- Dynamic inventory contents based on collected description IDs.
-- Empty inventory handling.
-- Narrative content loaded from JSON.
-- Description selection and reading interface.
-- Back to Inventory button.
-- Consistent button borders, hover and pressed styles.
-- Prototype gameplay pause and resume functionality.
-- Mouse mode saving and restoration.
-- Gameplay input blocking while inventory or reading interface is open.
-- Separate testing scene for independent UI testing.
+- Keyboard input responses.
 
-## Controls
+### Inventory Testing
 
-| Action | Input Action | Key |
-|---|---|---|
-| Move forward | move_forward | W |
-| Move backward | move_backward | S |
-| Move left | move_left | A |
-| Move right | move_right | D |
-| Interact | interact | E |
-| Inventory | inventory | I |
-| Pause | pause | Escape |
-| Select description | Button press | Left mouse click |
+- Opening and closing inventory.
+- Empty inventory message.
+- Dynamic description generation.
+- Description reading.
+- Back to Inventory functionality.
+- Gameplay input blocking while inventory is open.
+- Multiple descriptions displayed simultaneously.
 
-## Scenes
+### Selection Testing
 
-- hud.tscn: Displays the main HUD.
-- inventory.tscn: Contains the inventory and description reading interfaces.
-- hud_test.tscn: Combines the HUD and inventory for independent testing.
+- Selection button disabled when nothing is highlighted.
+- Pick button functionality.
+- Single-description highlighting.
+- Confirming a description for placement.
+- Switching between descriptions.
+- Retrieving the confirmed description ID.
+- Retaining collected descriptions after placement.
 
-## Scripts
+### Collection and Placement Testing
 
-### hud.gd
+- Successful description collection.
+- Duplicate description collection.
+- Placement without a selected description.
+- Correct description placement.
+- Incorrect description placement.
+- Repeated exhibit placement.
+- Dynamic objective progression.
+- Inventory retention after successful placement.
+- Green and red feedback messages.
+- Automatic feedback removal.
 
-Controls the HUD and contains the following functions:
+These tests were performed manually using hud_test.tscn.
 
-- show_interaction_prompt(): Updates and displays the interaction prompt.
-- hide_interaction_prompt(): Hides the interaction prompt.
-- update_objective(): Updates the current objective.
+## Integration Notes
 
-### inventory.gd
+- The UI prototype is currently independent of the main game.
+- Pritul's puzzle state is reused for testing.
+- No separate puzzle validation system has been created.
+- The main gameplay system should remain responsible for progression and puzzle validation.
+- The inventory should receive collected description IDs from the shared gameplay state.
+- Objectives should be retrieved from the shared gameplay state.
+- The interaction system should retrieve the selected description using get_selected_card_id().
+- Feedback should be displayed using show_feedback().
+- Manual description selection is a proposed mechanic requiring team approval.
+- The Q input is used only for prototype testing.
+- Actual 3D movement, proximity checks and exhibit interactions remain pending.
+- Pause and inventory functionality must be coordinated during integration to prevent conflicting pause states.
+- The prototype has been developed using Godot 4.7.2. The final shared Godot version must be confirmed with the team.
 
-Controls the inventory and reading interfaces and contains the following functions:
+## Remaining Development
 
-- open_inventory(): Displays the inventory.
-- close_inventory(): Hides the inventory and resets the panel visibility.
-- toggle_inventory(): Switches between opening and closing the inventory.
-- update_inventory(): Displays descriptions matching the collected card IDs.
-- read_description(): Displays the selected description's title and narrative text.
-- back_to_inventory(): Returns from the reading interface to the inventory.
-- is_inventory_open(): Checks whether the inventory interface is open.
+### Day 6 - November 29
 
-The inventory UI does not store permanent gameplay progression. Collected description IDs and narrative content are supplied externally.
+Pause Menu
 
-### hud_test.gd
+- Create the pause menu interface.
+- Implement resume functionality.
+- Implement restart functionality.
+- Implement quit functionality.
+- Manage mouse visibility.
+- Prevent conflicts between the pause menu and inventory.
 
-Tests all seven input actions, HUD functions, dynamic inventory contents and description reading functionality.
+### Day 7 - November 30
 
-It also handles scene-tree pausing, mouse mode restoration and gameplay test input blocking while the inventory is open.
+Capture and Ending Screens
 
-## Narrative Content
+- Create the capture screen.
+- Implement retry checkpoint functionality.
+- Implement restart functionality.
+- Create the ending screen.
+- Connect screens to gameplay state where available.
+- Test screen transitions.
 
-The narrative content is based on Pritul's narrative prototype and is stored locally in test_data/content.json for independent testing.
+### Day 8 - December 1
 
-| Card ID | Description |
-|---|---|
-| fire_1987 | The Great Museum Fire - 1987 |
-| curator_missing | The Disappearance of the Curator |
-| escape_future | The Visitor Who Left |
+Final Integration and Handoff
 
-The original card IDs and narrative descriptions are preserved. The fire description title uses a regular hyphen instead of an em dash in this testing copy.
+- Integrate completed UI features with the main game where available.
+- Verify input and interaction compatibility.
+- Test the complete gameplay and UI workflow where possible.
+- Fix remaining UI issues.
+- Document integration interfaces.
+- Hand off remaining integration dependencies.
+- Commit and push final development changes.
 
-The final game should use the team's shared narrative content and gameplay state.
+## Final Testing
 
-## How to Run
+December 4 to 6
 
-1. Open Godot 4.7.2.
-2. Import prototypes/ui/project.godot.
-3. Press F5 or Run Project to display the normal HUD.
-4. Open scenes/hud_test.tscn and select Run Current Scene (F6) to test all UI functionality.
-5. Press I to open the inventory.
-6. Click a description to read it.
-7. Click Back to Inventory to return to the description list.
-8. Press I to close the interface and resume gameplay.
+- Test the integrated game.
+- Check UI and input functionality.
+- Verify exported build functionality.
+- Report and fix remaining UI issues where possible.
+- Assist with final submission verification.
 
-## Testing Results - November 25
+## Current Status
 
-| Test | Result |
-|---|---|
-| All seven keyboard inputs | Pass |
-| Display interaction prompt | Pass |
-| Change interaction prompt | Pass |
-| Hide interaction prompt | Pass |
-| Update objective | Pass |
-| Reset HUD | Pass |
-| Single input detection | Pass |
-| Viewport resizing | Pass |
-| Debugger check | Pass |
+Day 5 development completed.
 
-## Testing Results - November 26
+The HUD, inventory, description reading, manual selection, collection feedback, placement feedback and dynamic objective updates are functional within the independent testing prototype.
 
-| Test | Result |
-|---|---|
-| Inventory hidden at startup | Pass |
-| Open inventory | Pass |
-| Close inventory | Pass |
-| Single inventory input detection | Pass |
-| Repeated inventory toggling | Pass |
-| Placeholder description layout | Pass |
-| Darkened background | Pass |
-| Existing HUD and input functionality | Pass |
-| Inventory reset on restart | Pass |
-| Debugger check | Pass |
+Pause menu, capture screen, ending screen and production gameplay integration remain pending.
 
-## Testing Results - November 27
+## Development Branch
 
-| Test | Result |
-|---|---|
-| Dynamic inventory contents | Pass |
-| Empty inventory | Pass |
-| Multiple descriptions | Pass |
-| Correct description selection | Pass |
-| Narrative text wrapping | Pass |
-| Back to Inventory button | Pass |
-| Button borders and interaction styles | Pass |
-| Close inventory while reading | Pass |
-| Reopen inventory after reading | Pass |
-| Gameplay test input blocking | Pass |
-| Resume gameplay test inputs | Pass |
-| Debugger check | Pass |
-
-
-## Current Progress
-
-The basic HUD, input controls, dynamic inventory and description reading interfaces are implemented and tested independently.
-
-The inventory displays descriptions based on supplied card IDs. Players can select a description, read its narrative text and return to the inventory.
-
-Scene-tree pausing and mouse mode management are implemented in the testing script. Actual player movement, Collector freezing and captured mouse restoration still require integration testing.
-
-The UI is not yet connected to the shared gameplay state or player controller.
-
-## Next Steps
-
-- Implement placement feedback for correct and incorrect descriptions.
-- Connect inventory updates to shared gameplay state.
-- Connect objectives to shared puzzle progression.
-- Develop the pause menu.
-- Develop the capture and retry interface.
-- Develop the ending and restart interface.
-- Integrate UI components into the main game.
-- Test gameplay pausing and mouse restoration in the assembled game.
-- Continue gameplay and exported build testing.
-
-Developer: Shloak Gehani
+Shloak/ui-input

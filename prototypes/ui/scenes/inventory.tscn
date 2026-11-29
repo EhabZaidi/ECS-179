@@ -86,7 +86,7 @@ layout_mode = 0
 offset_left = 30.0
 offset_top = 80.0
 offset_right = 570.0
-offset_bottom = 340.0
+offset_bottom = 270.0
 theme_override_constants/separation = 10
 
 [node name="CloseHint" type="Label" parent="Control/InventoryPanel" unique_id=618557662]
@@ -99,7 +99,20 @@ text = "[I] Close Inventory"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="SelectButton" type="Button" parent="Control/InventoryPanel" unique_id=1748057243]
+layout_mode = 0
+offset_left = 155.0
+offset_top = 285.0
+offset_right = 445.0
+offset_bottom = 335.0
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_lbtyl")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hj2ta")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qw0r6")
+text = "Select to Place Exhibit"
+
 [node name="ReadingPanel" type="Panel" parent="Control" unique_id=1315164023]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
