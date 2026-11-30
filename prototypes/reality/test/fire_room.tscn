@@ -1,6 +1,37 @@
 [gd_scene format=3 uid="uid://e0om513txfv4"]
 
 [ext_resource type="Script" uid="uid://drxqc3ucjheaq" path="res://test/fire_room.gd" id="1_18eie"]
+[ext_resource type="Script" uid="uid://bk2vdfy7y3pqh" path="res://systems/exhibit.gd" id="2_5np1k"]
+[ext_resource type="Script" uid="uid://ccatw8cqn8a54" path="res://systems/description_pickup.gd" id="3_6fca1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5sdx4"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_vpa8i"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aoa2j"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_aiho1"]
 
 [node name="FireRoom" type="Node3D" unique_id=1267501426]
 script = ExtResource("1_18eie")
+
+[node name="FireExhibit" type="StaticBody3D" parent="." unique_id=965179393]
+script = ExtResource("2_5np1k")
+metadata/_custom_type_script = "uid://bk2vdfy7y3pqh"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FireExhibit" unique_id=827138005]
+shape = SubResource("BoxShape3D_5sdx4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FireExhibit" unique_id=507022843]
+mesh = SubResource("BoxMesh_vpa8i")
+
+[node name="FirePickup" type="StaticBody3D" parent="." unique_id=1235044839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+script = ExtResource("3_6fca1")
+metadata/_custom_type_script = "uid://ccatw8cqn8a54"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FirePickup" unique_id=2120719394]
+shape = SubResource("BoxShape3D_aoa2j")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FirePickup" unique_id=1820207052]
+mesh = SubResource("BoxMesh_aiho1")
