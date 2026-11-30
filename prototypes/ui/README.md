@@ -20,10 +20,10 @@ This is the independent UI and input testing prototype for The Museum of Tomorro
 
 ## Running the Prototype
 
-1. Open Godot.
-2. Import the project.godot file located in prototypes/ui.
-3. Open scenes/hud_test.tscn.
-4. Run the current scene using F6 or Run Current Scene.
+1. Open Godot
+2. Import the project.godot file located in prototypes/ui
+3. Open scenes/hud_test.tscn
+4. Run the current scene using F6 or Run Current Scene
 
 Running the project normally using F5 only displays the HUD scene. The hud_test scene is required to test the complete UI functionality.
 
@@ -37,7 +37,7 @@ Running the project normally using F5 only displays the HUD scene. The hud_test 
 | D | Move right |
 | E | Interact |
 | I | Open or close inventory |
-| Esc | Pause |
+| Esc | Pause or resume |
 
 These are the intended gameplay controls. Movement and interaction with actual 3D objects will be handled by the main game.
 
@@ -54,7 +54,7 @@ The following controls are used in hud_test.tscn to simulate gameplay interactio
 | Q | Approach the curator description |
 | E | Collect or place a description |
 | I | Open or close inventory |
-| Esc | Clear interaction prompt and feedback |
+| Esc | Open pause menu, resume gameplay or close inventory |
 
 Q is a testing-only input and is not intended as a final gameplay control.
 
@@ -75,10 +75,19 @@ Q is a testing-only input and is not intended as a final gameplay control.
   - Description selection buttons.
   - Back to Inventory button.
 
+- scenes/pause_menu.tscn
+  - Pause menu interface
+  - Full screen black background
+  - Centered pause panel
+  - Resume, Restart and Quit Game buttons
+  - Escape key resume hint
+  - Uses Always process mode
+
 - scenes/hud_test.tscn
   - Independent testing scene.
-  - Contains instances of the HUD and inventory.
+  - Contains instances of the HUD, inventory and pause menu.
   - Tests inputs, inventory, puzzle interactions and feedback.
+  - Tests gameplay pausing, restarting and quitting
 
 ### Scripts
 
@@ -93,28 +102,38 @@ Q is a testing-only input and is not intended as a final gameplay control.
   - Dynamically displays collected descriptions.
   - Creates description rows and selection buttons.
   - Displays the contents of descriptions.
-  - Stores the highlighted and confirmed description IDs.
+  - Stores highlighted and confirmed description IDs.
   - Returns the selected description ID for placement.
+
+- scripts/pause_menu.gd
+  - Opens and closes the pause menu.
+  - Connects the menu buttons to their functions.
+  - Emits signals for resume, restart and quit requests.
+  - Keeps the menu interface independent of gameplay logic.
 
 - scripts/hud_test.gd
   - Tests keyboard inputs.
   - Simulates approaching descriptions and exhibits.
-  - Handles inventory pausing and mouse visibility.
+  - Handles inventory and pause menu functionality.
+  - Manages gameplay pausing and mouse visibility.
+  - Prevents conflicts between menus.
   - Connects the UI to the test puzzle state.
   - Tests description collection and placement.
-  - Updates the inventory and objective when the puzzle state changes.
+  - Updates the inventory and objective when puzzle state changes.
+  - Handles restart and quit requests.
 
 ### Test Data
 
 - test_data/content.json
   - Contains description IDs, titles and narrative text.
-  - Used Pritul's narrative prototype.
+  - Uses Pritul's narrative prototype.
   - The fire description title uses a regular hyphen in this test copy.
   - Used to dynamically generate the inventory.
 
 - test_data/puzzle_state.gd
-  - Used Pritul's narrative prototype.
+  - Uses Pritul's narrative prototype.
   - Provides collection, placement and progression logic.
+  - Provides existing restart and retry functionality
   - Used for testing the UI against existing puzzle logic.
   - Not intended to be a separate production gameplay system.
 
@@ -167,7 +186,7 @@ Dynamic Inventory and Description Reading
 - Displayed description titles and full narrative text.
 - Implemented the Back to Inventory button.
 - Styled description buttons.
-- Implemented gameplay pausing while the inventory is open.
+- Implemented gameplay pausing while inventory is open.
 - Implemented mouse visibility and restoration.
 - Prevented gameplay inputs while reading descriptions.
 - Tested inventory navigation and description reading.
@@ -194,15 +213,44 @@ Collection, Selection and Placement Feedback
 - Connected selected descriptions to exhibit placement.
 - Tested switching between multiple descriptions.
 - Tested correct and incorrect description placements.
-- Verified that descriptions remain in the inventory after placement.
+- Verified that descriptions remain in inventory after placement.
+
+### Day 6 - November 29
+
+Pause Menu, Resume, Restart and Quit
+
+- Created the pause menu scene.
+- Added a full-screen black background and centered panel.
+- Added the Game Paused title.
+- Added Resume, Restart and Quit Game buttons.
+- Added the Escape key resume hint.
+- Configured the pause menu to use CanvasLayer 3.
+- Configured Always process mode for the pause menu.
+- Created the pause_menu.gd script.
+- Implemented pause menu visibility functions.
+- Implemented custom signals for menu requests.
+- Instantiated the pause menu inside hud_test.tscn.
+- Connected pause menu signals to hud_test.gd.
+- Implemented opening the pause menu using Escape.
+- Implemented resuming using Escape or the Resume button.
+- Implemented restarting using Pritul's existing puzzle state.
+- Implemented quitting the running game.
+- Implemented mouse visibility and restoration for the pause menu.
+- Separated inventory opening and closing into functions.
+- Prevented inventory and pause menu conflicts.
+- Prevented gameplay inputs while the pause menu is open.
+- Implemented closing inventory using Escape.
+- Verified that resuming retains puzzle progress.
+- Verified that restarting resets inventory and objectives.
+- Completed manual pause menu functionality testing.
 
 ## HUD Functionality
 
-The HUD provides the player with information during gameplay.
+The HUD provides the player with information during gameplay
 
 ### Crosshair
 
-Displays the center of the player's view to assist with interactions.
+Displays the center of the player's view to assist with interactions
 
 ### Interaction Prompt
 
@@ -223,10 +271,8 @@ The testing scene retrieves the objective directly from the puzzle state and upd
 ### Feedback
 
 Displays the result of a player's interaction.
-
-Successful feedback is displayed in green.
-
-Unsuccessful feedback is displayed in red.
+Successful feedback is displayed in green
+Unsuccessful feedback is displayed in red
 
 Examples:
 
@@ -238,6 +284,8 @@ Examples:
 - The fire exhibit has already been rewritten.
 
 Feedback automatically disappears after 5 seconds. Displaying a new message restarts the timer.
+
+Opening the pause menu clears any currently displayed feedback
 
 ## Inventory Functionality
 
@@ -279,7 +327,7 @@ The player can select different descriptions and attempt different combinations.
 
 The puzzle state determines whether the selected description matches the exhibit.
 
-Descriptions are not removed from the inventory after successful placement.
+Descriptions are not removed from inventory after successful placement.
 
 ## Description Data
 
@@ -291,27 +339,102 @@ Descriptions are not removed from the inventory after successful placement.
 
 All three descriptions are included in the narrative data.
 
-The current UI interaction tests cover the fire and curator descriptions and their corresponding exhibits. The final archive puzzle will be tested during later integration.
+The current UI interaction tests cover the fire and curator descriptions and their corresponding exhibits. The final archive puzzle will be tested during later development and integration.
 
-## Gameplay Pausing
+## Pause Menu Functionality
 
-When the inventory is opened:
+The pause menu allows the player to temporarily stop gameplay, resume gameplay, restart the game or quit.
+
+The pause menu is hidden when the game starts.
+
+### Opening the Pause Menu
+
+Press Escape during normal gameplay.
+
+When the pause menu opens:
 
 - Gameplay is paused.
+- The pause menu becomes visible.
 - The mouse cursor becomes visible.
-- Gameplay inputs are blocked by the testing script.
-- Inventory buttons remain interactive.
-- Descriptions can be read and selected.
+- Existing HUD feedback is cleared.
+- Movement and interaction inputs are blocked.
+- Inventory opening is blocked.
+- Pause menu buttons remain interactive.
 
-When the inventory is closed:
+### Resume
+
+The player can resume gameplay by:
+
+- Clicking the Resume button.
+- Pressing Escape again.
+
+When gameplay resumes:
+
+- The pause menu closes.
+- Gameplay is unpaused.
+- The previous mouse mode is restored.
+- Gameplay inputs become available.
+- Existing puzzle progression is retained.
+- Collected descriptions and selection are retained.
+
+### Restart
+
+Clicking Restart calls the existing restart() function from Pritul's puzzle state.
+
+Restarting:
+
+- Clears collected descriptions.
+- Clears highlighted and confirmed description selections.
+- Resets puzzle progression.
+- Resets the current objective.
+- Clears the current interaction target.
+- Hides interaction prompts and feedback.
+- Closes the inventory and pause menu.
+- Resumes gameplay.
+
+The existing puzzle state's changed signal automatically updates the HUD and inventory.
+
+Actual player positioning, world restoration and Collector reset will need to be handled by the main gameplay system.
+
+### Quit Game
+
+Clicking Quit Game calls get_tree().quit().
+
+This closes the running game without closing the Godot editor.
+
+Restart and Quit currently perform their actions immediately without confirmation dialogs.
+
+## Gameplay Pausing and Menu Management
+
+Both the inventory and pause menu use scene-tree pausing.
+
+When either interface is opened:
+
+- The current mouse mode is saved.
+- Gameplay is paused.
+- The mouse cursor becomes visible.
+- Gameplay inputs are blocked by the testing script
+
+When the interface is closed:
 
 - Gameplay resumes.
 - The previous mouse mode is restored.
-- Gameplay inputs become available again.
+
+### Menu Input Behaviour
+
+| Current State | Escape | I | Gameplay Inputs |
+| --- | --- | --- | --- |
+| Normal gameplay | Open pause menu | Open inventory | Enabled |
+| Inventory open | Close inventory | Close inventory | Blocked |
+| Pause menu open | Resume gameplay | Ignored | Blocked |
+
+The inventory and pause menu cannot be opened simultaneously through the current input handling.
 
 The testing scene uses Always process mode so that UI inputs remain available while gameplay is paused.
 
-Actual player movement and mouse capture will need to be tested after integration.
+The pause menu also uses Always process mode.
+
+Actual player movement, Collector behaviour and captured mouse restoration still require integration testing.
 
 ## Integration Functions
 
@@ -341,6 +464,40 @@ Actual player movement and mouse capture will need to be tested after integratio
 The get_selected_card_id() function provides the confirmed description ID to the gameplay interaction system.
 
 The HUD and inventory do not perform puzzle validation themselves. They display information provided by the gameplay system.
+
+### Pause Menu
+
+- open_pause_menu()
+- close_pause_menu()
+- is_pause_menu_open()
+- resume_game()
+- restart_game()
+- quit_game()
+
+### Pause Menu Signals
+
+- resume_requested
+- restart_requested
+- quit_requested
+
+The pause menu emits signals instead of directly modifying puzzle progression or controlling the main gameplay system.
+
+The gameplay controller is responsible for responding to these signals.
+
+### Testing Controller
+
+- open_inventory()
+- close_inventory()
+- pause_game()
+- resume_game()
+- restart_game()
+- quit_game()
+- update_ui()
+- interact_with_target()
+- collect_description(card_id)
+- place_description(exhibit_id)
+
+The testing controller works the UI scenes and the existing puzzle state
 
 ## Testing Completed
 
@@ -386,7 +543,26 @@ The HUD and inventory do not perform puzzle validation themselves. They display 
 - Green and red feedback messages.
 - Automatic feedback removal.
 
-These tests were performed manually using hud_test.tscn.
+### Pause Menu Testing - November 29
+
+| Test | Result |
+| --- | --- |
+| Escape opens pause menu | Pass |
+| Gameplay inputs blocked while paused | Pass |
+| Inventory input blocked while paused | Pass |
+| Resume button resumes gameplay | Pass |
+| Repeated Escape opening and closing | Pass |
+| Escape closes inventory | Pass |
+| Description collection and selection | Pass |
+| Progress retained after pausing and resuming | Pass |
+| Inventory and objective reset after restart | Pass |
+| Gameplay inputs restored after restart | Pass |
+| Runtime error and warning check | Pass |
+| Quit Game closes running game | Pass |
+
+All 12 Day 6 functional tests passed during manual testing.
+
+These tests were performed using hud_test.tscn in the independent UI prototype.
 
 ## Integration Notes
 
@@ -401,21 +577,13 @@ These tests were performed manually using hud_test.tscn.
 - Manual description selection is a proposed mechanic requiring team approval.
 - The Q input is used only for prototype testing.
 - Actual 3D movement, proximity checks and exhibit interactions remain pending.
-- Pause and inventory functionality must be coordinated during integration to prevent conflicting pause states.
+- Pause menu signals should be connected to the main gameplay controller.
+- Actual player respawning and world reset should be handled by the main gameplay system.
+- Inventory, pause menu and future capture and ending screens must have coordinated input and pause handling.
+- Final visual styling should be coordinated with the team.
 - The prototype has been developed using Godot 4.7.2. The final shared Godot version must be confirmed with the team.
 
 ## Remaining Development
-
-### Day 6 - November 29
-
-Pause Menu
-
-- Create the pause menu interface.
-- Implement resume functionality.
-- Implement restart functionality.
-- Implement quit functionality.
-- Manage mouse visibility.
-- Prevent conflicts between the pause menu and inventory.
 
 ### Day 7 - November 30
 
@@ -423,10 +591,14 @@ Capture and Ending Screens
 
 - Create the capture screen.
 - Implement retry checkpoint functionality.
-- Implement restart functionality.
+- Connect restart functionality.
 - Create the ending screen.
-- Connect screens to gameplay state where available.
+- Connect screens to gameplay state.
+- Coordinate pause, inventory and capture screen behaviour.
 - Test screen transitions.
+- Test final puzzle and ending progression where possible.
+- Update documentation.
+- Commit and push changes.
 
 ### Day 8 - December 1
 
@@ -452,11 +624,26 @@ December 4 to 6
 
 ## Current Status
 
-Day 5 development completed.
+Day 6 development complete
 
-The HUD, inventory, description reading, manual selection, collection feedback, placement feedback and dynamic objective updates are functional within the independent testing prototype.
+The following features are implemented and tested within the independent UI prototype:
 
-Pause menu, capture screen, ending screen and production gameplay integration remain pending.
+- HUD and input controls
+- Dynamic interaction prompts
+- Dynamic objectives
+- Inventory interface
+- Description reading
+- Manual description selection
+- Collection and placement feedback
+- Automatic feedback removal
+- Puzzle state testing
+- Pause menu
+- Resume functionality
+- Restart functionality
+- Quit functionality
+- Inventory and pause menu conflict prevention
+
+Capture screen, retry interface, ending screen and production gameplay integration remain pending
 
 ## Development Branch
 
