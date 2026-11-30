@@ -1,4 +1,4 @@
-extends RefCounted
+extends Node
 ## Scene-independent progression. World adapters own proximity and line-of-sight.
 signal changed
 

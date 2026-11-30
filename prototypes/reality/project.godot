@@ -11,8 +11,13 @@ config_version=5
 [application]
 
 config/name="Museum of Tomorrow - Reality Prototype"
+run/main_scene="uid://e0om513txfv4"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+GameState="*uid://bxudqt3v68gxm"
 
 [display]
 

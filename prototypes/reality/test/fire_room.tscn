@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://e0om513txfv4"]
+
+[ext_resource type="Script" uid="uid://drxqc3ucjheaq" path="res://test/fire_room.gd" id="1_18eie"]
+
+[node name="FireRoom" type="Node3D" unique_id=1267501426]
+script = ExtResource("1_18eie")
