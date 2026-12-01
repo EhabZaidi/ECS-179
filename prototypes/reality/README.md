@@ -40,3 +40,17 @@ objective text; `GameState.inventory` lists collected card IDs.
 
 Not yet covered (needs integration): a real player walking through the breach,
 Collector navigation after rebake, pause.
+
+## Status: mechanic done, puzzle not yet
+The fire room is a **test harness**, not the real puzzle. It proves the card → exhibit →
+wall-swap mechanic and its edge cases work, driven by keyboard keys in a grey-box room.
+
+Still needed for the real Puzzle 1 (see `docs/puzzle-specs.md`):
+- Real R2 room to Pritul's layout with intact/breached wall models (Diego, Akshitha)
+- Player discovers, reads and places the card via raycast + inventory (Mehak, Shloak)
+- Clue chain: card text and exhibit plaque point to the collapsed wall (Pritul)
+- Rewrite caption + objective update on the HUD (Shloak, Ehab)
+- Hint ladder (Pritul, Shloak)
+- Lighting change on rewrite (Omar)
+- Collector patrol starts after the breach (Ehab)
+- Blind playtest with someone who doesn't know the solution (Pritul, Shloak)
