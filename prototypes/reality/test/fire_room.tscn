@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://e0om513txfv4"]
+
+[ext_resource type="Script" uid="uid://drxqc3ucjheaq" path="res://test/fire_room.gd" id="1_18eie"]
+[ext_resource type="Script" uid="uid://bk2vdfy7y3pqh" path="res://systems/exhibit.gd" id="2_5np1k"]
+[ext_resource type="Script" uid="uid://ccatw8cqn8a54" path="res://systems/description_pickup.gd" id="3_6fca1"]
+[ext_resource type="Script" uid="uid://cctf273ti05ys" path="res://systems/reality_variant.gd" id="4_6fca1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5sdx4"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_vpa8i"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aoa2j"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_aiho1"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_5sdx4"]
+size = Vector3(12, 0.2, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vpa8i"]
+size = Vector3(4, 3.5, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_aoa2j"]
+size = Vector3(4, 3.5, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aiho1"]
+size = Vector3(1, 3.5, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ef2sl"]
+size = Vector3(1, 3.5, 0.3)
+
+[node name="FireRoom" type="Node3D" unique_id=1267501426]
+script = ExtResource("1_18eie")
+
+[node name="FireExhibit" type="StaticBody3D" parent="." unique_id=965179393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.5, -2)
+script = ExtResource("2_5np1k")
+metadata/_custom_type_script = "uid://bk2vdfy7y3pqh"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FireExhibit" unique_id=827138005]
+shape = SubResource("BoxShape3D_5sdx4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FireExhibit" unique_id=507022843]
+mesh = SubResource("BoxMesh_vpa8i")
+
+[node name="FirePickup" type="StaticBody3D" parent="." unique_id=1235044839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, 2)
+script = ExtResource("3_6fca1")
+metadata/_custom_type_script = "uid://ccatw8cqn8a54"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FirePickup" unique_id=2120719394]
+shape = SubResource("BoxShape3D_aoa2j")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FirePickup" unique_id=1820207052]
+mesh = SubResource("BoxMesh_aiho1")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1619152974]
+transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 6, 9)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1367652704]
+transform = Transform3D(1, 0, 0, 0, 0.64278764, 0.76604444, 0, -0.76604444, 0.64278764, 0, 0, 0)
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=1570641031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("BoxMesh_5sdx4")
+
+[node name="WallIntact" type="Node3D" parent="." unique_id=218566980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -4)
+script = ExtResource("4_6fca1")
+active_when = false
+metadata/_custom_type_script = "uid://cctf273ti05ys"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="WallIntact" unique_id=1910297232]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallIntact/StaticBody3D" unique_id=945749396]
+shape = SubResource("BoxShape3D_vpa8i")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallIntact/StaticBody3D" unique_id=1255471136]
+mesh = SubResource("BoxMesh_aoa2j")
+
+[node name="Wallbreached" type="Node3D" parent="." unique_id=1358738742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -4)
+script = ExtResource("4_6fca1")
+active_when = false
+metadata/_custom_type_script = "uid://cctf273ti05ys"
+
+[node name="LeftChunk" type="StaticBody3D" parent="Wallbreached" unique_id=634583013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wallbreached/LeftChunk" unique_id=2045307702]
+shape = SubResource("BoxShape3D_aiho1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wallbreached/LeftChunk" unique_id=2132476400]
+mesh = SubResource("BoxMesh_ef2sl")
+
+[node name="RightChunk" type="StaticBody3D" parent="Wallbreached" unique_id=73008479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wallbreached/RightChunk" unique_id=1435750818]
+shape = SubResource("BoxShape3D_aiho1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wallbreached/RightChunk" unique_id=900441802]
+mesh = SubResource("BoxMesh_ef2sl")
+
+[node name="PassageProbe" type="RayCast3D" parent="." unique_id=805462765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -3)
+target_position = Vector3(0, 0, -2)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=456767881]
+
+[node name="Status" type="Label" parent="CanvasLayer" unique_id=1746655080]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 22
+text = "Status"
