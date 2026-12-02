@@ -1,0 +1,161 @@
+[gd_scene format=3 uid="uid://bf3bn0g2v4555"]
+
+[ext_resource type="Script" uid="uid://dt34ick8ueutp" path="res://scripts/inventory.gd" id="1_qw0r6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lbtyl"]
+bg_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hj2ta"]
+bg_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qw0r6"]
+bg_color = Color(0.3137255, 0.3137255, 0.3137255, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6901961, 0.6901961, 0.6901961, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Inventory" type="CanvasLayer" unique_id=1745479058]
+layer = 2
+script = ExtResource("1_qw0r6")
+
+[node name="Control" type="Control" parent="." unique_id=453774343]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="Control" unique_id=1149956957]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7019608)
+
+[node name="InventoryPanel" type="Panel" parent="Control" unique_id=1830867522]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -200.0
+offset_right = 300.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="Control/InventoryPanel" unique_id=676760264]
+layout_mode = 0
+offset_top = 10.0
+offset_right = 600.0
+offset_bottom = 60.0
+theme_override_font_sizes/font_size = 32
+text = "Inventory"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DescriptionList" type="VBoxContainer" parent="Control/InventoryPanel" unique_id=1833981232]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 80.0
+offset_right = 570.0
+offset_bottom = 270.0
+theme_override_constants/separation = 10
+
+[node name="CloseHint" type="Label" parent="Control/InventoryPanel" unique_id=618557662]
+layout_mode = 0
+offset_top = 350.0
+offset_right = 600.0
+offset_bottom = 390.0
+theme_override_font_sizes/font_size = 18
+text = "[I] Close Inventory"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SelectButton" type="Button" parent="Control/InventoryPanel" unique_id=1748057243]
+layout_mode = 0
+offset_left = 155.0
+offset_top = 285.0
+offset_right = 445.0
+offset_bottom = 335.0
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_lbtyl")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hj2ta")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qw0r6")
+text = "Select to Place Exhibit"
+
+[node name="ReadingPanel" type="Panel" parent="Control" unique_id=1315164023]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -350.0
+offset_top = -220.0
+offset_right = 350.0
+offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ReadingTitle" type="Label" parent="Control/ReadingPanel" unique_id=2029246075]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 15.0
+offset_right = 680.0
+offset_bottom = 65.0
+theme_override_font_sizes/font_size = 28
+text = "Description Title"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ReadingText" type="Label" parent="Control/ReadingPanel" unique_id=479722788]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 0
+offset_left = 30.0
+offset_top = 80.0
+offset_right = 670.0
+offset_bottom = 340.0
+theme_override_font_sizes/font_size = 22
+text = "The full description will appear here."
+autowrap_mode = 3
+
+[node name="BackButton" type="Button" parent="Control/ReadingPanel" unique_id=939590339]
+layout_mode = 0
+offset_left = 230.0
+offset_top = 370.0
+offset_right = 470.0
+offset_bottom = 420.0
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_lbtyl")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hj2ta")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qw0r6")
+text = "Back to Inventory"

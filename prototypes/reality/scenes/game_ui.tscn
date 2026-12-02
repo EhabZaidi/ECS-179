@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://rw5bbgqpev0q"]
+
+[ext_resource type="PackedScene" uid="uid://go3h14i87bbv" path="res://scenes/hud.tscn" id="1_bt76a"]
+[ext_resource type="Script" uid="uid://c6v16i7ma5jbc" path="res://scripts/ui_controller.gd" id="1_djwj0"]
+[ext_resource type="PackedScene" uid="uid://bf3bn0g2v4555" path="res://scenes/inventory.tscn" id="2_djwj0"]
+[ext_resource type="PackedScene" uid="uid://c546sadmspi7w" path="res://scenes/pause_menu.tscn" id="3_e0pfi"]
+[ext_resource type="PackedScene" uid="uid://d0ljp5kpisq26" path="res://scenes/capture_screen.tscn" id="4_o3bws"]
+[ext_resource type="PackedScene" uid="uid://df7bhrwglkqnx" path="res://scenes/ending_screen.tscn" id="5_3huio"]
+
+[node name="GameUI" type="Node" unique_id=1333321266]
+process_mode = 3
+script = ExtResource("1_djwj0")
+
+[node name="HUD" parent="." unique_id=1220715037 instance=ExtResource("1_bt76a")]
+
+[node name="Inventory" parent="." unique_id=1745479058 instance=ExtResource("2_djwj0")]
+
+[node name="PauseMenu" parent="." unique_id=1932921011 instance=ExtResource("3_e0pfi")]
+
+[node name="CaptureScreen" parent="." unique_id=1459125383 instance=ExtResource("4_o3bws")]
+
+[node name="EndingScreen" parent="." unique_id=1636398419 instance=ExtResource("5_3huio")]
