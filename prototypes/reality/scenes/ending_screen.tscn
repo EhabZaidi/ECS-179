@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://df7bhrwglkqnx"]
+
+[ext_resource type="Script" uid="uid://yktajv53vw3a" path="res://scripts/ending_screen.gd" id="1_61pod"]
+
+[node name="EndingScreen" type="CanvasLayer" unique_id=1932921011]
+process_mode = 3
+layer = 5
+script = ExtResource("1_61pod")
+
+[node name="Control" type="Control" parent="." unique_id=371331917]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="Control" unique_id=1137787070]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="EndingPanel" type="Panel" parent="Control" unique_id=611606319]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -200.0
+offset_right = 300.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="Control/EndingPanel" unique_id=670077929]
+layout_mode = 0
+offset_top = 15.0
+offset_right = 600.0
+offset_bottom = 75.0
+theme_override_colors/font_color = Color(0.6627451, 0.8627451, 0.6901961, 1)
+theme_override_font_sizes/font_size = 32
+text = "You Escaped!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RestartButton" type="Button" parent="Control/EndingPanel" unique_id=493573255]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 240.0
+offset_right = 440.0
+offset_bottom = 295.0
+theme_override_font_sizes/font_size = 22
+text = "Restart Game"
+
+[node name="QuitButton" type="Button" parent="Control/EndingPanel" unique_id=326265450]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 315.0
+offset_right = 440.0
+offset_bottom = 370.0
+theme_override_font_sizes/font_size = 22
+text = "Quit Game"
+
+[node name="EndingText" type="Label" parent="Control/EndingPanel" unique_id=1019880450]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 0
+offset_left = 40.0
+offset_top = 85.0
+offset_right = 560.0
+offset_bottom = 215.0
+theme_override_font_sizes/font_size = 18
+text = "Morning reaches the steps of the museum. Behind you, a display light goes dark. For the first time, the label inside says nothing about tomorrow."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

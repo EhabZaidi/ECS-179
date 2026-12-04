@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c6xfe3xiaamlv"]
+
+[ext_resource type="Script" uid="uid://bd2d60su653o" path="res://test/ui_integration_test.gd" id="1_h1or2"]
+[ext_resource type="PackedScene" uid="uid://e0om513txfv4" path="res://test/fire_room.tscn" id="2_rxkr8"]
+[ext_resource type="PackedScene" uid="uid://rw5bbgqpev0q" path="res://scenes/game_ui.tscn" id="3_q8htc"]
+
+[node name="UIIntegrationTest" type="Node3D" unique_id=793125643]
+script = ExtResource("1_h1or2")
+
+[node name="FireRoom" parent="." unique_id=1267501426 instance=ExtResource("2_rxkr8")]
+
+[node name="GameUI" parent="." unique_id=1333321266 instance=ExtResource("3_q8htc")]
