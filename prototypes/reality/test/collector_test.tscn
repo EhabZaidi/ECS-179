@@ -43,3 +43,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -28)
 [node name="Collector" parent="." index="36" unique_id=1433544452 instance=ExtResource("2_t01y8")]
 patrol_route_path = NodePath("../PatrolRoute")
 spawn_point_path = NodePath("../CollectorSpawn")
+player_path = NodePath("../Player")
