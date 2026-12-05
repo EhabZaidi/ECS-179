@@ -14,6 +14,7 @@ signal state_changed(new_state: State)
 @export var time_to_notice := 0.5           # NEW
 @export var time_to_lose := 3.0             # NEW
 @export var capture_distance := 0.8         # NEW
+@export var search_duration := 6.0
 ## Node3D whose Marker3D children are the patrol points, in order.
 @export var patrol_route_path: NodePath
 ## Marker3D where the Collector appears and resets to.
@@ -27,6 +28,7 @@ var _route_index := 0
 var _seen_time := 0.0      # NEW
 var _unseen_time := 0.0    # NEW
 var _last_seen := Vector3.ZERO  # NEW
+var _search_time := 0.0
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 @onready var _shape: CollisionShape3D = $CollisionShape3D
@@ -53,6 +55,8 @@ func _physics_process(delta: float) -> void:
 			_patrol(delta)
 		State.CHASE:          # NEW
 			_chase(delta)
+		State.SEARCH:
+			_search(delta)
 	move_and_slide()
 
 
@@ -63,6 +67,7 @@ func _set_state(new_state: State) -> void:
 	state = new_state
 	_seen_time = 0.0
 	_unseen_time = 0.0
+	_search_time = 0.0
 	print("Collector: ", State.keys()[new_state])
 	state_changed.emit(new_state)
 
@@ -122,25 +127,78 @@ func _patrol(delta: float) -> void:
 # ---------- chase (NEW) ----------
 
 func _chase(delta: float) -> void:
+	# Player reached a safe room: stop at the boundary and search from here.
+	if _player_in_safe_zone():
+		_last_seen = global_position
+		_set_state(State.SEARCH)
+		return
+
 	if _can_see_player(false):
 		_last_seen = _player.global_position
 		_unseen_time = 0.0
 	else:
 		_unseen_time += delta
 		if _unseen_time >= time_to_lose:
-			_set_state(State.PATROL)   # Step 3 changes this to SEARCH
+			_set_state(State.SEARCH)
 			return
 
 	_move_toward(_last_seen, chase_speed)
 
 	if _flat_distance(_player.global_position) <= capture_distance:
 		GameState.capture()
+		
+
+# ---------- search ----------
+
+func _search(delta: float) -> void:
+	if _can_see_player(true):
+		_seen_time += delta
+		if _seen_time >= time_to_notice:
+			_set_state(State.CHASE)
+			return
+	else:
+		_seen_time = 0.0
+
+	_search_time += delta
+	if _search_time >= search_duration:
+		_route_index = _nearest_reachable_waypoint()
+		_set_state(State.PATROL)
+		return
+
+	if _flat_distance(_last_seen) > 0.3:
+		_move_toward(_last_seen, patrol_speed)
+	else:
+		# At the spot: stand still and slowly turn to look around.
+		velocity.x = 0.0
+		velocity.z = 0.0
+		rotate_y(1.5 * delta)
+
+
+## Nearest patrol point with no wall in between, so it never walks into a wall.
+func _nearest_reachable_waypoint() -> int:
+	var best := _route_index
+	var best_distance := INF
+	var space := get_world_3d().direct_space_state
+	for i in _route.size():
+		var from := global_position + Vector3.UP
+		var to := _route[i] + Vector3.UP
+		var query := PhysicsRayQueryParameters3D.create(from, to)
+		query.exclude = [get_rid(), (_player as CollisionObject3D).get_rid()]
+		if not space.intersect_ray(query).is_empty():
+			continue   # something is in the way
+		var d := _flat_distance(_route[i])
+		if d < best_distance:
+			best_distance = d
+			best = i
+	return best
 
 
 # ---------- sight (NEW) ----------
 
 ## True if the player is in range, (optionally) inside the vision cone, and not behind a wall.
 func _can_see_player(use_cone: bool) -> bool:
+	if _player_in_safe_zone():
+		return false
 	var eyes := global_position + Vector3.UP * 1.6
 	var target := _player.global_position + Vector3.UP * 1.5
 	var to := target - eyes
@@ -174,3 +232,9 @@ func _move_toward(target: Vector3, speed: float) -> void:
 
 func _flat_distance(p: Vector3) -> float:
 	return Vector2(p.x - global_position.x, p.z - global_position.z).length()
+
+func _player_in_safe_zone() -> bool:
+	for zone in get_tree().get_nodes_in_group("safe_zone"):
+		if zone.player_inside:
+			return true
+	return false
