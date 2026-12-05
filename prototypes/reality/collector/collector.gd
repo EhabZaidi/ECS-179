@@ -15,6 +15,7 @@ signal state_changed(new_state: State)
 @export var time_to_lose := 3.0             # NEW
 @export var capture_distance := 0.8         # NEW
 @export var search_duration := 6.0
+@export var respawn_protection := 3.0
 ## Node3D whose Marker3D children are the patrol points, in order.
 @export var patrol_route_path: NodePath
 ## Marker3D where the Collector appears and resets to.
@@ -29,6 +30,7 @@ var _seen_time := 0.0      # NEW
 var _unseen_time := 0.0    # NEW
 var _last_seen := Vector3.ZERO  # NEW
 var _search_time := 0.0
+var _protected_time := 0.0
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 @onready var _shape: CollisionShape3D = $CollisionShape3D
@@ -48,6 +50,10 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if state == State.DORMANT:
 		return
+	if _protected_time > 0.0:
+		_protected_time -= delta
+		if _protected_time <= 0.0:
+			print("Collector: protection over")
 	if not is_on_floor():
 		velocity.y -= _gravity * delta
 	match state:
@@ -77,17 +83,17 @@ func _set_state(new_state: State) -> void:
 func _sync_with_game_state() -> void:
 	var should_be_active := GameState.collector_active()
 	if should_be_active and state == State.DORMANT:
-		_activate()
+		_route_index = 0
+		_activate((get_node(spawn_point_path) as Node3D).global_position)
 	elif not should_be_active and state != State.DORMANT:
 		_go_dormant()
 
 
-func _activate() -> void:
-	global_position = (get_node(spawn_point_path) as Node3D).global_position
+func _activate(at: Vector3) -> void:
+	global_position = at
 	velocity = Vector3.ZERO
 	visible = true
 	_shape.set_deferred("disabled", false)
-	_route_index = 0
 	_set_state(State.PATROL)
 
 
@@ -98,11 +104,15 @@ func _go_dormant() -> void:
 	_shape.set_deferred("disabled", true)
 
 
-## Called by Mehak's CheckpointManager on Retry/Restart (group "respawn_listener").
-## Step 4 adds the 3 s protection; for now it just resets to the spawn point.
+## Called by Mehak's CheckpointManager on Retry/Restart, AFTER the player has been moved.
 func on_player_respawned(_checkpoint: String) -> void:
 	_go_dormant()
-	_sync_with_game_state()
+	if not GameState.collector_active():
+		return   # Restart: stays dormant until the fire is rewritten again
+	_route_index = _farthest_waypoint_from_player()
+	_activate(_route[_route_index])
+	_protected_time = respawn_protection
+	print("Collector: reset after respawn, protected for %.0f s" % respawn_protection)
 
 
 # ---------- patrol ----------
@@ -197,6 +207,8 @@ func _nearest_reachable_waypoint() -> int:
 
 ## True if the player is in range, (optionally) inside the vision cone, and not behind a wall.
 func _can_see_player(use_cone: bool) -> bool:
+	if _protected_time > 0.0:
+		return false
 	if _player_in_safe_zone():
 		return false
 	var eyes := global_position + Vector3.UP * 1.6
@@ -238,3 +250,14 @@ func _player_in_safe_zone() -> bool:
 		if zone.player_inside:
 			return true
 	return false
+
+func _farthest_waypoint_from_player() -> int:
+	var best := 0
+	var best_distance := -1.0
+	for i in _route.size():
+		var p := _route[i]
+		var d := Vector2(p.x - _player.global_position.x, p.z - _player.global_position.z).length()
+		if d > best_distance:
+			best_distance = d
+			best = i
+	return best
