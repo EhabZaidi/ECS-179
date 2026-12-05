@@ -1,0 +1,178 @@
+[gd_scene format=3 uid="uid://dnq87qslcolby"]
+
+[node name="World" type="Node3D" unique_id=1975742636]
+
+[node name="Map" type="Node3D" parent="." unique_id=150367789]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Map" unique_id=1609201214]
+
+[node name="R1_LOBBY" type="CSGCombiner3D" parent="Map" unique_id=2029029799]
+use_collision = true
+
+[node name="OuterShell" type="CSGBox3D" parent="Map/R1_LOBBY" unique_id=1645602582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -2)
+size = Vector3(8.4, 3.9, 10.4)
+
+[node name="InteriorSpace" type="CSGBox3D" parent="Map/R1_LOBBY" unique_id=1407871450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -2)
+operation = 2
+size = Vector3(8, 3.5, 10)
+
+[node name="South_exit" type="CSGBox3D" parent="Map/R1_LOBBY" unique_id=156030557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 3.1)
+operation = 2
+size = Vector3(2, 2.5, 0.5)
+
+[node name="R2_door" type="CSGBox3D" parent="Map/R1_LOBBY" unique_id=534787637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -7.1)
+operation = 2
+size = Vector3(2, 2.5, 0.5)
+
+[node name="Light_R1" type="OmniLight3D" parent="Map" unique_id=1346311585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+
+[node name="R2_EAST_FIRE_GALLERY" type="CSGCombiner3D" parent="Map" unique_id=1872470680]
+use_collision = true
+
+[node name="OuterShell" type="CSGBox3D" parent="Map/R2_EAST_FIRE_GALLERY" unique_id=1959780179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -13.4)
+size = Vector3(8.4, 3.9, 12.4)
+
+[node name="InteriorSpace" type="CSGBox3D" parent="Map/R2_EAST_FIRE_GALLERY" unique_id=732411277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -13.4)
+operation = 2
+size = Vector3(8, 3.5, 12)
+
+[node name="R1_door" type="CSGBox3D" parent="Map/R2_EAST_FIRE_GALLERY" unique_id=287472681]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -7.3)
+operation = 2
+size = Vector3(2, 2.5, 0.5)
+
+[node name="R6_doorA" type="CSGBox3D" parent="Map/R2_EAST_FIRE_GALLERY" unique_id=1609693404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 1.25, -10.2)
+operation = 2
+size = Vector3(0.5, 2.5, 2)
+
+[node name="R6_doorB" type="CSGBox3D" parent="Map/R2_EAST_FIRE_GALLERY" unique_id=2106064994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 1.25, -16.2)
+operation = 2
+size = Vector3(0.5, 2.5, 2)
+
+[node name="FireGap" type="CSGBox3D" parent="Map/R2_EAST_FIRE_GALLERY" unique_id=1380690515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -19.5)
+operation = 2
+size = Vector3(7, 3, 0.5)
+
+[node name="Light_R2" type="OmniLight3D" parent="Map" unique_id=323884894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -13.4)
+
+[node name="R3_CURATOR_GALLERY" type="CSGCombiner3D" parent="Map" unique_id=1396286428]
+use_collision = true
+
+[node name="OuterShell" type="CSGBox3D" parent="Map/R3_CURATOR_GALLERY" unique_id=1754631451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -24.8)
+size = Vector3(8.4, 3.9, 10.4)
+
+[node name="InteriorSpace" type="CSGBox3D" parent="Map/R3_CURATOR_GALLERY" unique_id=1076838334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -24.8)
+operation = 2
+size = Vector3(8, 3.5, 10)
+
+[node name="R5_door" type="CSGBox3D" parent="Map/R3_CURATOR_GALLERY" unique_id=1608168965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -29.9)
+operation = 2
+size = Vector3(2, 2.5, 0.5)
+
+[node name="R4_door" type="CSGBox3D" parent="Map/R3_CURATOR_GALLERY" unique_id=779156511]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 1.25, -24.8)
+operation = 2
+size = Vector3(0.5, 2.5, 2)
+
+[node name="FireGap" type="CSGBox3D" parent="Map/R3_CURATOR_GALLERY" unique_id=743588547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -19.7)
+operation = 2
+size = Vector3(7, 3, 0.5)
+
+[node name="Light_R3" type="OmniLight3D" parent="Map" unique_id=64276287]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -24.8)
+
+[node name="R4_HIDDEN_OFFICE" type="CSGCombiner3D" parent="Map" unique_id=294028827]
+use_collision = true
+
+[node name="OuterShell" type="CSGBox3D" parent="Map/R4_HIDDEN_OFFICE" unique_id=1708886067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9, 1.75, -24.8)
+size = Vector3(5.4, 3.9, 5.4)
+
+[node name="InteriorSpace" type="CSGBox3D" parent="Map/R4_HIDDEN_OFFICE" unique_id=1081452931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9, 1.75, -24.8)
+operation = 2
+size = Vector3(5, 3.5, 5)
+
+[node name="R3_door" type="CSGBox3D" parent="Map/R4_HIDDEN_OFFICE" unique_id=1196677937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 1.25, -24.8)
+operation = 2
+size = Vector3(0.5, 2.5, 2)
+
+[node name="Light_R4" type="OmniLight3D" parent="Map" unique_id=1250678085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9, 3.5, -23.8)
+
+[node name="R5_CENTRAL_ARCHIVE" type="CSGCombiner3D" parent="Map" unique_id=935305852]
+
+[node name="OutsideShell" type="CSGBox3D" parent="Map/R5_CENTRAL_ARCHIVE" unique_id=934889651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -34.2)
+size = Vector3(8.4, 3.9, 8.4)
+
+[node name="InteriorSpace" type="CSGBox3D" parent="Map/R5_CENTRAL_ARCHIVE" unique_id=1584749202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -34.2)
+operation = 2
+size = Vector3(8, 3.5, 8)
+
+[node name="R3_door" type="CSGBox3D" parent="Map/R5_CENTRAL_ARCHIVE" unique_id=677275559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -30.1)
+operation = 2
+size = Vector3(2, 2.5, 0.5)
+
+[node name="Light_R5" type="OmniLight3D" parent="Map" unique_id=1249299653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -34.2)
+
+[node name="R6_SERVICE_LOOP" type="CSGCombiner3D" parent="Map" unique_id=99766825]
+use_collision = true
+
+[node name="OuterShell" type="CSGBox3D" parent="Map/R6_SERVICE_LOOP" unique_id=2031308477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.15, 1.75, -13.2)
+size = Vector3(5.9, 3.9, 9.4)
+
+[node name="InteriorSpace1" type="CSGBox3D" parent="Map/R6_SERVICE_LOOP" unique_id=50556787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.15, 1.75, -10.2)
+operation = 2
+size = Vector3(5.5, 3.5, 3)
+
+[node name="InteriorSpace2" type="CSGBox3D" parent="Map/R6_SERVICE_LOOP" unique_id=1827723093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 1.75, -13.2)
+operation = 2
+size = Vector3(3, 3.5, 9)
+
+[node name="InteriorSpace3" type="CSGBox3D" parent="Map/R6_SERVICE_LOOP" unique_id=127373727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.15, 1.75, -16.2)
+operation = 2
+size = Vector3(5.5, 3.5, 3)
+
+[node name="R2_doorA" type="CSGBox3D" parent="Map/R6_SERVICE_LOOP" unique_id=2000728177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 1.25, -10.2)
+operation = 2
+size = Vector3(0.5, 2.5, 2)
+
+[node name="R2_doorB" type="CSGBox3D" parent="Map/R6_SERVICE_LOOP" unique_id=1753439735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 1.25, -16.2)
+operation = 2
+size = Vector3(0.5, 2.5, 2)
+
+[node name="FIRE_WALL" type="CSGBox3D" parent="Map" unique_id=718078708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -19.6)
+size = Vector3(7, 3, 0.4)
+
+[node name="Light_R6_A" type="OmniLight3D" parent="Map" unique_id=83494743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 3.5, -10.2)
+
+[node name="Light_R6_B" type="OmniLight3D" parent="Map" unique_id=2007644030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 3.5, -16.2)
