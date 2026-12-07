@@ -53,6 +53,13 @@ func _run() -> void:
 	await _aim_at(fire_card)
 	_check("cannot reach a card 3 m away", player._target == null)
 
+	await _place(Vector3(2.5, 0.05, -9.3), 0)
+	await _aim_at(fire_card)
+	player.rotation.y += PI
+	player._interact()
+	await _frames(3)
+	_check("E after looking away does not use the old target", not "fire_1987" in GameState.inventory)
+
 	await _use(fire_card, Vector3(2.5, 0.05, -9.3))
 	_check("E collects the fire card", "fire_1987" in GameState.inventory)
 	_check("success feedback shown", ui.hud.feedback_label.visible)

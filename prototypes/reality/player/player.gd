@@ -77,6 +77,8 @@ func _update_target() -> void:
 
 
 func _interact() -> void:
+	ray.force_raycast_update()
+	_update_target()
 	if _target == null or not is_instance_valid(_target):
 		return
 	var selected := ""
