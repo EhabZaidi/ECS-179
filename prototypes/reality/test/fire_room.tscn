@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://ccatw8cqn8a54" path="res://systems/description_pickup.gd" id="3_6fca1"]
 [ext_resource type="Script" uid="uid://cctf273ti05ys" path="res://systems/reality_variant.gd" id="4_6fca1"]
 
+[ext_resource type="Script" path="res://visuals/reality_visuals.gd" id="99_visuals"]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_5sdx4"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_vpa8i"]
@@ -112,3 +114,8 @@ offset_right = 40.0
 offset_bottom = 23.0
 theme_override_font_sizes/font_size = 22
 text = "Status"
+
+[node name="RealityVisuals" type="Node" parent="."]
+script = ExtResource("99_visuals")
+light_path = NodePath("../DirectionalLight3D")
+show_controls = false
