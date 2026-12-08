@@ -141,6 +141,7 @@ I believe this demonstrates Developed because I consistently applied coding stan
 - [Fire wall checks before and after the rewrite](https://github.com/EhabZaidi/ECS-179/blob/9de0202/prototypes/reality/test/game_tests.gd#L46-L70)
 - [Restart checks](https://github.com/EhabZaidi/ECS-179/blob/9de0202/prototypes/reality/test/game_tests.gd#L116-L125)
 - [Sprint speed check](https://github.com/EhabZaidi/ECS-179/blob/66b23b0/prototypes/reality/test/player_tests.gd#L32-L37)
+- [Look away interaction test and fix](https://github.com/EhabZaidi/ECS-179/blob/3aa5dbc/prototypes/reality/test/player_tests.gd#L56-L61)
 - [Archive collision fix in the map](https://github.com/EhabZaidi/ECS-179/blob/9de0202/prototypes/reality/map/world.tscn#L169-L170)
 - [Pull Request #5](https://github.com/EhabZaidi/ECS-179/pull/5), [Pull Request #11](https://github.com/EhabZaidi/ECS-179/pull/11)
 
