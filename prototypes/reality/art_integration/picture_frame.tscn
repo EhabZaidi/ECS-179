@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://art_integration/models/picture_frame.glb" id="1"]
+
+[node name="Model" type="Node3D"]
+
+[node name="ImportedModel" parent="." instance=ExtResource("1")]
+transform = Transform3D(0.27457324, 0.00000000, 0.00000000, 0.00000000, 0.27457324, 0.00000000, 0.00000000, 0.00000000, 0.27457324, -1.52155462, -0.27444133, -0.38774440)

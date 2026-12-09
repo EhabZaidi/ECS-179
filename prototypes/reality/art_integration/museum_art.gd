@@ -1,0 +1,316 @@
+extends Node3D
+## Additive art layer: no changes to the original scenes, AI or puzzle scripts.
+const MODEL_DIR := "res://art_integration/"
+@export var enable_wall_textures: bool = true
+@export var enable_room_preview: bool = true
+@onready var museum: Node3D = $Museum
+var suit_pivot: Node3D
+var collector: CharacterBody3D
+var elapsed := 0.0
+
+func _ready() -> void:
+	if not _preflight():
+		return
+	if enable_wall_textures:
+		_style_architecture()
+	# Each exhibit retains its original interaction body and script.
+	# The card is a child of a RealityVariant, so restart hides it again.
+	_setup_exhibit("FireExhibit", "fire_rewritten", "fire_1987", Vector3(0.1, 0.6, -19.3), Vector3(2.65, 0, -17.5))
+	_setup_exhibit("CuratorExhibit", "curator_rewritten", "curator_missing", Vector3(0, 0.6, -25), Vector3(2.65, 0, -26.5))
+	_setup_exhibit("FinalExhibit", "final_rewritten", "escape_future", Vector3(0, 0.6, -37.2), Vector3(-2.65, 0, -36.5))
+	_replace_furniture()
+	var pickup_names := ["FirePickup", "CuratorPickup", "EscapePickup"]
+	var card_names := ["fire_1987", "curator_missing", "escape_future"]
+	for i in range(pickup_names.size()):
+		var pickup := museum.get_node(pickup_names[i]) as Node3D
+		_hide_placeholder(pickup)
+		_tex(pickup, card_names[i], Vector2(0.44, 0.29), Vector3(0, 0.025, 0), Vector3(-PI / 2.0, 0, 0))
+	# Frames face inward from the west walls; the imported frame lies in the YZ plane.
+	_gallery_frame("gallery_lobby", Vector3(-3.88, 1.38, -3.8))
+	_gallery_frame("gallery_fire", Vector3(-3.88, 1.38, -14.5))
+	_gallery_frame("gallery_curator", Vector3(-3.88, 1.38, -26.0))
+	_gallery_frame("gallery_office", Vector3(4.38, 1.38, -26.3))
+	_gallery_frame("gallery_archive", Vector3(-3.88, 1.38, -34.0))
+	var plaque := _model(museum, "description_plaque", Vector3(-3.84, 1.15, -14.5))
+	plaque.rotation.z = PI / 2.0
+	plaque.scale = Vector3.ONE * 1.6
+	_tex(museum, "plaque", Vector2(0.43, 0.15), Vector3(-3.80, 1.15, -14.5), Vector3(0, PI / 2.0, 0))
+	_model(museum, "museum_bench", Vector3(3.1, 0, -4.8))
+	_model(museum, "museum_bench", Vector3(-3.1, 0, -4.8))
+	_model(museum, "museum_bench", Vector3(3.1, 0, -2.2))
+	# A permanently damaged case in the fire gallery, away from the puzzle stand.
+	var old_case_anchor := Node3D.new()
+	old_case_anchor.name = "OldFireDisplay"
+	museum.add_child(old_case_anchor)
+	old_case_anchor.position = Vector3(-3.02, 0, -11.9)
+	var old_case := _model(old_case_anchor, "broken_into_display_case", Vector3.ZERO, PI / 2.0)
+	old_case.scale = Vector3(1.55, 1.65, 1.55)
+	_glass_shards(old_case_anchor)
+	# Office seating is included in the new desk model.
+	var debris := _variant(museum, "BrokenPillarReveal", true)
+	var pillar := _model(debris, "broken_columns", Vector3(-3.2, 0, -16.2), PI / 2.0)
+	pillar.scale = Vector3(2.5, 7.5, 2.5)
+	# Replace the two primitive rubble visuals, retain their original collision.
+	_replace("G1_WallBreached/Rubble1", "broken_columns", Vector3(0, -0.2, 0))
+	_replace("G1_WallBreached/Rubble2", "broken_columns", Vector3(0, -0.2, 0), PI)
+	for rubble_path in ["G1_WallBreached/Rubble1", "G1_WallBreached/Rubble2"]:
+		var rubble := museum.get_node(rubble_path).get_node("broken_columns") as Node3D
+		rubble.scale = Vector3(0.65, 1.0, 0.65)
+	collector = museum.get_node("Collector") as CharacterBody3D
+	_hide_placeholder(collector)
+	suit_pivot = Node3D.new()
+	suit_pivot.name = "ArtSuitPivot"
+	collector.add_child(suit_pivot)
+	# The model's shirt front appears to face +Z; AI faces -Z.
+	_model(suit_pivot, "suit", Vector3.ZERO, PI)
+	print("Museum art layer loaded; Collector activates after fire rewrite.")
+
+func _preflight() -> bool:
+	var ok := true
+	for asset in ["bookshelf", "broken_columns", "broken_into_display_case", "chair", "chair_desk", "description_plaque", "display_case", "exhibit_descrption_stand", "museum_bench", "pedestal", "picture_frame", "suit"]:
+		var path: String = MODEL_DIR + asset + ".tscn"
+		if not ResourceLoader.exists(path) or not (load(path) is PackedScene):
+			push_error("Museum art missing or failed to import: " + path)
+			ok = false
+	for path in ["FireExhibit", "CuratorExhibit", "FinalExhibit", "FireBench", "CuratorDesk", "OfficeDesk", "ArchiveDesk", "FirePickup", "CuratorPickup", "EscapePickup", "ArchiveKey", "G1_WallBreached/Rubble1", "G1_WallBreached/Rubble2", "Collector"]:
+		if not museum.has_node(path):
+			push_error("Museum art expected source node: " + path)
+			ok = false
+	for texture in ["fire_1987", "curator_missing", "escape_future", "gallery_fire", "gallery_lobby", "gallery_curator", "gallery_office", "gallery_archive", "plaque"]:
+		var path: String = MODEL_DIR + "textures/" + texture + ".png"
+		if not ResourceLoader.exists(path) or not (load(path) is Texture2D):
+			push_error("Museum art texture missing: " + path)
+			ok = false
+	return ok
+
+func _setup_exhibit(path: String, flag: String, card: String, _stand_at: Vector3, case_at: Vector3) -> void:
+	var body := museum.get_node(path) as Node3D
+	# Preserve the source scene interaction position.
+	_hide_placeholder(body)
+	var stand := _model(body, "exhibit_descrption_stand", Vector3(0, -0.6, 0), -PI / 2.0)
+	stand.scale = Vector3.ONE * 1.15
+	# Measured from the exported stand's sloped top. Offset along its normal.
+	var card_variant := _variant(body, "PlacedDescription", true, flag)
+	_tex(card_variant, card, Vector2(0.68, 0.43), Vector3(0, 0.654, 0.007), Vector3(-1.014, 0, 0))
+	# Align the interaction collision to the stand rather than to the old cube.
+	var col := body.get_node("CollisionShape3D") as CollisionShape3D
+	var box := BoxShape3D.new()
+	box.size = Vector3(0.85, 1.32, 0.49)
+	col.shape = box
+	col.position.y = 0.06
+	var case_anchor := Node3D.new()
+	case_anchor.name = path + "DisplayCase"
+	museum.add_child(case_anchor)
+	case_anchor.position = case_at
+	var normal: Node3D = case_anchor
+	if flag == "fire_rewritten":
+		normal = _variant(case_anchor, "IntactCase", false, flag)
+	var intact_model := _model(normal, "display_case", Vector3.ZERO)
+	intact_model.scale = Vector3(2.25, 1.85, 2.25)
+	if flag == "fire_rewritten":
+		var broken := _variant(case_anchor, "BrokenCase", true, flag)
+		var broken_model := _model(broken, "broken_into_display_case", Vector3.ZERO)
+		broken_model.scale = intact_model.scale
+		_glass_shards(broken)
+	# Display cases are decorative in recovery mode; original gameplay collision is preserved.
+
+func _hide_placeholder(body: Node3D) -> void:
+	var old := body.get_node_or_null("MeshInstance3D") as Node3D
+	if old != null:
+		old.hide()
+
+func _model(parent: Node3D, asset: String, at: Vector3, yaw: float = 0.0) -> Node3D:
+	var packed := load(MODEL_DIR + asset + ".tscn") as PackedScene
+	var instance := packed.instantiate() as Node3D
+	instance.name = asset
+	parent.add_child(instance)
+	instance.position = at
+	instance.rotation.y = yaw
+	return instance
+
+func _replace(path: String, asset: String, at: Vector3, yaw: float = 0.0) -> void:
+	var body := museum.get_node(path) as Node3D
+	_hide_placeholder(body)
+	_model(body, asset, at, yaw)
+
+func _variant(parent: Node3D, variant_name: String, altered: bool, flag: String = "fire_rewritten") -> Node3D:
+	var variant := RealityVariant.new()
+	variant.name = variant_name
+	variant.flag = flag
+	variant.active_when = altered
+	parent.add_child(variant)
+	return variant
+
+func _process(delta: float) -> void:
+	if not is_instance_valid(suit_pivot) or not collector.visible:
+		return
+	elapsed += delta
+	var chasing: bool = collector.get("state") == 2
+	var rate := 5.0 if chasing else 2.2
+	suit_pivot.position.y = 0.055 + sin(elapsed * rate) * 0.045
+	suit_pivot.rotation.z = sin(elapsed * rate * 0.65) * 0.035
+	suit_pivot.rotation.x = lerpf(suit_pivot.rotation.x, -0.12 if chasing else 0.0, minf(delta * 5.0, 1.0))
+
+func _tex(parent: Node3D, asset: String, size: Vector2, at: Vector3, angles: Vector3) -> void:
+	var quad := QuadMesh.new()
+	quad.size = size
+	var mat := StandardMaterial3D.new()
+	mat.albedo_texture = load(MODEL_DIR + "textures/" + asset + ".png") as Texture2D
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	quad.material = mat
+	var mesh := MeshInstance3D.new()
+	mesh.mesh = quad
+	parent.add_child(mesh)
+	mesh.position = at
+	mesh.rotation = angles
+
+func _case_collision(parent: Node3D) -> void:
+	var body := StaticBody3D.new()
+	parent.add_child(body)
+	var col := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(1.04, 2.22, 1.04)
+	col.shape = shape
+	body.add_child(col)
+	col.position.y = 1.11
+
+func _glass_shards(parent: Node3D) -> void:
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.58, 0.83, 0.88, 0.62)
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mat.roughness = 0.18
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1987
+	for i in range(18):
+		var surface := SurfaceTool.new()
+		surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+		var w := rng.randf_range(0.05, 0.18)
+		surface.add_vertex(Vector3(-w, 0, -w * 0.4))
+		surface.add_vertex(Vector3(w, 0, 0))
+		surface.add_vertex(Vector3(0, 0.025, w))
+		surface.generate_normals()
+		var shard := MeshInstance3D.new()
+		shard.mesh = surface.commit()
+		shard.material_override = mat
+		parent.add_child(shard)
+		var angle := rng.randf_range(0.0, TAU)
+		var radius := rng.randf_range(0.58, 0.9)
+		shard.position = Vector3(cos(angle) * radius, 0.022, sin(angle) * radius)
+		shard.rotation.y = rng.randf_range(0.0, TAU)
+
+
+# Visual-only materials on the existing CSG architecture. No new collision.
+func _wall_material(texture_name: String, tint: Color) -> StandardMaterial3D:
+	var mat := StandardMaterial3D.new()
+	mat.albedo_texture = load(MODEL_DIR + "textures/" + texture_name + ".jpg") as Texture2D
+	mat.albedo_color = tint
+	mat.roughness = 0.95
+	mat.uv1_triplanar = true
+	mat.uv1_world_triplanar = true
+	mat.uv1_scale = Vector3(0.7, 0.7, 0.7)
+	return mat
+
+func _style_architecture() -> void:
+	var shell := museum.get_node_or_null("Museum")
+	if shell == null:
+		return
+	var aged := _wall_material("aged_plaster", Color(0.83, 0.79, 0.72))
+	# Apply to the final CSG surface only; leave geometry, roof and collision intact.
+	shell.material_override = aged
+	# Thin visual-only planes cover the existing floor without changing physics.
+	_floor_surface("MainFloorArt", Vector3(0, 0.008, -19), Vector2(8.0, 38.0), "stone_floor", Color(0.92, 0.89, 0.84))
+	_floor_surface("OfficeFloorArt", Vector3(6.65, 0.008, -25), Vector2(4.7, 5.0), "stone_floor", Color(0.86, 0.80, 0.71))
+	var colors := {"Light_R1": Color(1.0, 0.86, 0.68), "Light_R2": Color(1.0, 0.73, 0.52), "Light_R3": Color(0.80, 0.86, 0.96), "Light_R4": Color(1.0, 0.87, 0.68), "Light_R5": Color(0.66, 0.79, 0.94)}
+	for light_name in colors:
+		var light := museum.get_node_or_null(light_name) as OmniLight3D
+		if light != null:
+			light.light_color = colors[light_name]
+			light.light_energy = 1.15
+
+
+func _floor_surface(node_name: String, at: Vector3, size: Vector2, texture_name: String, tint: Color) -> void:
+	var plane := PlaneMesh.new()
+	plane.size = size
+	var mat := _wall_material(texture_name, tint)
+	mat.uv1_scale = Vector3(0.85, 0.85, 0.85)
+	plane.material = mat
+	var floor_mesh := MeshInstance3D.new()
+	floor_mesh.name = node_name
+	floor_mesh.mesh = plane
+	floor_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	museum.add_child(floor_mesh)
+	floor_mesh.position = at
+
+# Replace furniture meshes while keeping the original gameplay bodies and pickup scripts.
+func _replace_furniture() -> void:
+	# Bench is 1.60 m long and approximately 0.72 m tall after normalization.
+	_support("FireBench", "museum_bench", Vector3(2.5, 0, -10.5), Vector3.ONE, PI / 2.0, Vector3(0.49, 0.72, 1.60))
+	_move_pickup("FirePickup", Vector3(2.5, 0.74, -10.5))
+	# Keep the pedestal against the west wall, away from the central patrol lane.
+	_support("CuratorDesk", "pedestal", Vector3(-3.2, 0, -22.5), Vector3(1.15, 0.72, 1.15), 0.0, Vector3(0.73, 0.864, 0.73))
+	_move_pickup("CuratorPickup", Vector3(-3.2, 0.885, -22.5))
+	# Desk and chair supplied as one asset; position the key over the desktop.
+	_support("OfficeDesk", "chair_desk", Vector3(7.8, 0, -25), Vector3.ONE, 0.0, Vector3(2.19, 0.60, 0.67), Vector3(0, 0, 0.32))
+	var key := museum.get_node("ArchiveKey") as Node3D
+	key.position = Vector3(7.8, 0.64, -24.68)
+	# Bookshelf is independent decoration with its own collision.
+	var shelf_body := StaticBody3D.new()
+	shelf_body.name = "OfficeBookshelf"
+	museum.add_child(shelf_body)
+	shelf_body.position = Vector3(7.55, 0, -26.98)
+	_model(shelf_body, "bookshelf", Vector3.ZERO)
+	var shelf_col := CollisionShape3D.new()
+	var shelf_shape := BoxShape3D.new()
+	shelf_shape.size = Vector3(1.66, 2.17, 0.575)
+	shelf_col.shape = shelf_shape
+	shelf_body.add_child(shelf_col)
+	shelf_col.position.y = 1.085
+	print("Office furniture loaded: ", museum.get_node("OfficeDesk/chair_desk").get_path(), " and ", shelf_body.get_path())
+	# Final pickup rests on its own display pedestal, not a brown box.
+	_support("ArchiveDesk", "pedestal", Vector3(3, 0, -31.5), Vector3(1.15, 0.72, 1.15), 0.0, Vector3(0.73, 0.864, 0.73))
+	_move_pickup("EscapePickup", Vector3(3, 0.885, -31.5))
+
+func _support(path: String, asset: String, floor_at: Vector3, model_scale: Vector3, yaw: float, size: Vector3, offset: Vector3 = Vector3.ZERO) -> void:
+	var body := museum.get_node(path) as Node3D
+	body.position = floor_at
+	_hide_placeholder(body)
+	var model := _model(body, asset, Vector3.ZERO, yaw)
+	model.scale = model_scale
+	var col := body.get_node("CollisionShape3D") as CollisionShape3D
+	var shape := BoxShape3D.new()
+	shape.size = size
+	col.shape = shape
+	col.position = Vector3(0, size.y / 2.0, 0) + offset
+
+func _move_pickup(path: String, at: Vector3) -> void:
+	var body := museum.get_node(path) as Node3D
+	body.position = at
+	var col := body.get_node("CollisionShape3D") as CollisionShape3D
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(0.48, 0.12, 0.33)
+	col.shape = shape
+	col.position.y = 0.055
+
+# All artwork is decorative. The original interactions and collision paths stay intact.
+func _gallery_frame(texture_name: String, at: Vector3) -> void:
+	var frame := _model(museum, "picture_frame", at)
+	frame.name = texture_name + "_Frame"
+	_tex(frame, texture_name, Vector2(1.34, 0.73), Vector3(0.025, 0.43, 0), Vector3(0, PI / 2.0, 0))
+
+# Debug-only room tour: F1-F5, no puzzle state mutation or AI changes.
+func _unhandled_input(event: InputEvent) -> void:
+	if not enable_room_preview or not OS.is_debug_build():
+		return
+	if not (event is InputEventKey and event.pressed and not event.echo):
+		return
+	var spots: Array[Vector3] = [Vector3(0, 0.05, -3), Vector3(0, 0.05, -14), Vector3(0, 0.05, -24), Vector3(5.5, 0.05, -24), Vector3(0, 0.05, -34)]
+	var i: int = event.keycode - KEY_F1
+	if i < 0 or i >= spots.size():
+		return
+	var player := museum.get_node_or_null("Player") as CharacterBody3D
+	if player != null:
+		player.global_position = museum.to_global(spots[i])
+		player.velocity = Vector3.ZERO
+		get_viewport().set_input_as_handled()
