@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://test/collector_test.tscn" id="1"]
+[ext_resource type="Script" path="res://art_integration/museum_art.gd" id="2"]
+
+[node name="MuseumArtTest" type="Node3D"]
+script = ExtResource("2")
+
+[node name="Museum" parent="." instance=ExtResource("1")]
