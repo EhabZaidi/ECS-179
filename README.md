@@ -16,26 +16,34 @@ The [standalone Godot narrative prototype](prototypes/narrative/README.md) valid
 
 ### Claim 1
 
-**Competency and level:** Engine Usage at Mastery
+**Competency and level:** Design Context at Mastery
 
 **Evidence:**
 
-- [GameUI scene](https://github.com/EhabZaidi/ECS-179/blob/d9e1ff6/prototypes/reality/scenes/game_ui.tscn)
-- [UI controller](https://github.com/EhabZaidi/ECS-179/blob/d9e1ff6/prototypes/reality/scripts/ui_controller.gd)
+- [Original game design document](https://github.com/EhabZaidi/ECS-179/blob/1db04a2/docs/game-design.md)
+- [Puzzle specifications](https://github.com/EhabZaidi/ECS-179/blob/1db04a2/docs/puzzle-specs.md)
+- [UI prototype development and testing documentation](https://github.com/EhabZaidi/ECS-179/blob/9b3738f/prototypes/ui/README.md)
+- [Manual description selection and gameplay feedback commit](https://github.com/EhabZaidi/ECS-179/commit/bea2174)
 - [Inventory implementation](https://github.com/EhabZaidi/ECS-179/blob/d9e1ff6/prototypes/reality/scripts/inventory.gd)
-- [Integration testing scene](https://github.com/EhabZaidi/ECS-179/blob/d9e1ff6/prototypes/reality/test/ui_integration_test.tscn)
-- [Integration commit](https://github.com/EhabZaidi/ECS-179/commit/d9e1ff6)
-- Screenshots: [02 - Dynamic Inventory](docs/competency-claims/shloak/evidence/02%20-%20Dynamic%20Inventory.webp), [05 - Pause Menu](docs/competency-claims/shloak/evidence/05%20-%20Pause%20Menu.webp), [07 - Ending Screen](docs/competency-claims/shloak/evidence/07%20-%20Ending%20Screen.webp), [08 - Capture Screen](docs/competency-claims/shloak/evidence/08%20-%20Capture%20Screen.webp), [09 - Checkpoint Retry](docs/competency-claims/shloak/evidence/09%20-%20Checkpoint%20Retry.webp).
+- [UI controller](https://github.com/EhabZaidi/ECS-179/blob/d9e1ff6/prototypes/reality/scripts/ui_controller.gd)
+- [Dynamic Inventory](docs/competency-claims/shloak/evidence/02%20-%20Dynamic%20Inventory.png)
+- [Successful Reality Rewrite](docs/competency-claims/shloak/evidence/04%20-%20Successful%20Reality%20Rewrite.png)
+- [Incorrect Description Placement](docs/competency-claims/shloak/evidence/06%20-%20Incorrect%20Description%20Placement.png)
+- [Checkpoint Retry](docs/competency-claims/shloak/evidence/09%20-%20Checkpoint%20Retry.png)
 
 **Explanation:**
 
-I was responsible for developing and integrating the game's UI. I created five reusable Godot scenes for the HUD, inventory, pause menu, capture screen and ending screen. One of the main technical challenges was allowing the UI to remain functional while stopping gameplay. I used Godot's Always process mode for the UI controller and paused the scene tree when menus were opened. I also stored and restored the previous mouse mode so that players could switch between first person camera controls and menu interactions.
+My responsibility was to design and implement the UI and input systems in a way that supported the narrative puzzle solving experience of The Museum of Tomorrow.
 
-I used separate CanvasLayers to control the display order of the interfaces, ButtonGroup to manage description selection, Timer nodes for temporary feedback and dynamically generated inventory elements using shared JSON data. Instead of creating all the interfaces directly inside the gameplay scene, I combined them into a reusable GameUI scene. This allowed the UI to be developed independently and later instantiated inside my teammate's first-person gameplay environment.
+From a historical and genre perspective, my manual description selection system follows the style of inventory based adventure games such as The Secret of Monkey Island (1990) where players collect objects and determine how to use them to solve puzzles. I adapted this interaction to a first person puzzle and escape game by using narrative descriptions instead of physical objects. Automatically selecting the correct description would simplify interactions but reduce puzzle difficulty.
 
-I believe this demonstrates Mastery because I used Godot's scene architecture, processing modes, input handling and node communication together to solve a larger architectural problem rather than using these features individually. The reusable architecture allowed my teammates to integrate the UI without modifying its original implementation.
+From a platform perspective, I designed the interface around PC keyboard and mouse controls. I implemented inventory toggling, mouse visibility and restoration and gameplay pausing so players could transition between first person exploration and menu interactions without any conflicting inputs.
 
-I personally tested the UI in both the independent prototype and the integrated first person gameplay environment, including inventory selection, successful and unsuccessful interactions, pause, simulated capture, checkpoint retry and the ending screen.
+I also considered human centered interactions by separating description reading from selection, providing dynamic objectives and displaying clear text and colour feedback for successful and unsuccessful actions. The checkpoint retry interface reduces unnecessary repetition while also keeping the consequences of being captured.
+
+I personally verified these decisions through manual testing of description selection, correct and incorrect placement, objective progression, inventory retention, simulated capture and checkpoint retry.
+
+I believe this demonstrates Mastery because I connected my implementation decisions to historical gameplay conventions, genre expectations, platform constraints and player needs. I considered alternative interaction approaches and their trade offs, adapted them to the team's game design and verified their functionality in the integrated gameplay environment.
 
 ---
 
