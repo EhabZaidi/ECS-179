@@ -1,15 +1,13 @@
 [gd_scene format=3 uid="uid://dnq87qslcolby"]
 
-[ext_resource type="Script" path="res://systems/reality_variant.gd" id="1_variant"]
+[ext_resource type="Script" uid="uid://cctf273ti05ys" path="res://systems/reality_variant.gd" id="1_variant"]
 
-[sub_resource type="StandardMaterial3D" id="Mat_wall"]
-albedo_color = Color(0.8, 0.8, 0.8, 1)
-
-[sub_resource type="StandardMaterial3D" id="Mat_burnt"]
-albedo_color = Color(0.12, 0.1, 0.09, 1)
-
-[sub_resource type="StandardMaterial3D" id="Mat_door"]
-albedo_color = Color(0.3, 0.18, 0.1, 1)
+[sub_resource type="Environment" id="Environment_iky1k"]
+background_mode = 1
+background_color = Color(0.0627451, 0.0627451, 0.07058824, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.3764706, 0.3764706, 0.4392157, 1)
+ambient_light_energy = 0.5
 
 [sub_resource type="BoxShape3D" id="Shape_FireIntact"]
 size = Vector3(7, 3, 0.4)
@@ -17,11 +15,17 @@ size = Vector3(7, 3, 0.4)
 [sub_resource type="BoxMesh" id="Mesh_FireIntact"]
 size = Vector3(7, 3, 0.4)
 
+[sub_resource type="StandardMaterial3D" id="Mat_wall"]
+albedo_color = Color(0.8, 0.8, 0.8, 1)
+
 [sub_resource type="BoxShape3D" id="Shape_FireLeft"]
 size = Vector3(0.5, 3, 0.4)
 
 [sub_resource type="BoxMesh" id="Mesh_FireLeft"]
 size = Vector3(0.5, 3, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="Mat_burnt"]
+albedo_color = Color(0.12, 0.1, 0.09, 1)
 
 [sub_resource type="BoxShape3D" id="Shape_FireRight"]
 size = Vector3(4.5, 3, 0.4)
@@ -41,20 +45,24 @@ size = Vector3(0.5, 0.4, 0.5)
 [sub_resource type="BoxMesh" id="Mesh_Rubble"]
 size = Vector3(0.5, 0.4, 0.5)
 
+[sub_resource type="BoxMesh" id="Mesh_LockedDoor"]
+size = Vector3(1.6, 2.4, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_door"]
+albedo_color = Color(0.3, 0.18, 0.1, 1)
+
 [sub_resource type="BoxShape3D" id="Shape_OfficeSeal"]
 size = Vector3(0.4, 2.5, 2)
 
 [sub_resource type="BoxMesh" id="Mesh_OfficeSeal"]
 size = Vector3(0.4, 2.5, 2)
 
-[sub_resource type="BoxMesh" id="Mesh_LockedDoor"]
-size = Vector3(1.6, 2.4, 0.1)
-
 [node name="World" type="Node3D" unique_id=1975742636]
 
 [node name="Map" type="Node3D" parent="." unique_id=150367789]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Map" unique_id=1609201214]
+environment = SubResource("Environment_iky1k")
 
 [node name="R1_LOBBY" type="CSGCombiner3D" parent="Map" unique_id=2029029799]
 use_collision = true
@@ -79,7 +87,10 @@ operation = 2
 size = Vector3(2, 2.5, 0.5)
 
 [node name="Light_R1" type="OmniLight3D" parent="Map" unique_id=1346311585]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+light_energy = 2.0
+omni_range = 9.0
+omni_attenuation = 0.7
 
 [node name="R2_EAST_FIRE_GALLERY" type="CSGCombiner3D" parent="Map" unique_id=1872470680]
 use_collision = true
@@ -114,7 +125,10 @@ operation = 2
 size = Vector3(7, 3, 0.5)
 
 [node name="Light_R2" type="OmniLight3D" parent="Map" unique_id=323884894]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -13.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -13.4)
+light_energy = 2.0
+omni_range = 9.0
+omni_attenuation = 0.7
 
 [node name="R3_CURATOR_GALLERY" type="CSGCombiner3D" parent="Map" unique_id=1396286428]
 use_collision = true
@@ -144,7 +158,10 @@ operation = 2
 size = Vector3(7, 3, 0.5)
 
 [node name="Light_R3" type="OmniLight3D" parent="Map" unique_id=64276287]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -24.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -24.8)
+light_energy = 2.0
+omni_range = 9.0
+omni_attenuation = 0.7
 
 [node name="R4_HIDDEN_OFFICE" type="CSGCombiner3D" parent="Map" unique_id=294028827]
 use_collision = true
@@ -164,7 +181,10 @@ operation = 2
 size = Vector3(0.5, 2.5, 2)
 
 [node name="Light_R4" type="OmniLight3D" parent="Map" unique_id=1250678085]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9, 3.5, -23.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9, 3, -23.8)
+light_energy = 2.0
+omni_range = 9.0
+omni_attenuation = 0.7
 
 [node name="R5_CENTRAL_ARCHIVE" type="CSGCombiner3D" parent="Map" unique_id=935305852]
 use_collision = true
@@ -184,7 +204,10 @@ operation = 2
 size = Vector3(2, 2.5, 0.5)
 
 [node name="Light_R5" type="OmniLight3D" parent="Map" unique_id=1249299653]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -34.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -34.2)
+light_energy = 2.0
+omni_range = 9.0
+omni_attenuation = 0.7
 
 [node name="R6_SERVICE_LOOP" type="CSGCombiner3D" parent="Map" unique_id=99766825]
 use_collision = true
@@ -218,100 +241,101 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 1.25, -16.2)
 operation = 2
 size = Vector3(0.5, 2.5, 2)
 
-
 [node name="Light_R6_A" type="OmniLight3D" parent="Map" unique_id=83494743]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 3.5, -10.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 3, -10.2)
+light_energy = 2.0
+omni_range = 9.0
+omni_attenuation = 0.7
 
 [node name="Light_R6_B" type="OmniLight3D" parent="Map" unique_id=2007644030]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 3.5, -16.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 3, -16.2)
+light_energy = 2.0
+omni_range = 9.0
+omni_attenuation = 0.7
 
-[node name="G1_FireWall_Intact" type="Node3D" parent="Map"]
+[node name="G1_FireWall_Intact" type="Node3D" parent="Map" unique_id=1238467414]
 script = ExtResource("1_variant")
-flag = "fire_rewritten"
 active_when = false
 
-[node name="Wall" type="StaticBody3D" parent="Map/G1_FireWall_Intact"]
+[node name="Wall" type="StaticBody3D" parent="Map/G1_FireWall_Intact" unique_id=2080310404]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -19.6)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/G1_FireWall_Intact/Wall"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/G1_FireWall_Intact/Wall" unique_id=2055508979]
 shape = SubResource("Shape_FireIntact")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/G1_FireWall_Intact/Wall"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/G1_FireWall_Intact/Wall" unique_id=638280152]
 mesh = SubResource("Mesh_FireIntact")
 surface_material_override/0 = SubResource("Mat_wall")
 
-[node name="G1_FireWall_Breached" type="Node3D" parent="Map"]
+[node name="G1_FireWall_Breached" type="Node3D" parent="Map" unique_id=774592042]
 script = ExtResource("1_variant")
-flag = "fire_rewritten"
-active_when = true
 
-[node name="WallLeft" type="StaticBody3D" parent="Map/G1_FireWall_Breached"]
+[node name="WallLeft" type="StaticBody3D" parent="Map/G1_FireWall_Breached" unique_id=2131040785]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.25, 1.5, -19.6)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/G1_FireWall_Breached/WallLeft"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/G1_FireWall_Breached/WallLeft" unique_id=562480371]
 shape = SubResource("Shape_FireLeft")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/G1_FireWall_Breached/WallLeft"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/G1_FireWall_Breached/WallLeft" unique_id=1805090061]
 mesh = SubResource("Mesh_FireLeft")
 surface_material_override/0 = SubResource("Mat_burnt")
 
-[node name="WallRight" type="StaticBody3D" parent="Map/G1_FireWall_Breached"]
+[node name="WallRight" type="StaticBody3D" parent="Map/G1_FireWall_Breached" unique_id=1721735855]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 1.5, -19.6)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/G1_FireWall_Breached/WallRight"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/G1_FireWall_Breached/WallRight" unique_id=1575877959]
 shape = SubResource("Shape_FireRight")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/G1_FireWall_Breached/WallRight"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/G1_FireWall_Breached/WallRight" unique_id=627309144]
 mesh = SubResource("Mesh_FireRight")
 surface_material_override/0 = SubResource("Mat_burnt")
 
-[node name="WallTop" type="StaticBody3D" parent="Map/G1_FireWall_Breached"]
+[node name="WallTop" type="StaticBody3D" parent="Map/G1_FireWall_Breached" unique_id=1333482757]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.75, -19.6)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/G1_FireWall_Breached/WallTop"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/G1_FireWall_Breached/WallTop" unique_id=1243941668]
 shape = SubResource("Shape_FireTop")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/G1_FireWall_Breached/WallTop"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/G1_FireWall_Breached/WallTop" unique_id=58120533]
 mesh = SubResource("Mesh_FireTop")
 surface_material_override/0 = SubResource("Mat_burnt")
 
-[node name="Rubble1" type="StaticBody3D" parent="Map/G1_FireWall_Breached"]
+[node name="Rubble1" type="StaticBody3D" parent="Map/G1_FireWall_Breached" unique_id=1515028002]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0.2, -20.4)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/G1_FireWall_Breached/Rubble1"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/G1_FireWall_Breached/Rubble1" unique_id=914322518]
 shape = SubResource("Shape_Rubble")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/G1_FireWall_Breached/Rubble1"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/G1_FireWall_Breached/Rubble1" unique_id=1569233648]
 mesh = SubResource("Mesh_Rubble")
 surface_material_override/0 = SubResource("Mat_burnt")
 
-[node name="Rubble2" type="StaticBody3D" parent="Map/G1_FireWall_Breached"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.2, -19.0)
+[node name="Rubble2" type="StaticBody3D" parent="Map/G1_FireWall_Breached" unique_id=1388521982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.2, -19)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/G1_FireWall_Breached/Rubble2"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/G1_FireWall_Breached/Rubble2" unique_id=1329910341]
 shape = SubResource("Shape_Rubble")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/G1_FireWall_Breached/Rubble2"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/G1_FireWall_Breached/Rubble2" unique_id=1421708624]
 mesh = SubResource("Mesh_Rubble")
 surface_material_override/0 = SubResource("Mat_burnt")
 
-[node name="LockedEastDoor" type="MeshInstance3D" parent="Map"]
+[node name="LockedEastDoor" type="MeshInstance3D" parent="Map" unique_id=1583581394]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.2, -19.35)
 mesh = SubResource("Mesh_LockedDoor")
 surface_material_override/0 = SubResource("Mat_door")
 
-[node name="G3_OfficeWall_Sealed" type="Node3D" parent="Map"]
+[node name="G3_OfficeWall_Sealed" type="Node3D" parent="Map" unique_id=1705897417]
 script = ExtResource("1_variant")
 flag = "curator_rewritten"
 active_when = false
 
-[node name="Wall" type="StaticBody3D" parent="Map/G3_OfficeWall_Sealed"]
+[node name="Wall" type="StaticBody3D" parent="Map/G3_OfficeWall_Sealed" unique_id=2058738851]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 1.25, -24.8)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/G3_OfficeWall_Sealed/Wall"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/G3_OfficeWall_Sealed/Wall" unique_id=491284179]
 shape = SubResource("Shape_OfficeSeal")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/G3_OfficeWall_Sealed/Wall"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/G3_OfficeWall_Sealed/Wall" unique_id=1943049139]
 mesh = SubResource("Mesh_OfficeSeal")
 surface_material_override/0 = SubResource("Mat_wall")
-

@@ -1,44 +1,29 @@
-[gd_scene load_steps=51 format=3]
+[gd_scene format=3 uid="uid://dn7ry6odi6afi"]
 
-[ext_resource type="PackedScene" path="res://map/world.tscn" id="1_ext"]
+[ext_resource type="PackedScene" uid="uid://dnq87qslcolby" path="res://map/world.tscn" id="1_ext"]
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="2_ext"]
-[ext_resource type="PackedScene" path="res://scenes/game_ui.tscn" id="3_ext"]
-[ext_resource type="PackedScene" path="res://collector/collector.tscn" id="4_ext"]
-[ext_resource type="Script" path="res://systems/description_pickup.gd" id="5_ext"]
-[ext_resource type="Script" path="res://systems/exhibit.gd" id="6_ext"]
-[ext_resource type="Script" path="res://world/archive_key.gd" id="7_ext"]
-[ext_resource type="Script" path="res://world/archive_door.gd" id="8_ext"]
-[ext_resource type="Script" path="res://world/exit_door.gd" id="9_ext"]
-[ext_resource type="Script" path="res://world/exit_trigger.gd" id="10_ext"]
-[ext_resource type="Script" path="res://world/trigger_zone.gd" id="11_ext"]
-[ext_resource type="Script" path="res://world/checkpoint.gd" id="12_ext"]
-[ext_resource type="Script" path="res://world/checkpoint_manager.gd" id="13_ext"]
-[ext_resource type="Script" path="res://visuals/reality_visuals.gd" id="14_ext"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
-albedo_color = Color(0.75, 0.6, 0.2, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
-albedo_color = Color(0.95, 0.95, 0.9, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3"]
-albedo_color = Color(0.35, 0.22, 0.12, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4"]
-albedo_color = Color(0.3, 0.18, 0.1, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5"]
-albedo_color = Color(0.6, 0.1, 0.1, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6"]
-albedo_color = Color(1.0, 0.85, 0.1, 1)
+[ext_resource type="PackedScene" uid="uid://rw5bbgqpev0q" path="res://scenes/game_ui.tscn" id="3_ext"]
+[ext_resource type="PackedScene" uid="uid://uw3ova4lqwvi" path="res://collector/collector.tscn" id="4_ext"]
+[ext_resource type="Script" uid="uid://ccatw8cqn8a54" path="res://systems/description_pickup.gd" id="5_ext"]
+[ext_resource type="Script" uid="uid://bk2vdfy7y3pqh" path="res://systems/exhibit.gd" id="6_ext"]
+[ext_resource type="Script" uid="uid://c2470wdxd44c5" path="res://world/archive_key.gd" id="7_ext"]
+[ext_resource type="Script" uid="uid://bydpbjk4lemhx" path="res://world/archive_door.gd" id="8_ext"]
+[ext_resource type="Script" uid="uid://c4j2amxaj21nj" path="res://world/exit_door.gd" id="9_ext"]
+[ext_resource type="Script" uid="uid://c8f1j65r5iq6g" path="res://world/exit_trigger.gd" id="10_ext"]
+[ext_resource type="Script" uid="uid://b57r2d7faasb6" path="res://world/trigger_zone.gd" id="11_ext"]
+[ext_resource type="Script" uid="uid://c3n530ounmld8" path="res://world/checkpoint.gd" id="12_ext"]
+[ext_resource type="Script" uid="uid://d042blvpgn54m" path="res://world/checkpoint_manager.gd" id="13_ext"]
+[ext_resource type="Script" uid="uid://baman2nea2gf6" path="res://visuals/reality_visuals.gd" id="14_ext"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7"]
 size = Vector3(2, 2.5, 0.2)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5"]
+albedo_color = Color(0.6, 0.1, 0.1, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_8"]
-size = Vector3(2, 2.5, 0.2)
 material = SubResource("StandardMaterial3D_5")
+size = Vector3(2, 2.5, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_9"]
 size = Vector3(2, 2.5, 0.8)
@@ -49,65 +34,80 @@ size = Vector3(8, 3.5, 10)
 [sub_resource type="BoxShape3D" id="BoxShape3D_11"]
 size = Vector3(0.6, 0.5, 1.6)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3"]
+albedo_color = Color(0.35, 0.22, 0.12, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_12"]
-size = Vector3(0.6, 0.5, 1.6)
 material = SubResource("StandardMaterial3D_3")
+size = Vector3(0.6, 0.5, 1.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_13"]
 size = Vector3(0.5, 0.3, 0.4)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(0.95, 0.95, 0.9, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_14"]
-size = Vector3(0.4, 0.05, 0.3)
 material = SubResource("StandardMaterial3D_2")
+size = Vector3(0.4, 0.05, 0.3)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_15"]
 size = Vector3(0.8, 1.2, 0.8)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.75, 0.6, 0.2, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_16"]
-size = Vector3(0.8, 1.2, 0.8)
 material = SubResource("StandardMaterial3D_1")
+size = Vector3(0.8, 1.2, 0.8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_17"]
 size = Vector3(0.6, 0.5, 1.6)
 
 [sub_resource type="BoxMesh" id="BoxMesh_18"]
-size = Vector3(0.6, 0.5, 1.6)
 material = SubResource("StandardMaterial3D_3")
+size = Vector3(0.6, 0.5, 1.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_19"]
 size = Vector3(0.5, 0.3, 0.4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_20"]
-size = Vector3(0.4, 0.05, 0.3)
 material = SubResource("StandardMaterial3D_2")
+size = Vector3(0.4, 0.05, 0.3)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_21"]
 size = Vector3(0.8, 1.2, 0.8)
 
 [sub_resource type="BoxMesh" id="BoxMesh_22"]
-size = Vector3(0.8, 1.2, 0.8)
 material = SubResource("StandardMaterial3D_1")
+size = Vector3(0.8, 1.2, 0.8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_23"]
 size = Vector3(2, 2.5, 0.4)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4"]
+albedo_color = Color(0.3, 0.18, 0.1, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_24"]
-size = Vector3(2, 2.5, 0.4)
 material = SubResource("StandardMaterial3D_4")
+size = Vector3(2, 2.5, 0.4)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_25"]
 size = Vector3(0.6, 0.8, 1.2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_26"]
-size = Vector3(0.6, 0.8, 1.2)
 material = SubResource("StandardMaterial3D_3")
+size = Vector3(0.6, 0.8, 1.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_27"]
 size = Vector3(0.4, 0.3, 0.4)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6"]
+albedo_color = Color(1, 0.85, 0.1, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_28"]
-size = Vector3(0.12, 0.06, 0.25)
 material = SubResource("StandardMaterial3D_6")
+size = Vector3(0.12, 0.06, 0.25)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_29"]
 size = Vector3(5, 3.5, 5)
@@ -116,255 +116,252 @@ size = Vector3(5, 3.5, 5)
 size = Vector3(1.6, 0.5, 0.6)
 
 [sub_resource type="BoxMesh" id="BoxMesh_31"]
-size = Vector3(1.6, 0.5, 0.6)
 material = SubResource("StandardMaterial3D_3")
+size = Vector3(1.6, 0.5, 0.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_32"]
 size = Vector3(0.5, 0.3, 0.4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_33"]
-size = Vector3(0.4, 0.05, 0.3)
 material = SubResource("StandardMaterial3D_2")
+size = Vector3(0.4, 0.05, 0.3)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_34"]
 size = Vector3(0.8, 1.2, 0.8)
 
 [sub_resource type="BoxMesh" id="BoxMesh_35"]
-size = Vector3(0.8, 1.2, 0.8)
 material = SubResource("StandardMaterial3D_1")
+size = Vector3(0.8, 1.2, 0.8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_36"]
 size = Vector3(8, 3.5, 8)
 
-[node name="Game" type="Node3D"]
+[node name="Game" type="Node3D" unique_id=2070895646]
 
-[node name="Museum" parent="." instance=ExtResource("1_ext")]
+[node name="Museum" parent="." unique_id=968712586 instance=ExtResource("1_ext")]
 
-[node name="Checkpoint_lobby" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+[node name="Checkpoint_lobby" type="Marker3D" parent="." unique_id=2118090076]
 script = ExtResource("12_ext")
-checkpoint_name = "lobby"
 
-[node name="ExitDoor_G4" type="StaticBody3D" parent="."]
+[node name="ExitDoor_G4" type="StaticBody3D" parent="." unique_id=1981775720]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 3.1)
 script = ExtResource("9_ext")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ExitDoor_G4"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ExitDoor_G4" unique_id=488342578]
 shape = SubResource("BoxShape3D_7")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="ExitDoor_G4"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ExitDoor_G4" unique_id=1797711495]
 mesh = SubResource("BoxMesh_8")
 
-[node name="ExitTrigger" type="Area3D" parent="."]
+[node name="ExitTrigger" type="Area3D" parent="." unique_id=106757273]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 3.1)
 script = ExtResource("10_ext")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ExitTrigger"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ExitTrigger" unique_id=1127258509]
 shape = SubResource("BoxShape3D_9")
 
-[node name="SafeZone_Lobby" type="Area3D" parent="." groups=["safe_zone"]]
+[node name="SafeZone_Lobby" type="Area3D" parent="." unique_id=755699697 groups=["safe_zone"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -2)
 script = ExtResource("11_ext")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SafeZone_Lobby"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SafeZone_Lobby" unique_id=1740887683]
 shape = SubResource("BoxShape3D_10")
 
-[node name="FireBench" type="StaticBody3D" parent="."]
+[node name="FireBench" type="StaticBody3D" parent="." unique_id=175797400]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0.25, -10.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FireBench"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FireBench" unique_id=351287085]
 shape = SubResource("BoxShape3D_11")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="FireBench"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FireBench" unique_id=410515290]
 mesh = SubResource("BoxMesh_12")
 
-[node name="FirePickup" type="StaticBody3D" parent="."]
+[node name="FirePickup" type="StaticBody3D" parent="." unique_id=885924368]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0.55, -10.5)
 script = ExtResource("5_ext")
-card_id = "fire_1987"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FirePickup"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FirePickup" unique_id=346238272]
 shape = SubResource("BoxShape3D_13")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="FirePickup"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FirePickup" unique_id=1822922739]
 mesh = SubResource("BoxMesh_14")
 
-[node name="FireExhibit" type="StaticBody3D" parent="."]
+[node name="FireExhibit" type="StaticBody3D" parent="." unique_id=1654961076]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.6, -18.6)
 script = ExtResource("6_ext")
-exhibit_id = "fire_exhibit"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FireExhibit"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FireExhibit" unique_id=123729546]
 shape = SubResource("BoxShape3D_15")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="FireExhibit"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FireExhibit" unique_id=1527942702]
 mesh = SubResource("BoxMesh_16")
 
-[node name="CuratorDesk" type="StaticBody3D" parent="."]
+[node name="CuratorDesk" type="StaticBody3D" parent="." unique_id=1346503062]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0.25, -23)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CuratorDesk"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CuratorDesk" unique_id=549518475]
 shape = SubResource("BoxShape3D_17")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="CuratorDesk"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CuratorDesk" unique_id=717734972]
 mesh = SubResource("BoxMesh_18")
 
-[node name="CuratorPickup" type="StaticBody3D" parent="."]
+[node name="CuratorPickup" type="StaticBody3D" parent="." unique_id=963442608]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0.55, -23)
 script = ExtResource("5_ext")
 card_id = "curator_missing"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CuratorPickup"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CuratorPickup" unique_id=1351404250]
 shape = SubResource("BoxShape3D_19")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="CuratorPickup"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CuratorPickup" unique_id=1503328696]
 mesh = SubResource("BoxMesh_20")
 
-[node name="CuratorExhibit" type="StaticBody3D" parent="."]
+[node name="CuratorExhibit" type="StaticBody3D" parent="." unique_id=165672675]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.6, -24.8)
 script = ExtResource("6_ext")
 exhibit_id = "curator_exhibit"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CuratorExhibit"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CuratorExhibit" unique_id=1185312942]
 shape = SubResource("BoxShape3D_21")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="CuratorExhibit"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CuratorExhibit" unique_id=251017067]
 mesh = SubResource("BoxMesh_22")
 
-[node name="ArchiveDoor_G2" type="StaticBody3D" parent="."]
+[node name="ArchiveDoor_G2" type="StaticBody3D" parent="." unique_id=592636267]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -30)
 script = ExtResource("8_ext")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ArchiveDoor_G2"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArchiveDoor_G2" unique_id=1183655536]
 shape = SubResource("BoxShape3D_23")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="ArchiveDoor_G2"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArchiveDoor_G2" unique_id=184316174]
 mesh = SubResource("BoxMesh_24")
 
-[node name="OfficeDesk" type="StaticBody3D" parent="."]
+[node name="OfficeDesk" type="StaticBody3D" parent="." unique_id=539284289]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 0.4, -24.8)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="OfficeDesk"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="OfficeDesk" unique_id=504591175]
 shape = SubResource("BoxShape3D_25")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="OfficeDesk"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="OfficeDesk" unique_id=356571740]
 mesh = SubResource("BoxMesh_26")
 
-[node name="ArchiveKey" type="StaticBody3D" parent="."]
+[node name="ArchiveKey" type="StaticBody3D" parent="." unique_id=68058801]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 0.85, -24.8)
 script = ExtResource("7_ext")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ArchiveKey"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArchiveKey" unique_id=422319961]
 shape = SubResource("BoxShape3D_27")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="ArchiveKey"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArchiveKey" unique_id=1737497365]
 mesh = SubResource("BoxMesh_28")
 
-[node name="Checkpoint_office" type="Marker3D" parent="."]
+[node name="Checkpoint_office" type="Marker3D" parent="." unique_id=1134050482]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, -24.8)
 script = ExtResource("12_ext")
 checkpoint_name = "office"
 
-[node name="SafeZone_Office" type="Area3D" parent="." groups=["safe_zone"]]
+[node name="SafeZone_Office" type="Area3D" parent="." unique_id=304873031 groups=["safe_zone"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9, 1.75, -24.8)
 script = ExtResource("11_ext")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SafeZone_Office"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SafeZone_Office" unique_id=1133315755]
 shape = SubResource("BoxShape3D_29")
 
-[node name="ArchiveDesk" type="StaticBody3D" parent="."]
+[node name="ArchiveDesk" type="StaticBody3D" parent="." unique_id=1381129822]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.25, -31.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ArchiveDesk"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArchiveDesk" unique_id=1318537535]
 shape = SubResource("BoxShape3D_30")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="ArchiveDesk"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArchiveDesk" unique_id=1648980974]
 mesh = SubResource("BoxMesh_31")
 
-[node name="EscapePickup" type="StaticBody3D" parent="."]
+[node name="EscapePickup" type="StaticBody3D" parent="." unique_id=157605659]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.55, -31.5)
 script = ExtResource("5_ext")
 card_id = "escape_future"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="EscapePickup"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EscapePickup" unique_id=1365845316]
 shape = SubResource("BoxShape3D_32")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="EscapePickup"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="EscapePickup" unique_id=457111065]
 mesh = SubResource("BoxMesh_33")
 
-[node name="FinalExhibit" type="StaticBody3D" parent="."]
+[node name="FinalExhibit" type="StaticBody3D" parent="." unique_id=259594029]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -37.5)
 script = ExtResource("6_ext")
 exhibit_id = "final_exhibit"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FinalExhibit"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FinalExhibit" unique_id=361928844]
 shape = SubResource("BoxShape3D_34")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="FinalExhibit"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FinalExhibit" unique_id=2134014677]
 mesh = SubResource("BoxMesh_35")
 
-[node name="Checkpoint_archive" type="Marker3D" parent="."]
+[node name="Checkpoint_archive" type="Marker3D" parent="." unique_id=286930507]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -31.4)
 script = ExtResource("12_ext")
 checkpoint_name = "archive"
 
-[node name="SafeZone_Archive" type="Area3D" parent="." groups=["safe_zone"]]
+[node name="SafeZone_Archive" type="Area3D" parent="." unique_id=566277142 groups=["safe_zone"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -34.2)
 script = ExtResource("11_ext")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SafeZone_Archive"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SafeZone_Archive" unique_id=2141405356]
 shape = SubResource("BoxShape3D_36")
 
-[node name="PatrolRoute" type="Node3D" parent="."]
+[node name="PatrolRoute" type="Node3D" parent="." unique_id=1866215101]
 
-[node name="Point1" type="Marker3D" parent="PatrolRoute"]
+[node name="Point1" type="Marker3D" parent="PatrolRoute" unique_id=434788523]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0, -13.2)
 
-[node name="Point2" type="Marker3D" parent="PatrolRoute"]
+[node name="Point2" type="Marker3D" parent="PatrolRoute" unique_id=372361646]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0, -16.2)
 
-[node name="Point3" type="Marker3D" parent="PatrolRoute"]
+[node name="Point3" type="Marker3D" parent="PatrolRoute" unique_id=1473524238]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, -16.2)
 
-[node name="Point4" type="Marker3D" parent="PatrolRoute"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0, 0, -16.2)
+[node name="Point4" type="Marker3D" parent="PatrolRoute" unique_id=1850490331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -16.2)
 
-[node name="Point5" type="Marker3D" parent="PatrolRoute"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -15.0)
+[node name="Point5" type="Marker3D" parent="PatrolRoute" unique_id=2086820400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -15)
 
-[node name="Point6" type="Marker3D" parent="PatrolRoute"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -12.0)
+[node name="Point6" type="Marker3D" parent="PatrolRoute" unique_id=1348977321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -12)
 
-[node name="Point7" type="Marker3D" parent="PatrolRoute"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0, 0, -10.2)
+[node name="Point7" type="Marker3D" parent="PatrolRoute" unique_id=1305400670]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -10.2)
 
-[node name="Point8" type="Marker3D" parent="PatrolRoute"]
+[node name="Point8" type="Marker3D" parent="PatrolRoute" unique_id=235397984]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, -10.2)
 
-[node name="Point9" type="Marker3D" parent="PatrolRoute"]
+[node name="Point9" type="Marker3D" parent="PatrolRoute" unique_id=590097918]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0, -10.2)
 
-[node name="CollectorSpawn" type="Marker3D" parent="."]
+[node name="CollectorSpawn" type="Marker3D" parent="." unique_id=183554421]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0, -13.2)
 
-[node name="GameUI" parent="." instance=ExtResource("3_ext")]
+[node name="GameUI" parent="." unique_id=2126135991 instance=ExtResource("3_ext")]
 
-[node name="Player" parent="." instance=ExtResource("2_ext")]
+[node name="Player" parent="." unique_id=1635912189 instance=ExtResource("2_ext")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 game_ui_path = NodePath("../GameUI")
 
-[node name="Collector" parent="." instance=ExtResource("4_ext")]
+[node name="Collector" parent="." unique_id=853072469 instance=ExtResource("4_ext")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0.05, -13.2)
 patrol_route_path = NodePath("../PatrolRoute")
 spawn_point_path = NodePath("../CollectorSpawn")
 player_path = NodePath("../Player")
 
-[node name="CheckpointManager" type="Node" parent="."]
+[node name="CheckpointManager" type="Node" parent="." unique_id=179462250]
 script = ExtResource("13_ext")
 player_path = NodePath("../Player")
 game_ui_path = NodePath("../GameUI")
 
-[node name="RealityVisuals" type="Node" parent="."]
+[node name="RealityVisuals" type="Node" parent="." unique_id=2035687913]
 script = ExtResource("14_ext")
 light_path = NodePath("../Museum/Map/Light_R2")
-
+normal_energy = 2.0
+altered_energy = 1.3
