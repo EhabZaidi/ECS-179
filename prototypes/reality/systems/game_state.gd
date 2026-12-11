@@ -146,7 +146,7 @@ func objective() -> String:
 	if archive_entered:
 		return "Rewrite your future using the alternate description."
 	if has_archive_key:
-		return "Unlock and enter the central archive."
+		return "Find and open the hidden archive somewhere in the curator gallery."
 	if curator_rewritten:
 		return "Collect the key from the office desk."
 	if fire_rewritten:
