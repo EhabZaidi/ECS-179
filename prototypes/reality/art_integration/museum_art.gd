@@ -28,16 +28,12 @@ func _ready() -> void:
 		var pickup := museum.get_node(pickup_names[i]) as Node3D
 		_hide_placeholder(pickup)
 		_tex(pickup, card_names[i], Vector2(0.44, 0.29), Vector3(0, 0.025, 0), Vector3(-PI / 2.0, 0, 0))
-	# Frames face inward from the west walls; the imported frame lies in the YZ plane.
-	_gallery_frame("gallery_lobby", Vector3(-3.88, 1.38, -3.8))
-	_gallery_frame("gallery_fire", Vector3(-3.88, 1.38, -14.5))
-	_gallery_frame("gallery_curator", Vector3(-3.88, 1.38, -26.0))
-	_gallery_frame("gallery_office", Vector3(4.48 if main_map != null else 4.38, 1.38, -26.3))
-	_gallery_frame("gallery_archive", Vector3(-3.88, 1.38, -34.0))
-	var plaque := _model(museum, "description_plaque", Vector3(-3.84, 1.15, -14.5))
-	plaque.rotation.z = PI / 2.0
-	plaque.scale = Vector3.ONE * 1.6
-	_tex(museum, "plaque", Vector2(0.43, 0.15), Vector3(-3.80, 1.15, -14.5), Vector3(0, PI / 2.0, 0))
+	# Paintings include their own gilded borders; wall plaques are decorative only.
+	_gallery_frame("lobby", "The Grand Museum", "A vision of the museum in its former glory.", Vector3(-3.88, 1.95, -3.8))
+	_gallery_frame("great_fire", "City in Flames", "A city consumed by fire; its history survives in fragments.", Vector3(-3.88, 1.95, -14.5))
+	_gallery_frame("curator", "The Curator", "A keeper of objects, records and forgotten histories.", Vector3(-3.88, 1.95, -26.0))
+	_gallery_frame("hidden_study", "Candlelit Study", "A private study of manuscripts and sealed correspondence.", Vector3(4.48 if main_map != null else 4.38, 1.95, -26.0), 2.0)
+	_gallery_frame("archive", "Scholars in the Archive", "The preservation of knowledge across generations.", Vector3(-3.88, 1.95, -34.0))
 	for z in [-4.8, -2.2]:
 		_model(museum, "museum_bench", Vector3(3.55, 0, z), PI)
 		_model(museum, "museum_bench", Vector3(-3.55, 0, z), 0.0)
@@ -84,7 +80,7 @@ func _preflight() -> bool:
 		if not museum.has_node(_source_path(path)):
 			push_error("Museum art expected source node: " + path)
 			ok = false
-	for texture in ["fire_1987", "curator_missing", "escape_future", "gallery_fire", "gallery_lobby", "gallery_curator", "gallery_office", "gallery_archive", "plaque"]:
+	for texture in ["fire_1987", "curator_missing", "escape_future", "plaque"]:
 		var path: String = MODEL_DIR + "textures/" + texture + ".png"
 		if not ResourceLoader.exists(path) or not (load(path) is Texture2D):
 			push_error("Museum art texture missing: " + path)
@@ -317,10 +313,57 @@ func _move_pickup(path: String, at: Vector3) -> void:
 	col.position.y = 0.055
 
 # All artwork is decorative. The original interactions and collision paths stay intact.
-func _gallery_frame(texture_name: String, at: Vector3) -> void:
-	var frame := _model(museum, "picture_frame", at)
-	frame.name = texture_name + "_Frame"
-	_tex(frame, texture_name, Vector2(1.34, 0.73), Vector3(0.025, 0.43, 0), Vector3(0, PI / 2.0, 0))
+func _gallery_frame(texture_name: String, heading: String, description: String, at: Vector3, width: float = 2.8) -> void:
+	var texture_path := MODEL_DIR + "textures/paintings/" + texture_name + ".png"
+	var texture := load(texture_path) as Texture2D
+	if texture == null:
+		push_warning("Painting unavailable: " + texture_path)
+		return
+	var height := width * float(texture.get_height()) / float(texture.get_width())
+	var piece := Node3D.new()
+	piece.name = texture_name + "_GalleryPiece"
+	museum.add_child(piece)
+	piece.position = at
+	piece.rotation.y = PI / 2.0
+	var canvas := QuadMesh.new()
+	canvas.size = Vector2(width, height)
+	var paint := StandardMaterial3D.new()
+	paint.albedo_texture = texture
+	paint.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	canvas.material = paint
+	var artwork := MeshInstance3D.new()
+	artwork.mesh = canvas
+	piece.add_child(artwork)
+	# Keep plaque centered below the frame, with room for two lines of text.
+	var plaque_y := -height / 2.0 - 0.25
+	var plate := MeshInstance3D.new()
+	var plate_mesh := BoxMesh.new()
+	plate_mesh.size = Vector3(width * 0.49, 0.34, 0.035)
+	var plate_mat := StandardMaterial3D.new()
+	plate_mat.albedo_color = Color(0.16, 0.105, 0.055)
+	plate_mat.roughness = 0.85
+	plate_mesh.material = plate_mat
+	plate.mesh = plate_mesh
+	piece.add_child(plate)
+	plate.position = Vector3(0, plaque_y, 0.025)
+	var title_label := Label3D.new()
+	title_label.text = heading
+	title_label.font_size = 48
+	title_label.pixel_size = 0.0022
+	title_label.modulate = Color(0.98, 0.88, 0.67)
+	title_label.outline_size = 0
+	piece.add_child(title_label)
+	title_label.position = Vector3(0, plaque_y + 0.075, 0.05)
+	var detail := Label3D.new()
+	detail.text = description
+	detail.font_size = 30
+	detail.pixel_size = 0.0015
+	detail.modulate = Color(0.92, 0.85, 0.72)
+	detail.outline_size = 0
+	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	detail.width = width * 0.45 / detail.pixel_size
+	piece.add_child(detail)
+	detail.position = Vector3(0, plaque_y - 0.055, 0.05)
 
 # Debug-only room tour: F1-F5, no puzzle state mutation or AI changes.
 func _unhandled_input(event: InputEvent) -> void:
