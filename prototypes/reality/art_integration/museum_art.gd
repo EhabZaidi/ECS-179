@@ -19,8 +19,8 @@ func _ready() -> void:
 	# Each exhibit retains its original interaction body and script.
 	# The card is a child of a RealityVariant, so restart hides it again.
 	_setup_exhibit("FireExhibit", "fire_rewritten", "fire_1987", Vector3(-2.95, 0.6, -13.25), Vector3(-3.02, 0, -11.9))
-	_setup_exhibit("CuratorExhibit", "curator_rewritten", "curator_missing", Vector3(2.35, 0.6, -27.7), Vector3(3.15, 0, -28.7))
-	_setup_exhibit("FinalExhibit", "final_rewritten", "escape_future", Vector3(-2.1, 0.6, -33.5), Vector3(-3.15, 0, -34.5))
+	_setup_exhibit("CuratorExhibit", "curator_rewritten", "curator_missing", Vector3(2.35, 0.6, -27.7), Vector3(3.05, 0, -22.8))
+	_setup_exhibit("FinalExhibit", "final_rewritten", "escape_future", Vector3(-1.65, 0.6, -34.6), Vector3(-3.05, 0, -32.0))
 	if museum.has_node("StaticArt"):
 		_use_saved_furniture()
 	else:
@@ -115,9 +115,9 @@ func _setup_exhibit(path: String, flag: String, card: String, stand_at: Vector3,
 	# Align the interaction collision to the stand rather than to the old cube.
 	var col := body.get_node("CollisionShape3D") as CollisionShape3D
 	var box := BoxShape3D.new()
-	box.size = Vector3(0.85, 1.32, 0.49)
+	box.size = Vector3(0.85, 1.65, 0.85)
 	col.shape = box
-	col.transform = Transform3D(Basis.IDENTITY, Vector3(0, 0.06, 0))
+	col.transform = Transform3D(Basis.IDENTITY, Vector3(0, 0.225, 0))
 	# Fire gallery already has a permanently broken display; keep only that one.
 	if flag == "fire_rewritten":
 		return
