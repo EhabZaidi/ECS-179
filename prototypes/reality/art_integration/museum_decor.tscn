@@ -1,0 +1,310 @@
+[gd_scene load_steps=30 format=3]
+
+[ext_resource type="PackedScene" path="res://art_integration/museum_bench.tscn" id="bench"]
+[ext_resource type="PackedScene" path="res://art_integration/bookshelf.tscn" id="shelf"]
+[ext_resource type="PackedScene" path="res://art_integration/models/table.glb" id="table"]
+[ext_resource type="Script" path="res://art_integration/editable_table.gd" id="table_script"]
+[ext_resource type="Texture2D" path="res://art_integration/textures/paintings/lobby.png" id="lobby"]
+[ext_resource type="Texture2D" path="res://art_integration/textures/paintings/great_fire.png" id="great_fire"]
+[ext_resource type="Texture2D" path="res://art_integration/textures/paintings/curator.png" id="curator"]
+[ext_resource type="Texture2D" path="res://art_integration/textures/paintings/hidden_study.png" id="hidden_study"]
+[ext_resource type="Texture2D" path="res://art_integration/textures/paintings/archive.png" id="archive"]
+
+[sub_resource type="BoxShape3D" id="table_col"]
+size = Vector3(0.85, 0.76, 0.85)
+
+[sub_resource type="BoxShape3D" id="shelf_col"]
+size = Vector3(1.66, 2.17, 0.575)
+
+[sub_resource type="StandardMaterial3D" id="rug_mat"]
+albedo_color = Color(0.7, 0.15, 0.12, 1)
+roughness = 0.95
+
+[sub_resource type="PlaneMesh" id="rug_mesh"]
+material = SubResource("rug_mat")
+size = Vector2(2, 7.5)
+
+[sub_resource type="StandardMaterial3D" id="plate_mat"]
+albedo_color = Color(0.16, 0.105, 0.055, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="lobby_mat"]
+shading_mode = 0
+albedo_texture = ExtResource("lobby")
+
+[sub_resource type="QuadMesh" id="lobby_quad"]
+material = SubResource("lobby_mat")
+size = Vector2(2.8, 2.0999999999999996)
+
+[sub_resource type="BoxMesh" id="lobby_plate"]
+material = SubResource("plate_mat")
+size = Vector3(1.3719999999999999, 0.34, 0.035)
+
+[sub_resource type="StandardMaterial3D" id="great_fire_mat"]
+shading_mode = 0
+albedo_texture = ExtResource("great_fire")
+
+[sub_resource type="QuadMesh" id="great_fire_quad"]
+material = SubResource("great_fire_mat")
+size = Vector2(2.8, 2.0999999999999996)
+
+[sub_resource type="BoxMesh" id="great_fire_plate"]
+material = SubResource("plate_mat")
+size = Vector3(1.3719999999999999, 0.34, 0.035)
+
+[sub_resource type="StandardMaterial3D" id="curator_mat"]
+shading_mode = 0
+albedo_texture = ExtResource("curator")
+
+[sub_resource type="QuadMesh" id="curator_quad"]
+material = SubResource("curator_mat")
+size = Vector2(2.8, 2.0999999999999996)
+
+[sub_resource type="BoxMesh" id="curator_plate"]
+material = SubResource("plate_mat")
+size = Vector3(1.3719999999999999, 0.34, 0.035)
+
+[sub_resource type="StandardMaterial3D" id="hidden_study_mat"]
+shading_mode = 0
+albedo_texture = ExtResource("hidden_study")
+
+[sub_resource type="QuadMesh" id="hidden_study_quad"]
+material = SubResource("hidden_study_mat")
+size = Vector2(2, 1.5)
+
+[sub_resource type="BoxMesh" id="hidden_study_plate"]
+material = SubResource("plate_mat")
+size = Vector3(0.98, 0.34, 0.035)
+
+[sub_resource type="StandardMaterial3D" id="archive_mat"]
+shading_mode = 0
+albedo_texture = ExtResource("archive")
+
+[sub_resource type="QuadMesh" id="archive_quad"]
+material = SubResource("archive_mat")
+size = Vector2(2.8, 2.0999999999999996)
+
+[sub_resource type="BoxMesh" id="archive_plate"]
+material = SubResource("plate_mat")
+size = Vector3(1.3719999999999999, 0.34, 0.035)
+
+[node name="StaticArt" type="Node3D"]
+
+[node name="Lobby" type="Node3D" parent="."]
+
+
+[node name="FireGallery" type="Node3D" parent="."]
+
+
+[node name="CuratorGallery" type="Node3D" parent="."]
+
+
+[node name="HiddenOffice" type="Node3D" parent="."]
+
+
+[node name="Archive" type="Node3D" parent="."]
+
+
+[node name="Bench1" parent="Lobby" instance=ExtResource("bench")]
+position = Vector3(3.55, 0, -3.55)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Bench2" parent="Lobby" instance=ExtResource("bench")]
+position = Vector3(3.55, 0, -0.45)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="LobbyTable" type="StaticBody3D" parent="Lobby"]
+position = Vector3(3.35, 0, -2)
+
+[node name="Visual" type="Node3D" parent="Lobby/LobbyTable"]
+script = ExtResource("table_script")
+
+[node name="ImportedModel" parent="Lobby/LobbyTable/Visual" instance=ExtResource("table")]
+
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Lobby/LobbyTable"]
+position = Vector3(0, 0.38, 0)
+shape = SubResource("table_col")
+
+[node name="FireTable" type="StaticBody3D" parent="FireGallery"]
+position = Vector3(3.25, 0, -14.25)
+
+[node name="Visual" type="Node3D" parent="FireGallery/FireTable"]
+script = ExtResource("table_script")
+
+[node name="ImportedModel" parent="FireGallery/FireTable/Visual" instance=ExtResource("table")]
+
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FireGallery/FireTable"]
+position = Vector3(0, 0.38, 0)
+shape = SubResource("table_col")
+
+[node name="Bookshelf" type="StaticBody3D" parent="HiddenOffice"]
+position = Vector3(7.55, 0, -26.98)
+
+[node name="Model" parent="HiddenOffice/Bookshelf" instance=ExtResource("shelf")]
+
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HiddenOffice/Bookshelf"]
+position = Vector3(0, 1.085, 0)
+shape = SubResource("shelf_col")
+
+[node name="RedRug" type="MeshInstance3D" parent="Lobby"]
+position = Vector3(0, 0.025, -2)
+mesh = SubResource("rug_mesh")
+cast_shadow = 0
+
+[node name="Painting" type="Node3D" parent="Lobby"]
+position = Vector3(-3.88, 1.95, -3.8)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="Canvas" type="MeshInstance3D" parent="Lobby/Painting"]
+mesh = SubResource("lobby_quad")
+
+[node name="DescriptionPlaque" type="Node3D" parent="Lobby/Painting"]
+position = Vector3(0, -1.2999999999999998, 0.025)
+
+[node name="Plate" type="MeshInstance3D" parent="Lobby/Painting/DescriptionPlaque"]
+mesh = SubResource("lobby_plate")
+
+[node name="Title" type="Label3D" parent="Lobby/Painting/DescriptionPlaque"]
+position = Vector3(0, 0.075, 0.025)
+text = "The Grand Museum"
+font_size = 48
+pixel_size = 0.0022
+modulate = Color(0.98, 0.88, 0.67, 1)
+outline_size = 0
+
+[node name="Description" type="Label3D" parent="Lobby/Painting/DescriptionPlaque"]
+position = Vector3(0, -0.055, 0.025)
+text = "A vision of the museum in its former glory."
+font_size = 30
+pixel_size = 0.0015
+modulate = Color(0.92, 0.85, 0.72, 1)
+outline_size = 0
+autowrap_mode = 3
+width = 840
+
+[node name="Painting" type="Node3D" parent="FireGallery"]
+position = Vector3(-3.88, 1.95, -14.5)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="Canvas" type="MeshInstance3D" parent="FireGallery/Painting"]
+mesh = SubResource("great_fire_quad")
+
+[node name="DescriptionPlaque" type="Node3D" parent="FireGallery/Painting"]
+position = Vector3(0, -1.2999999999999998, 0.025)
+
+[node name="Plate" type="MeshInstance3D" parent="FireGallery/Painting/DescriptionPlaque"]
+mesh = SubResource("great_fire_plate")
+
+[node name="Title" type="Label3D" parent="FireGallery/Painting/DescriptionPlaque"]
+position = Vector3(0, 0.075, 0.025)
+text = "City in Flames"
+font_size = 48
+pixel_size = 0.0022
+modulate = Color(0.98, 0.88, 0.67, 1)
+outline_size = 0
+
+[node name="Description" type="Label3D" parent="FireGallery/Painting/DescriptionPlaque"]
+position = Vector3(0, -0.055, 0.025)
+text = "A city consumed by fire; its history survives in fragments."
+font_size = 30
+pixel_size = 0.0015
+modulate = Color(0.92, 0.85, 0.72, 1)
+outline_size = 0
+autowrap_mode = 3
+width = 840
+
+[node name="Painting" type="Node3D" parent="CuratorGallery"]
+position = Vector3(-3.88, 1.95, -26)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="Canvas" type="MeshInstance3D" parent="CuratorGallery/Painting"]
+mesh = SubResource("curator_quad")
+
+[node name="DescriptionPlaque" type="Node3D" parent="CuratorGallery/Painting"]
+position = Vector3(0, -1.2999999999999998, 0.025)
+
+[node name="Plate" type="MeshInstance3D" parent="CuratorGallery/Painting/DescriptionPlaque"]
+mesh = SubResource("curator_plate")
+
+[node name="Title" type="Label3D" parent="CuratorGallery/Painting/DescriptionPlaque"]
+position = Vector3(0, 0.075, 0.025)
+text = "The Curator"
+font_size = 48
+pixel_size = 0.0022
+modulate = Color(0.98, 0.88, 0.67, 1)
+outline_size = 0
+
+[node name="Description" type="Label3D" parent="CuratorGallery/Painting/DescriptionPlaque"]
+position = Vector3(0, -0.055, 0.025)
+text = "A keeper of objects, records and forgotten histories."
+font_size = 30
+pixel_size = 0.0015
+modulate = Color(0.92, 0.85, 0.72, 1)
+outline_size = 0
+autowrap_mode = 3
+width = 840
+
+[node name="Painting" type="Node3D" parent="HiddenOffice"]
+position = Vector3(4.48, 1.95, -26)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="Canvas" type="MeshInstance3D" parent="HiddenOffice/Painting"]
+mesh = SubResource("hidden_study_quad")
+
+[node name="DescriptionPlaque" type="Node3D" parent="HiddenOffice/Painting"]
+position = Vector3(0, -1, 0.025)
+
+[node name="Plate" type="MeshInstance3D" parent="HiddenOffice/Painting/DescriptionPlaque"]
+mesh = SubResource("hidden_study_plate")
+
+[node name="Title" type="Label3D" parent="HiddenOffice/Painting/DescriptionPlaque"]
+position = Vector3(0, 0.075, 0.025)
+text = "Candlelit Study"
+font_size = 48
+pixel_size = 0.0022
+modulate = Color(0.98, 0.88, 0.67, 1)
+outline_size = 0
+
+[node name="Description" type="Label3D" parent="HiddenOffice/Painting/DescriptionPlaque"]
+position = Vector3(0, -0.055, 0.025)
+text = "A private study of manuscripts and sealed correspondence."
+font_size = 30
+pixel_size = 0.0015
+modulate = Color(0.92, 0.85, 0.72, 1)
+outline_size = 0
+autowrap_mode = 3
+width = 600
+
+[node name="Painting" type="Node3D" parent="Archive"]
+position = Vector3(-3.88, 1.95, -34)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="Canvas" type="MeshInstance3D" parent="Archive/Painting"]
+mesh = SubResource("archive_quad")
+
+[node name="DescriptionPlaque" type="Node3D" parent="Archive/Painting"]
+position = Vector3(0, -1.2999999999999998, 0.025)
+
+[node name="Plate" type="MeshInstance3D" parent="Archive/Painting/DescriptionPlaque"]
+mesh = SubResource("archive_plate")
+
+[node name="Title" type="Label3D" parent="Archive/Painting/DescriptionPlaque"]
+position = Vector3(0, 0.075, 0.025)
+text = "Scholars in the Archive"
+font_size = 48
+pixel_size = 0.0022
+modulate = Color(0.98, 0.88, 0.67, 1)
+outline_size = 0
+
+[node name="Description" type="Label3D" parent="Archive/Painting/DescriptionPlaque"]
+position = Vector3(0, -0.055, 0.025)
+text = "The preservation of knowledge across generations."
+font_size = 30
+pixel_size = 0.0015
+modulate = Color(0.92, 0.85, 0.72, 1)
+outline_size = 0
+autowrap_mode = 3
+width = 840
