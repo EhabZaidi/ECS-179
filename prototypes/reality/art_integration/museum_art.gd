@@ -3,12 +3,15 @@ extends Node3D
 const MODEL_DIR := "res://art_integration/"
 @export var enable_wall_textures: bool = true
 @export var enable_room_preview: bool = true
-@onready var museum: Node3D = $Museum
+@export var museum_path: NodePath = NodePath("Museum")
+@onready var museum: Node3D = get_node(museum_path)
+var main_map: Node3D
 var suit_pivot: Node3D
 var collector: CharacterBody3D
 var elapsed := 0.0
 
 func _ready() -> void:
+	main_map = museum.get_node_or_null("Museum/Map") as Node3D
 	if not _preflight():
 		return
 	if enable_wall_textures:
@@ -29,15 +32,15 @@ func _ready() -> void:
 	_gallery_frame("gallery_lobby", Vector3(-3.88, 1.38, -3.8))
 	_gallery_frame("gallery_fire", Vector3(-3.88, 1.38, -14.5))
 	_gallery_frame("gallery_curator", Vector3(-3.88, 1.38, -26.0))
-	_gallery_frame("gallery_office", Vector3(4.38, 1.38, -26.3))
+	_gallery_frame("gallery_office", Vector3(4.48 if main_map != null else 4.38, 1.38, -26.3))
 	_gallery_frame("gallery_archive", Vector3(-3.88, 1.38, -34.0))
 	var plaque := _model(museum, "description_plaque", Vector3(-3.84, 1.15, -14.5))
 	plaque.rotation.z = PI / 2.0
 	plaque.scale = Vector3.ONE * 1.6
 	_tex(museum, "plaque", Vector2(0.43, 0.15), Vector3(-3.80, 1.15, -14.5), Vector3(0, PI / 2.0, 0))
-	_model(museum, "museum_bench", Vector3(3.1, 0, -4.8))
-	_model(museum, "museum_bench", Vector3(-3.1, 0, -4.8))
-	_model(museum, "museum_bench", Vector3(3.1, 0, -2.2))
+	for z in [-4.8, -2.2]:
+		_model(museum, "museum_bench", Vector3(3.55, 0, z), -PI / 2.0)
+		_model(museum, "museum_bench", Vector3(-3.55, 0, z), PI / 2.0)
 	# A permanently damaged case in the fire gallery, away from the puzzle stand.
 	var old_case_anchor := Node3D.new()
 	old_case_anchor.name = "OldFireDisplay"
@@ -54,7 +57,7 @@ func _ready() -> void:
 	_replace("G1_WallBreached/Rubble1", "broken_columns", Vector3(0, -0.2, 0))
 	_replace("G1_WallBreached/Rubble2", "broken_columns", Vector3(0, -0.2, 0), PI)
 	for rubble_path in ["G1_WallBreached/Rubble1", "G1_WallBreached/Rubble2"]:
-		var rubble := museum.get_node(rubble_path).get_node("broken_columns") as Node3D
+		var rubble := museum.get_node(_source_path(rubble_path)).get_node("broken_columns") as Node3D
 		rubble.scale = Vector3(0.65, 1.0, 0.65)
 	collector = museum.get_node("Collector") as CharacterBody3D
 	_hide_placeholder(collector)
@@ -65,6 +68,11 @@ func _ready() -> void:
 	_model(suit_pivot, "suit", Vector3.ZERO, PI)
 	print("Museum art layer loaded; Collector activates after fire rewrite.")
 
+func _source_path(path: String) -> String:
+	if main_map != null and path.begins_with("G1_WallBreached/"):
+		return "Museum/Map/" + path.replace("G1_WallBreached/", "G1_FireWall_Breached/")
+	return path
+
 func _preflight() -> bool:
 	var ok := true
 	for asset in ["bookshelf", "broken_columns", "broken_into_display_case", "chair", "chair_desk", "description_plaque", "display_case", "exhibit_descrption_stand", "museum_bench", "pedestal", "picture_frame", "suit"]:
@@ -73,7 +81,7 @@ func _preflight() -> bool:
 			push_error("Museum art missing or failed to import: " + path)
 			ok = false
 	for path in ["FireExhibit", "CuratorExhibit", "FinalExhibit", "FireBench", "CuratorDesk", "OfficeDesk", "ArchiveDesk", "FirePickup", "CuratorPickup", "EscapePickup", "ArchiveKey", "G1_WallBreached/Rubble1", "G1_WallBreached/Rubble2", "Collector"]:
-		if not museum.has_node(path):
+		if not museum.has_node(_source_path(path)):
 			push_error("Museum art expected source node: " + path)
 			ok = false
 	for texture in ["fire_1987", "curator_missing", "escape_future", "gallery_fire", "gallery_lobby", "gallery_curator", "gallery_office", "gallery_archive", "plaque"]:
@@ -129,7 +137,7 @@ func _model(parent: Node3D, asset: String, at: Vector3, yaw: float = 0.0) -> Nod
 	return instance
 
 func _replace(path: String, asset: String, at: Vector3, yaw: float = 0.0) -> void:
-	var body := museum.get_node(path) as Node3D
+	var body := museum.get_node(_source_path(path)) as Node3D
 	_hide_placeholder(body)
 	_model(body, asset, at, yaw)
 
@@ -213,19 +221,24 @@ func _wall_material(texture_name: String, tint: Color) -> StandardMaterial3D:
 	return mat
 
 func _style_architecture() -> void:
-	var shell := museum.get_node_or_null("Museum")
-	if shell == null:
-		return
 	var aged := _wall_material("aged_plaster", Color(0.83, 0.79, 0.72))
-	# Apply to the final CSG surface only; leave geometry, roof and collision intact.
-	shell.material_override = aged
+	if main_map != null:
+		for room in main_map.get_children():
+			if room is CSGCombiner3D:
+				room.material_override = aged
+	else:
+		var shell := museum.get_node_or_null("Museum") as CSGCombiner3D
+		if shell == null:
+			return
+		shell.material_override = aged
 	# Thin visual-only planes cover the existing floor without changing physics.
 	_floor_surface("MainFloorArt", Vector3(0, 0.008, -19), Vector2(8.0, 38.0), "stone_floor", Color(0.92, 0.89, 0.84))
 	_floor_surface("OfficeFloorArt", Vector3(6.65, 0.008, -25), Vector2(4.7, 5.0), "stone_floor", Color(0.86, 0.80, 0.71))
 	var colors := {"Light_R1": Color(1.0, 0.86, 0.68), "Light_R2": Color(1.0, 0.73, 0.52), "Light_R3": Color(0.80, 0.86, 0.96), "Light_R4": Color(1.0, 0.87, 0.68), "Light_R5": Color(0.66, 0.79, 0.94)}
 	for light_name in colors:
-		var light := museum.get_node_or_null(light_name) as OmniLight3D
-		if light != null:
+		var light_root: Node3D = main_map if main_map != null else museum
+		var light := light_root.get_node_or_null(light_name) as OmniLight3D
+		if light != null and not (main_map != null and light_name == "Light_R2"):
 			light.light_color = colors[light_name]
 			light.light_energy = 1.15
 
