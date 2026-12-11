@@ -693,7 +693,7 @@ func _move_pickup(path: String, at: Vector3) -> void:
 	var shape := BoxShape3D.new()
 	shape.size = Vector3(0.48, 0.12, 0.33)
 	col.shape = shape
-	col.position.y = 0.055
+	col.position = Vector3(0, 0.055, 0)
 
 # All artwork is decorative. The original interactions and collision paths stay intact.
 func _gallery_frame(texture_name: String, heading: String, description: String, at: Vector3, width: float = 2.8) -> void:
