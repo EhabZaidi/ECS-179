@@ -8,7 +8,7 @@ The Museum of Tomorrow is a first-person psychological horror puzzle game. The p
 
 ## Project Resources
 
-- **Web playable version:** [itch.io link, adding soon]
+- **Web playable version:** [Play on itch.io](https://ehabraza.itch.io/museum-of-tomorrow)
 - **Trailer:** [Watch the trailer](docs/media/trailer.mp4)
 - **Press kit:** [docs/presskit.md](docs/presskit.md)
 - **Design and narrative package:** [docs/README.md](docs/README.md) (plan, museum layout, puzzle specifications, story and team handoffs)
