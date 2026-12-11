@@ -36,7 +36,6 @@ func _ready() -> void:
 	_gallery_frame("archive", "Scholars in the Archive", "The preservation of knowledge across generations.", Vector3(-3.88, 1.95, -34.0))
 	for z in [-4.8, -2.2]:
 		_model(museum, "museum_bench", Vector3(3.55, 0, z), PI)
-		_model(museum, "museum_bench", Vector3(-3.55, 0, z), 0.0)
 	# A permanently damaged case in the fire gallery, away from the puzzle stand.
 	var old_case_anchor := Node3D.new()
 	old_case_anchor.name = "OldFireDisplay"
@@ -240,6 +239,18 @@ func _style_architecture() -> void:
 	# Thin visual-only planes cover the existing floor without changing physics.
 	_floor_surface("MainFloorArt", Vector3(0, 0.008, -19), Vector2(8.0, 38.0), "stone_floor", Color(0.92, 0.89, 0.84))
 	_floor_surface("OfficeFloorArt", Vector3(6.65, 0.008, -25), Vector2(4.7, 5.0), "stone_floor", Color(0.86, 0.80, 0.71))
+	# Separate visual ceiling panels hide the repeated wall projection overhead.
+	if main_map != null:
+		for room_data in [[Vector3(0, 3.485, -2), Vector2(8, 10)], [Vector3(0, 3.485, -13.4), Vector2(8, 12)], [Vector3(0, 3.485, -24.8), Vector2(8, 10)], [Vector3(6.9, 3.485, -24.8), Vector2(5, 5)], [Vector3(0, 3.485, -34.2), Vector2(8, 8)], [Vector3(7.15, 3.485, -10.2), Vector2(5.5, 3)], [Vector3(8.4, 3.485, -13.2), Vector2(3, 3)], [Vector3(7.15, 3.485, -16.2), Vector2(5.5, 3)]]:
+			var ceiling_mat := StandardMaterial3D.new()
+			ceiling_mat.albedo_color = Color(0.46, 0.43, 0.39)
+			ceiling_mat.roughness = 1.0
+			_surface_panel("CeilingArt", room_data[0], room_data[1], ceiling_mat, true)
+	var marble := _optional_surface_material("lobby_marble.jpg", Color(0.85, 0.83, 0.79), Vector3(0.32, 0.32, 0.32))
+	marble.roughness = 0.55
+	_surface_panel("LobbyMarble", Vector3(0, 0.015, -2), Vector2(7.98, 9.98), marble)
+	var rug := _optional_surface_material("lobby_rug.jpg", Color(0.7, 0.15, 0.12), Vector3(1.6, 1.6, 1.6))
+	_surface_panel("LobbyRedRunner", Vector3(0, 0.025, -2), Vector2(2.0, 7.5), rug)
 	var colors := {"Light_R1": Color(1.0, 0.86, 0.68), "Light_R2": Color(1.0, 0.73, 0.52), "Light_R3": Color(0.80, 0.86, 0.96), "Light_R4": Color(1.0, 0.87, 0.68), "Light_R5": Color(0.66, 0.79, 0.94)}
 	for light_name in colors:
 		var light_root: Node3D = main_map if main_map != null else museum
@@ -248,6 +259,32 @@ func _style_architecture() -> void:
 			light.light_color = colors[light_name]
 			light.light_energy = 1.15
 
+
+func _optional_surface_material(file_name: String, fallback: Color, uv_scale: Vector3) -> StandardMaterial3D:
+	var mat := StandardMaterial3D.new()
+	var path := MODEL_DIR + "textures/" + file_name
+	mat.albedo_color = fallback
+	if ResourceLoader.exists(path):
+		mat.albedo_texture = load(path) as Texture2D
+		mat.albedo_color = Color.WHITE
+	mat.roughness = 0.95
+	mat.uv1_triplanar = true
+	mat.uv1_world_triplanar = true
+	mat.uv1_scale = uv_scale
+	return mat
+
+func _surface_panel(node_name: String, at: Vector3, size: Vector2, mat: StandardMaterial3D, ceiling: bool = false) -> void:
+	var plane := PlaneMesh.new()
+	plane.size = size
+	plane.material = mat
+	var panel := MeshInstance3D.new()
+	panel.name = node_name
+	panel.mesh = plane
+	panel.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	museum.add_child(panel, true)
+	panel.position = at
+	if ceiling:
+		panel.rotation.x = PI
 
 func _floor_surface(node_name: String, at: Vector3, size: Vector2, texture_name: String, tint: Color) -> void:
 	var plane := PlaneMesh.new()
