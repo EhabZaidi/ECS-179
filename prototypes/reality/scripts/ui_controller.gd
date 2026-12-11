@@ -85,13 +85,11 @@ func update_ui():
 func open_inventory():
 	previous_mouse_mode = Input.mouse_mode
 	inventory.open_inventory()
-	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 # Close inventory
 func close_inventory():
 	inventory.close_inventory()
-	get_tree().paused = false
 	Input.mouse_mode = previous_mouse_mode
 
 # Open pause menu

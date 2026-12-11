@@ -422,6 +422,7 @@ game_ui_path = NodePath("../GameUI")
 
 [node name="Collector" parent="." unique_id=853072469 instance=ExtResource("4_ext")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0.05, -13.2)
+patrol_speed = 2.5
 capture_distance = 1.0
 patrol_route_path = NodePath("../PatrolRoute")
 spawn_point_path = NodePath("../CollectorSpawn")
