@@ -45,15 +45,21 @@ func _ready() -> void:
 	_add_saved_prop_collisions()
 	_ensure_gallery_floor_collision()
 	_add_lobby_columns()
-	# A permanently damaged case in the fire gallery, away from the puzzle stand.
-	var old_case_anchor := Node3D.new()
-	old_case_anchor.name = "OldFireDisplay"
-	museum.add_child(old_case_anchor)
-	old_case_anchor.position = Vector3(-3.02, 0, -11.9)
-	var old_case := _model(old_case_anchor, "broken_into_display_case", Vector3.ZERO, PI / 2.0)
-	old_case.scale = Vector3(1.55, 1.65, 1.55)
-	_add_prop_collision(old_case)
-	_glass_shards(old_case_anchor)
+	# Two versions of the same exhibit share a location and switch with the rewrite.
+	var normal_case := _variant(museum, "FireDisplayNormal", false)
+	normal_case.position = Vector3(-3.02, 0, -11.9)
+	var intact := _model(normal_case, "display_case", Vector3.ZERO, PI / 2.0)
+	intact.scale = Vector3(1.55, 1.65, 1.55)
+	_add_prop_collision(intact, true)
+	var altered_case := _variant(museum, "FireDisplayAltered", true)
+	altered_case.position = normal_case.position
+	var broken := _model(altered_case, "broken_into_display_case", Vector3.ZERO, PI / 2.0)
+	broken.scale = intact.scale
+	_add_prop_collision(broken, true)
+	_glass_shards(altered_case)
+	# Children were added after _ready; reapply state to their new colliders.
+	normal_case.apply(GameState.fire_rewritten)
+	altered_case.apply(GameState.fire_rewritten)
 	# Office seating is included in the new desk model.
 	var debris := _variant(museum, "BrokenPillarReveal", true)
 	var pillar := _model(debris, "broken_columns", Vector3(-3.2, 0, -16.2), PI / 2.0)
@@ -571,8 +577,8 @@ func _replace_key_visual() -> void:
 
 # Build simple, solid collision from the visible model at its saved transform.
 # Use a separate body so interactive pickups retain their existing raycast targets.
-func _add_prop_collision(prop: Node3D) -> void:
-	if prop == null or not prop.is_visible_in_tree() or prop.has_node("ArtSolid"):
+func _add_prop_collision(prop: Node3D, include_hidden: bool = false) -> void:
+	if prop == null or (not include_hidden and not prop.is_visible_in_tree()) or prop.has_node("ArtSolid"):
 		return
 	# Keep collision in world-sized units; imported GLBs can have extreme scales.
 	var bounds := _mesh_bounds(prop, museum)
