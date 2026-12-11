@@ -34,8 +34,9 @@ func _ready() -> void:
 	_gallery_frame("curator", "The Curator", "A keeper of objects, records and forgotten histories.", Vector3(-3.88, 1.95, -26.0))
 	_gallery_frame("hidden_study", "Candlelit Study", "A private study of manuscripts and sealed correspondence.", Vector3(4.48 if main_map != null else 4.38, 1.95, -26.0), 2.0)
 	_gallery_frame("archive", "Scholars in the Archive", "The preservation of knowledge across generations.", Vector3(-3.88, 1.95, -34.0))
-	for z in [-4.8, -2.2]:
+	for z in [-3.55, -0.45]:
 		_model(museum, "museum_bench", Vector3(3.55, 0, z), PI)
+	_add_table("LobbyTable", Vector3(3.35, 0, -2.0))
 	# A permanently damaged case in the fire gallery, away from the puzzle stand.
 	var old_case_anchor := Node3D.new()
 	old_case_anchor.name = "OldFireDisplay"
@@ -221,10 +222,12 @@ func _wall_material(texture_name: String, tint: Color) -> StandardMaterial3D:
 
 func _style_architecture() -> void:
 	var aged := _wall_material("aged_plaster", Color(0.83, 0.79, 0.72))
+	var marble := _optional_surface_material("lobby_marble.jpg", Color(0.85, 0.83, 0.79), Vector3(0.32, 0.32, 0.32))
+	marble.roughness = 0.55
 	if main_map != null:
 		for room in main_map.get_children():
 			if room is CSGCombiner3D:
-				room.material_override = aged
+				room.material_override = marble if room.name == "R1_LOBBY" else aged
 				if room.name in ["R2_EAST_FIRE_GALLERY", "R6_SERVICE_LOOP"] and ResourceLoader.exists(MODEL_DIR + "textures/burned_wall_pattern.jpg"):
 					var burned := _wall_material("burned_wall_pattern", Color(0.85, 0.82, 0.78))
 					burned.uv1_scale = Vector3(0.24, 0.24, 0.24)
@@ -245,9 +248,7 @@ func _style_architecture() -> void:
 			var ceiling_mat := StandardMaterial3D.new()
 			ceiling_mat.albedo_color = Color(0.46, 0.43, 0.39)
 			ceiling_mat.roughness = 1.0
-			_surface_panel("CeilingArt", room_data[0], room_data[1], ceiling_mat, true)
-	var marble := _optional_surface_material("lobby_marble.jpg", Color(0.85, 0.83, 0.79), Vector3(0.32, 0.32, 0.32))
-	marble.roughness = 0.55
+			_surface_panel("CeilingArt", room_data[0], room_data[1], marble if room_data[0] == Vector3(0, 3.485, -2) else ceiling_mat, true)
 	_surface_panel("LobbyMarble", Vector3(0, 0.015, -2), Vector2(7.98, 9.98), marble)
 	var rug := _optional_surface_material("lobby_rug.jpg", Color(0.7, 0.15, 0.12), Vector3(1.6, 1.6, 1.6))
 	_surface_panel("LobbyRedRunner", Vector3(0, 0.025, -2), Vector2(2.0, 7.5), rug)
@@ -302,8 +303,12 @@ func _floor_surface(node_name: String, at: Vector3, size: Vector2, texture_name:
 # Replace furniture meshes while keeping the original gameplay bodies and pickup scripts.
 func _replace_furniture() -> void:
 	# Bench is 1.60 m long and approximately 0.72 m tall after normalization.
-	_support("FireBench", "museum_bench", Vector3(2.5, 0, -10.5), Vector3.ONE, PI / 2.0, Vector3(0.49, 0.72, 1.60))
-	_move_pickup("FirePickup", Vector3(2.5, 0.74, -10.5))
+	_support("FireBench", "museum_bench", Vector3(3.35, 0, -12.6), Vector3.ONE, PI, Vector3(0.49, 0.72, 1.60))
+	var table_at := Vector3(3.25, 0, -14.25)
+	if _add_table("FireTable", table_at):
+		_move_pickup("FirePickup", table_at + Vector3(0, 0.78, 0))
+	else:
+		_move_pickup("FirePickup", Vector3(3.35, 0.74, -12.6))
 	# Keep the pedestal against the west wall, away from the central patrol lane.
 	_support("CuratorDesk", "pedestal", Vector3(-3.2, 0, -22.5), Vector3(1.15, 0.72, 1.15), 0.0, Vector3(0.73, 0.864, 0.73))
 	_move_pickup("CuratorPickup", Vector3(-3.2, 0.885, -22.5))
@@ -327,6 +332,50 @@ func _replace_furniture() -> void:
 	# Final pickup rests on its own display pedestal, not a brown box.
 	_support("ArchiveDesk", "pedestal", Vector3(3, 0, -31.5), Vector3(1.15, 0.72, 1.15), 0.0, Vector3(0.73, 0.864, 0.73))
 	_move_pickup("EscapePickup", Vector3(3, 0.885, -31.5))
+
+# Normalize the imported table to a usable footprint regardless of Blender units.
+func _mesh_bounds(node: Node3D, relative_to: Node3D) -> AABB:
+	var bounds := AABB()
+	var found := false
+	for child in node.find_children("*", "MeshInstance3D", true, false):
+		var mesh_node := child as MeshInstance3D
+		if mesh_node.mesh == null:
+			continue
+		var local_box := (relative_to.global_transform.affine_inverse() * mesh_node.global_transform) * mesh_node.get_aabb()
+		bounds = bounds.merge(local_box) if found else local_box
+		found = true
+	return bounds
+
+func _add_table(table_name: String, at: Vector3) -> bool:
+	var path := MODEL_DIR + "models/table.glb"
+	if not ResourceLoader.exists(path):
+		push_warning("Table model missing: " + path)
+		return false
+	var packed := load(path) as PackedScene
+	if packed == null:
+		return false
+	var body := StaticBody3D.new()
+	body.name = table_name
+	museum.add_child(body)
+	body.position = at
+	var pivot := Node3D.new()
+	body.add_child(pivot)
+	var model := packed.instantiate() as Node3D
+	pivot.add_child(model)
+	var bounds := _mesh_bounds(pivot, pivot)
+	if bounds.size.x <= 0.001 or bounds.size.y <= 0.001 or bounds.size.z <= 0.001:
+		body.queue_free()
+		return false
+	var target := Vector3(0.85, 0.76, 0.85)
+	pivot.scale = target / bounds.size
+	pivot.position = -Vector3(bounds.get_center().x, bounds.position.y, bounds.get_center().z) * pivot.scale
+	var col := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = target
+	col.shape = box
+	body.add_child(col)
+	col.position.y = target.y / 2.0
+	return true
 
 func _support(path: String, asset: String, floor_at: Vector3, model_scale: Vector3, yaw: float, size: Vector3, offset: Vector3 = Vector3.ZERO) -> void:
 	var body := museum.get_node(path) as Node3D
