@@ -236,8 +236,8 @@ func _style_architecture() -> void:
 					"R3_CURATOR_GALLERY": room.material_override = curator_wall
 					"R4_HIDDEN_OFFICE": room.material_override = study_wall
 					"R5_CENTRAL_ARCHIVE": room.material_override = archive_wall
-				if room.name in ["R2_EAST_FIRE_GALLERY", "R6_SERVICE_LOOP"] and ResourceLoader.exists(MODEL_DIR + "textures/burned_wall_pattern.jpg"):
-					var burned := _wall_material("burned_wall_pattern", Color(0.85, 0.82, 0.78))
+				if room.name in ["R2_EAST_FIRE_GALLERY", "R6_SERVICE_LOOP"] and (ResourceLoader.exists(MODEL_DIR + "textures/fire_wall.jpg") or ResourceLoader.exists(MODEL_DIR + "textures/burned_wall_pattern.jpg")):
+					var burned := _theme_finish("fire_wall.jpg", "burned_wall_pattern.jpg", Color(0.85, 0.82, 0.78))
 					burned.uv1_scale = Vector3(0.12, 0.12, 0.12) if room.name == "R6_SERVICE_LOOP" else Vector3(0.24, 0.24, 0.24)
 					burned.uv1_triplanar_sharpness = 1.0
 					burned.texture_repeat = true
@@ -252,8 +252,8 @@ func _style_architecture() -> void:
 	# Puzzle walls are separate meshes, not part of the CSG room shells.
 	# Texture both intact and breached variants without touching their visibility or collision.
 	var fire_wall := aged
-	if ResourceLoader.exists(MODEL_DIR + "textures/burned_wall_pattern.jpg"):
-		fire_wall = _wall_material("burned_wall_pattern", Color(0.85, 0.82, 0.78))
+	if (ResourceLoader.exists(MODEL_DIR + "textures/fire_wall.jpg") or ResourceLoader.exists(MODEL_DIR + "textures/burned_wall_pattern.jpg")):
+		fire_wall = _theme_finish("fire_wall.jpg", "burned_wall_pattern.jpg", Color(0.85, 0.82, 0.78))
 		fire_wall.uv1_scale = Vector3(0.24, 0.24, 0.24)
 	if main_map != null:
 		for wall_path in ["G1_FireWall_Intact/Wall/MeshInstance3D", "G1_FireWall_Breached/WallLeft/MeshInstance3D", "G1_FireWall_Breached/WallRight/MeshInstance3D", "G1_FireWall_Breached/WallTop/MeshInstance3D"]:
@@ -286,11 +286,11 @@ func _style_architecture() -> void:
 	var archive_floor := _theme_finish("archive_floor.jpg", "stone_floor.jpg", Color(0.78, 0.80, 0.82))
 	archive_floor.uv1_scale = Vector3(0.65, 0.65, 0.65)
 	_surface_panel("ArchiveFloor", Vector3(0, 0.016, -34.2), Vector2(7.99, 7.99), archive_floor)
-	var study_floor := StandardMaterial3D.new()
-	study_floor.albedo_texture = load(MODEL_DIR + "models/table_lacquered_cherry_wood_diff_4k.jpg") as Texture2D
-	study_floor.albedo_color = Color(0.75, 0.66, 0.56)
+	var study_floor := _theme_finish("study_floor.jpg", "stone_floor.jpg", Color(0.75, 0.66, 0.56))
+	study_floor.uv1_triplanar = false
+	study_floor.uv1_world_triplanar = false
 	study_floor.roughness = 0.78
-	study_floor.uv1_scale = Vector3(2.0, 3.0, 1.0)
+	study_floor.uv1_scale = Vector3(2.0, 2.0, 1.0)
 	_surface_panel("OfficeFloorArt", Vector3(6.9, 0.016, -24.8), Vector2(5.0, 5.0), study_floor)
 	# Separate visual ceiling panels hide the repeated wall projection overhead.
 	if main_map != null:
