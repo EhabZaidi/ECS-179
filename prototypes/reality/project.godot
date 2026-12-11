@@ -15,6 +15,10 @@ run/main_scene="res://game.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://cs2n5mb30p485"
+
 [autoload]
 
 GameState="*uid://bxudqt3v68gxm"

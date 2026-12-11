@@ -84,3 +84,5 @@ theme_override_font_sizes/font_size = 18
 text = "[Esc]  Resume Game"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=566832980]

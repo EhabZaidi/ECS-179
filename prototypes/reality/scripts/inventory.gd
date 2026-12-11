@@ -11,10 +11,14 @@ extends CanvasLayer
 @onready var back_button: Button = $Control/ReadingPanel/BackButton
 # Get  selection button
 @onready var select_button: Button = $Control/InventoryPanel/SelectButton
+@onready var open_sound: AudioStreamPlayer = $OpenInventory
+@onready var desc_sound: AudioStreamPlayer = $ReadDescription
+@onready var button_sound: AudioStreamPlayer = $ChooseOption
 
 # Store the highlighted and confirmed description IDs
 var pending_card_id: String = ""
 var selected_card_id: String = ""
+var _is_open: bool=false
 
 # Set up the inventory when game starts
 func _ready():
@@ -28,12 +32,17 @@ func open_inventory():
 	inventory_ui.visible = true
 	inventory_panel.visible = true
 	reading_panel.visible = false
+	if not _is_open:
+		if open_sound and open_sound.stream:
+			open_sound.play()
+	_is_open = true
 
 # Close inventory
 func close_inventory():
 	inventory_ui.visible = false
 	reading_panel.visible = false
 	inventory_panel.visible = true
+	_is_open = false
 
 # Toggle inventory
 func toggle_inventory():
@@ -125,6 +134,7 @@ func update_select_button():
 		select_button.text = "Selected for Placement"
 	else:
 		select_button.text = "Select to Place Exhibit"
+	
 
 # Confirm the highlighted description for placement
 func select_description():
@@ -132,6 +142,8 @@ func select_description():
 		selected_card_id = pending_card_id
 		update_select_button()
 		print("Selected description: ", selected_card_id)
+	if button_sound and button_sound.stream:
+		button_sound.play()
 
 # Return confirmed description ID for exhibit placement
 func get_selected_card_id():
@@ -143,6 +155,8 @@ func read_description(card: Dictionary):
 	reading_text.text = card["text"]
 	inventory_panel.visible = false
 	reading_panel.visible = true
+	if desc_sound and desc_sound.stream:
+		desc_sound.play()
 
 # Return to the inventory from the reading panel
 func back_to_inventory():
@@ -152,3 +166,4 @@ func back_to_inventory():
 # Check whether the inventory is open
 func is_inventory_open():
 	return inventory_ui.visible
+	

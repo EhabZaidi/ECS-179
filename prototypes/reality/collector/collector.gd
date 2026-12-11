@@ -35,6 +35,7 @@ signal state_changed(new_state: State)
 @export var hear_walk_distance := 3.1
 @export var hear_sprint_distance := 6.0
 @export var sprint_threshold := 3.5
+@export var active_noise_stream: AudioStream
 
 var state := State.DORMANT
 var _route: Array[Vector3] = []
@@ -59,9 +60,11 @@ var _ambush_done := false
 
 @onready var _shape: CollisionShape3D = $CollisionShape3D
 @onready var _player: Node3D = get_node(player_path)  
-
+@onready var _noise_player: AudioStreamPlayer3D = $NoisePlayer3D
 
 func _ready() -> void:
+	if _noise_player and active_noise_stream:
+		_noise_player.stream = active_noise_stream
 	add_to_group("respawn_listener")
 	for point in get_node(patrol_route_path).get_children():
 		if point is Node3D:
@@ -108,6 +111,7 @@ func _set_state(new_state: State) -> void:
 	_search_time = 0.0
 	_repath_time = 0.0
 	_wait_time = 0.0
+	_update_noise_for_state(new_state)
 	print("Collector: ", State.keys()[new_state])
 	state_changed.emit(new_state)
 
@@ -136,10 +140,27 @@ func _activate(at: Vector3) -> void:
 
 func _go_dormant() -> void:
 	_set_state(State.DORMANT)
+	_stop_noise()
 	velocity = Vector3.ZERO
 	visible = false
 	_shape.set_deferred("disabled", true)
 
+func _update_noise_for_state(target_state: State) -> void:
+	if _noise_player == null:
+		return
+	var should_make_noise := target_state in [State.CHASE, State.SEARCH, State.HUNT]
+	if not should_make_noise:
+		_stop_noise()
+		return
+	if _noise_player.stream == null and active_noise_stream != null:
+		_noise_player.stream = active_noise_stream
+	if not _noise_player.playing:
+		_noise_player.play()
+
+
+func _stop_noise() -> void:
+	if _noise_player and _noise_player.playing:
+		_noise_player.stop()
 
 ## Called by Mehak's CheckpointManager on Retry/Restart, AFTER the player has been moved.
 func on_player_respawned(checkpoint: String) -> void:

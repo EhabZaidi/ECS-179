@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d0ljp5kpisq26"]
 
 [ext_resource type="Script" uid="uid://kky5cwwg80ov" path="res://scripts/capture_screen.gd" id="1_28kya"]
+[ext_resource type="AudioStream" uid="uid://fmwfqfkj15f5" path="res://sfx/death.wav" id="2_jqu1c"]
 
 [node name="CaptureScreen" type="CanvasLayer" unique_id=1932921011]
 process_mode = 3
@@ -85,3 +86,7 @@ theme_override_font_sizes/font_size = 18
 text = "Your story is not finished."
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="PlayerCaught" type="AudioStreamPlayer" parent="." unique_id=1379401232]
+stream = ExtResource("2_jqu1c")
+bus = &"SFX"

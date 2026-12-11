@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dn7ry6odi6afi"]
 
 [ext_resource type="PackedScene" uid="uid://dnq87qslcolby" path="res://map/world.tscn" id="1_ext"]
-[ext_resource type="PackedScene" path="res://player/player.tscn" id="2_ext"]
+[ext_resource type="PackedScene" uid="uid://cyijbuv0itpfu" path="res://player/player.tscn" id="2_ext"]
 [ext_resource type="PackedScene" uid="uid://rw5bbgqpev0q" path="res://scenes/game_ui.tscn" id="3_ext"]
 [ext_resource type="PackedScene" uid="uid://uw3ova4lqwvi" path="res://collector/collector.tscn" id="4_ext"]
 [ext_resource type="Script" uid="uid://ccatw8cqn8a54" path="res://systems/description_pickup.gd" id="5_ext"]
@@ -19,6 +19,14 @@
 [ext_resource type="PackedScene" path="res://art_integration/museum_decor.tscn" id="16_decor"]
 [ext_resource type="PackedScene" uid="uid://b3ntk6br00v10" path="res://art_integration/models/full_bookshelf.glb" id="20_hb5m1"]
 [ext_resource type="PackedScene" uid="uid://b25261u64s8pb" path="res://art_integration/models/table.glb" id="21_x5p1p"]
+[ext_resource type="AudioStream" uid="uid://dvfpq3h8qj7il" path="res://sfx/ambient-constant.ogg" id="24_f1jbl"]
+[ext_resource type="AudioStream" uid="uid://diplapfufuk62" path="res://sfx/keys.wav" id="25_vaj68"]
+[ext_resource type="AudioStream" uid="uid://b8hckq3oc20l6" path="res://sfx/description-take.wav" id="26_i2p71"]
+[ext_resource type="AudioStream" uid="uid://bvs16qp4kasiy" path="res://sfx/descriptor-place.wav" id="27_xa8c5"]
+[ext_resource type="AudioStream" uid="uid://bmylv3tt5krwd" path="res://sfx/fire.wav" id="28_5b14r"]
+[ext_resource type="AudioStream" uid="uid://q31oxcc0p1es" path="res://sfx/office.wav" id="29_bnpwn"]
+[ext_resource type="AudioStream" uid="uid://dlb338k6dvvvg" path="res://sfx/heartbeat.ogg" id="30_36jdj"]
+[ext_resource type="AudioStream" uid="uid://cqhojtljk1esa" path="res://sfx/door.mp3" id="30_xfvwf"]
 [ext_resource type="PackedScene" uid="uid://3gwe4m4sne73" path="res://art_integration/museum_room_assets/models/candelabra_Brass.glb" id="candelabra_art"]
 [ext_resource type="PackedScene" path="res://art_integration/chair_desk.tscn" id="chair_desk_art"]
 [ext_resource type="PackedScene" path="res://art_integration/museum_bench.tscn" id="museum_bench_art"]
@@ -583,5 +591,51 @@ shape = SubResource("BoxShape3D_vpa8i")
 
 [node name="AmbushSpot" type="Marker3D" parent="." unique_id=1525318497]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, -10.2)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1425315162]
+stream = ExtResource("24_f1jbl")
+autoplay = true
+bus = &"Ambient"
+
+[node name="KeySound" type="AudioStreamPlayer" parent="." unique_id=1836568862]
+unique_name_in_owner = true
+stream = ExtResource("25_vaj68")
+bus = &"SFX"
+
+[node name="DescriptionPickupSound" type="AudioStreamPlayer" parent="." unique_id=960532905]
+unique_name_in_owner = true
+stream = ExtResource("26_i2p71")
+bus = &"SFX"
+
+[node name="DescriptionPlaceSound" type="AudioStreamPlayer" parent="." unique_id=1182070603]
+unique_name_in_owner = true
+stream = ExtResource("27_xa8c5")
+volume_db = -3.0
+bus = &"SFX"
+
+[node name="FireAudio" type="AudioStreamPlayer3D" parent="." unique_id=642923904]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -20)
+stream = ExtResource("28_5b14r")
+volume_db = 6.0
+max_db = 6.0
+bus = &"SFX"
+
+[node name="OfficeSound" type="AudioStreamPlayer3D" parent="." unique_id=2103289256]
+unique_name_in_owner = true
+stream = ExtResource("29_bnpwn")
+volume_db = 6.0
+bus = &"SFX"
+
+[node name="ArchiveDoorSound" type="AudioStreamPlayer" parent="." unique_id=1053900990]
+unique_name_in_owner = true
+stream = ExtResource("30_xfvwf")
+bus = &"SFX"
+
+[node name="Heartbeat" type="AudioStreamPlayer" parent="." unique_id=555867495]
+unique_name_in_owner = true
+stream = ExtResource("30_36jdj")
+volume_db = 6.0
+bus = &"Ambient"
 
 [editable path="StaticArt"]

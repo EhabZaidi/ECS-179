@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://bf3bn0g2v4555"]
 
 [ext_resource type="Script" uid="uid://dt34ick8ueutp" path="res://scripts/inventory.gd" id="1_qw0r6"]
+[ext_resource type="AudioStream" uid="uid://dqc3ngqejaddy" path="res://sfx/inventory.wav" id="2_hj2ta"]
+[ext_resource type="AudioStream" uid="uid://daxqhlckuo3mv" path="res://sfx/description-read.wav" id="3_53g1v"]
+[ext_resource type="AudioStream" uid="uid://d12efqaplqelj" path="res://sfx/inventory-select.wav" id="4_yyk2a"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lbtyl"]
 bg_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
@@ -159,3 +162,15 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_lbtyl")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_hj2ta")
 theme_override_styles/hover = SubResource("StyleBoxFlat_qw0r6")
 text = "Back to Inventory"
+
+[node name="OpenInventory" type="AudioStreamPlayer" parent="." unique_id=1946710183]
+stream = ExtResource("2_hj2ta")
+bus = &"SFX"
+
+[node name="ReadDescription" type="AudioStreamPlayer" parent="." unique_id=1529837110]
+stream = ExtResource("3_53g1v")
+bus = &"SFX"
+
+[node name="ChooseOption" type="AudioStreamPlayer" parent="." unique_id=1044648590]
+stream = ExtResource("4_yyk2a")
+bus = &"SFX"
