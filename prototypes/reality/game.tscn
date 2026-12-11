@@ -16,6 +16,11 @@
 [ext_resource type="Script" uid="uid://baman2nea2gf6" path="res://visuals/reality_visuals.gd" id="14_ext"]
 [ext_resource type="Script" uid="uid://bp73wyjvwd6rb" path="res://art_integration/museum_art.gd" id="15_art"]
 
+[ext_resource type="PackedScene" path="res://art_integration/museum_decor.tscn" id="16_decor"]
+[ext_resource type="PackedScene" path="res://art_integration/museum_bench.tscn" id="museum_bench_art"]
+[ext_resource type="PackedScene" path="res://art_integration/pedestal.tscn" id="pedestal_art"]
+[ext_resource type="PackedScene" path="res://art_integration/chair_desk.tscn" id="chair_desk_art"]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_7"]
 size = Vector3(2, 2.5, 0.2)
 
@@ -137,6 +142,18 @@ size = Vector3(0.8, 1.2, 0.8)
 [sub_resource type="BoxShape3D" id="BoxShape3D_36"]
 size = Vector3(8, 3.5, 8)
 
+[sub_resource type="BoxShape3D" id="FireBench_art_col"]
+size = Vector3(0.49, 0.72, 1.6)
+
+[sub_resource type="BoxShape3D" id="CuratorDesk_art_col"]
+size = Vector3(0.73, 0.864, 0.73)
+
+[sub_resource type="BoxShape3D" id="OfficeDesk_art_col"]
+size = Vector3(2.19, 0.6, 0.67)
+
+[sub_resource type="BoxShape3D" id="ArchiveDesk_art_col"]
+size = Vector3(0.73, 0.864, 0.73)
+
 [node name="Game" type="Node3D" unique_id=2070895646]
 script = ExtResource("15_art")
 enable_room_preview = false
@@ -172,12 +189,15 @@ script = ExtResource("11_ext")
 shape = SubResource("BoxShape3D_10")
 
 [node name="FireBench" type="StaticBody3D" parent="." unique_id=175797400]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0.25, -10.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.35, 0, -12.6)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FireBench" unique_id=351287085]
-shape = SubResource("BoxShape3D_11")
+position = Vector3(0, 0.36, 0)
+shape = SubResource("FireBench_art_col")
+
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="FireBench" unique_id=410515290]
+visible = false
 mesh = SubResource("BoxMesh_12")
 
 [node name="FirePickup" type="StaticBody3D" parent="." unique_id=885924368]
@@ -201,12 +221,15 @@ shape = SubResource("BoxShape3D_15")
 mesh = SubResource("BoxMesh_16")
 
 [node name="CuratorDesk" type="StaticBody3D" parent="." unique_id=1346503062]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0.25, -23)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0, -22.5)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CuratorDesk" unique_id=549518475]
-shape = SubResource("BoxShape3D_17")
+position = Vector3(0, 0.432, 0)
+shape = SubResource("CuratorDesk_art_col")
+
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="CuratorDesk" unique_id=717734972]
+visible = false
 mesh = SubResource("BoxMesh_18")
 
 [node name="CuratorPickup" type="StaticBody3D" parent="." unique_id=963442608]
@@ -242,12 +265,15 @@ shape = SubResource("BoxShape3D_23")
 mesh = SubResource("BoxMesh_24")
 
 [node name="OfficeDesk" type="StaticBody3D" parent="." unique_id=539284289]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 0.4, -24.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 0, -25)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="OfficeDesk" unique_id=504591175]
-shape = SubResource("BoxShape3D_25")
+position = Vector3(0, 0.3, 0.32)
+shape = SubResource("OfficeDesk_art_col")
+
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="OfficeDesk" unique_id=356571740]
+visible = false
 mesh = SubResource("BoxMesh_26")
 
 [node name="ArchiveKey" type="StaticBody3D" parent="." unique_id=68058801]
@@ -273,12 +299,15 @@ script = ExtResource("11_ext")
 shape = SubResource("BoxShape3D_29")
 
 [node name="ArchiveDesk" type="StaticBody3D" parent="." unique_id=1381129822]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.25, -31.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -31.5)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ArchiveDesk" unique_id=1318537535]
-shape = SubResource("BoxShape3D_30")
+position = Vector3(0, 0.432, 0)
+shape = SubResource("ArchiveDesk_art_col")
+
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ArchiveDesk" unique_id=1648980974]
+visible = false
 mesh = SubResource("BoxMesh_31")
 
 [node name="EscapePickup" type="StaticBody3D" parent="." unique_id=157605659]
@@ -369,3 +398,22 @@ script = ExtResource("14_ext")
 light_path = NodePath("../Museum/Map/Light_R2")
 normal_energy = 2.0
 altered_energy = 1.3
+
+[node name="StaticArt" parent="." instance=ExtResource("16_decor")]
+
+[node name="ArtModel" parent="FireBench" instance=ExtResource("museum_bench_art")]
+rotation = Vector3(0, 3.141592653589793, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="ArtModel" parent="CuratorDesk" instance=ExtResource("pedestal_art")]
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1.15, 0.72, 1.15)
+
+[node name="ArtModel" parent="OfficeDesk" instance=ExtResource("chair_desk_art")]
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="ArtModel" parent="ArchiveDesk" instance=ExtResource("pedestal_art")]
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1.15, 0.72, 1.15)
+[editable path="StaticArt"]

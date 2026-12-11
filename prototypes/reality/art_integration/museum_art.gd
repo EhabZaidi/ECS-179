@@ -21,22 +21,26 @@ func _ready() -> void:
 	_setup_exhibit("FireExhibit", "fire_rewritten", "fire_1987", Vector3(0.1, 0.6, -19.3), Vector3(2.65, 0, -17.5))
 	_setup_exhibit("CuratorExhibit", "curator_rewritten", "curator_missing", Vector3(0, 0.6, -25), Vector3(2.65, 0, -26.5))
 	_setup_exhibit("FinalExhibit", "final_rewritten", "escape_future", Vector3(0, 0.6, -37.2), Vector3(-2.65, 0, -36.5))
-	_replace_furniture()
+	if museum.has_node("StaticArt"):
+		_use_saved_furniture()
+	else:
+		_replace_furniture()
 	var pickup_names := ["FirePickup", "CuratorPickup", "EscapePickup"]
 	var card_names := ["fire_1987", "curator_missing", "escape_future"]
 	for i in range(pickup_names.size()):
 		var pickup := museum.get_node(pickup_names[i]) as Node3D
 		_hide_placeholder(pickup)
 		_tex(pickup, card_names[i], Vector2(0.44, 0.29), Vector3(0, 0.025, 0), Vector3(-PI / 2.0, 0, 0))
-	# Paintings include their own gilded borders; wall plaques are decorative only.
-	_gallery_frame("lobby", "The Grand Museum", "A vision of the museum in its former glory.", Vector3(-3.88, 1.95, -3.8))
-	_gallery_frame("great_fire", "City in Flames", "A city consumed by fire; its history survives in fragments.", Vector3(-3.88, 1.95, -14.5))
-	_gallery_frame("curator", "The Curator", "A keeper of objects, records and forgotten histories.", Vector3(-3.88, 1.95, -26.0))
-	_gallery_frame("hidden_study", "Candlelit Study", "A private study of manuscripts and sealed correspondence.", Vector3(4.48 if main_map != null else 4.38, 1.95, -26.0), 2.0)
-	_gallery_frame("archive", "Scholars in the Archive", "The preservation of knowledge across generations.", Vector3(-3.88, 1.95, -34.0))
-	for z in [-3.55, -0.45]:
-		_model(museum, "museum_bench", Vector3(3.55, 0, z), PI)
-	_add_table("LobbyTable", Vector3(3.35, 0, -2.0))
+	if not museum.has_node("StaticArt"):
+		# Paintings include their own gilded borders; wall plaques are decorative only.
+		_gallery_frame("lobby", "The Grand Museum", "A vision of the museum in its former glory.", Vector3(-3.88, 1.95, -3.8))
+		_gallery_frame("great_fire", "City in Flames", "A city consumed by fire; its history survives in fragments.", Vector3(-3.88, 1.95, -14.5))
+		_gallery_frame("curator", "The Curator", "A keeper of objects, records and forgotten histories.", Vector3(-3.88, 1.95, -26.0))
+		_gallery_frame("hidden_study", "Candlelit Study", "A private study of manuscripts and sealed correspondence.", Vector3(4.48 if main_map != null else 4.38, 1.95, -26.0), 2.0)
+		_gallery_frame("archive", "Scholars in the Archive", "The preservation of knowledge across generations.", Vector3(-3.88, 1.95, -34.0))
+		for z in [-3.55, -0.45]:
+			_model(museum, "museum_bench", Vector3(3.55, 0, z), PI)
+		_add_table("LobbyTable", Vector3(3.35, 0, -2.0))
 	# A permanently damaged case in the fire gallery, away from the puzzle stand.
 	var old_case_anchor := Node3D.new()
 	old_case_anchor.name = "OldFireDisplay"
@@ -251,7 +255,11 @@ func _style_architecture() -> void:
 			_surface_panel("CeilingArt", room_data[0], room_data[1], marble if room_data[0] == Vector3(0, 3.485, -2) else ceiling_mat, true)
 	_surface_panel("LobbyMarble", Vector3(0, 0.015, -2), Vector2(7.98, 9.98), marble)
 	var rug := _optional_surface_material("lobby_rug.jpg", Color(0.7, 0.15, 0.12), Vector3(1.6, 1.6, 1.6))
-	_surface_panel("LobbyRedRunner", Vector3(0, 0.025, -2), Vector2(2.0, 7.5), rug)
+	if not museum.has_node("StaticArt"):
+		_surface_panel("LobbyRedRunner", Vector3(0, 0.025, -2), Vector2(2.0, 7.5), rug)
+	else:
+		var runner := museum.get_node("StaticArt/Lobby/RedRug") as MeshInstance3D
+		runner.material_override = rug
 	var colors := {"Light_R1": Color(1.0, 0.86, 0.68), "Light_R2": Color(1.0, 0.73, 0.52), "Light_R3": Color(0.80, 0.86, 0.96), "Light_R4": Color(1.0, 0.87, 0.68), "Light_R5": Color(0.66, 0.79, 0.94)}
 	for light_name in colors:
 		var light_root: Node3D = main_map if main_map != null else museum
@@ -301,6 +309,22 @@ func _floor_surface(node_name: String, at: Vector3, size: Vector2, texture_name:
 	floor_mesh.position = at
 
 # Replace furniture meshes while keeping the original gameplay bodies and pickup scripts.
+# Scene-owned furniture stays editable; only pickup alignment is calculated at runtime.
+func _use_saved_furniture() -> void:
+	var decor := museum.get_node("StaticArt") as Node3D
+	for body_name in ["FireBench", "CuratorDesk", "OfficeDesk", "ArchiveDesk"]:
+		var body := museum.get_node(body_name) as Node3D
+		_hide_placeholder(body)
+	var fire_table := decor.get_node("FireGallery/FireTable") as Node3D
+	_move_pickup("FirePickup", museum.to_local(fire_table.to_global(Vector3(0, 0.78, 0))))
+	var curator := museum.get_node("CuratorDesk") as Node3D
+	_move_pickup("CuratorPickup", museum.to_local(curator.to_global(Vector3(0, 0.885, 0))))
+	var office := museum.get_node("OfficeDesk") as Node3D
+	var key := museum.get_node("ArchiveKey") as Node3D
+	key.position = museum.to_local(office.to_global(Vector3(0, 0.64, 0.32)))
+	var archive := museum.get_node("ArchiveDesk") as Node3D
+	_move_pickup("EscapePickup", museum.to_local(archive.to_global(Vector3(0, 0.885, 0))))
+
 func _replace_furniture() -> void:
 	# Bench is 1.60 m long and approximately 0.72 m tall after normalization.
 	_support("FireBench", "museum_bench", Vector3(3.35, 0, -12.6), Vector3.ONE, PI, Vector3(0.49, 0.72, 1.60))
