@@ -7,6 +7,7 @@ const MATCHES := {
 	"curator_exhibit": "curator_missing",
 	"final_exhibit": "escape_future",
 }
+
 var inventory: Array[String] = []
 var fire_rewritten := false
 var curator_rewritten := false

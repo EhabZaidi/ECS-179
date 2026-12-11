@@ -10,6 +10,7 @@ signal quit_requested
 @onready var retry_button: Button = $Control/CapturePanel/RetryButton
 @onready var restart_button: Button = $Control/CapturePanel/RestartButton
 @onready var quit_button: Button = $Control/CapturePanel/QuitButton
+@onready var capture_audio: AudioStreamPlayer = $PlayerCaught
 
 # Set up capture screen
 func _ready():
@@ -23,9 +24,13 @@ func _ready():
 # Display capture screen
 func open_capture_screen():
 	capture_ui.visible = true
+	if capture_audio and capture_audio.stream:
+		capture_audio.play()
 # Hide capture screen
 func close_capture_screen():
 	capture_ui.visible = false
+	if capture_audio and capture_audio.playing:
+		capture_audio.stop()
 # Check if capture screen is open
 func is_capture_screen_open():
 	return capture_ui.visible
