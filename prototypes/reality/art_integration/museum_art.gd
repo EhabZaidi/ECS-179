@@ -43,6 +43,7 @@ func _ready() -> void:
 			_add_prop_collision(_model(museum, "museum_bench", Vector3(3.55, 0, z), PI))
 		_add_table("LobbyTable", Vector3(3.35, 0, -2.0))
 	_add_saved_prop_collisions()
+	_ensure_gallery_floor_collision()
 	_add_lobby_columns()
 	# A permanently damaged case in the fire gallery, away from the puzzle stand.
 	var old_case_anchor := Node3D.new()
@@ -528,7 +529,8 @@ func _replace_key_visual() -> void:
 func _add_prop_collision(prop: Node3D) -> void:
 	if prop == null or not prop.is_visible_in_tree() or prop.has_node("ArtSolid"):
 		return
-	var bounds := _mesh_bounds(prop, prop)
+	# Keep collision in world-sized units; imported GLBs can have extreme scales.
+	var bounds := _mesh_bounds(prop, museum)
 	if bounds.size.x < 0.001 or bounds.size.y < 0.001 or bounds.size.z < 0.001:
 		return
 	var body := StaticBody3D.new()
@@ -536,36 +538,47 @@ func _add_prop_collision(prop: Node3D) -> void:
 	body.collision_layer = 1
 	body.collision_mask = 0
 	prop.add_child(body)
+	body.top_level = true
+	var center := museum.to_global(bounds.get_center())
+	var size := bounds.size
+	if prop.name in ["display_case", "broken_into_display_case"]:
+		# Explicit footprint centered on the display, not any stray exported mesh.
+		size = Vector3(0.95, 1.75, 0.95)
+		center = prop.global_position + Vector3(0, 0.875, 0)
+	else:
+		# Guard against invisible room-sized collision from malformed import bounds.
+		if size.x > 3.0 or size.z > 3.0 or size.y > 3.0:
+			body.queue_free()
+			return
+	body.global_transform = Transform3D(Basis.IDENTITY, center)
 	var collision := CollisionShape3D.new()
 	var box := BoxShape3D.new()
-	box.size = bounds.size
+	box.size = size
 	collision.shape = box
 	body.add_child(collision)
-	collision.position = bounds.get_center()
 
 func _add_saved_prop_collisions() -> void:
 	for path in ["StaticArt/Lobby/Bench1", "StaticArt/Lobby/Bench2", "full_bookshelf", "full_bookshelf2", "full_bookshelf3", "full_bookshelf4", "table", "StaticArt/HiddenOffice/Bookshelf/full_bookshelf3", "StaticArt/HiddenOffice/Bookshelf/full_bookshelf4"]:
 		_add_prop_collision(museum.get_node_or_null(path) as Node3D)
-	# Refresh furniture collision from actual visible meshes, including editor changes.
-	for path in ["FireBench", "CuratorDesk", "ArchiveDesk", "StaticArt/Lobby/LobbyTable", "StaticArt/FireGallery/FireTable", "StaticArt/HiddenOffice/Bookshelf"]:
-		var furniture := museum.get_node_or_null(path) as StaticBody3D
-		if furniture == null:
-			continue
-		var bounds := AABB()
-		var found := false
-		for child in furniture.find_children("*", "MeshInstance3D", true, false):
-			var mesh_node := child as MeshInstance3D
-			if mesh_node.mesh == null or not mesh_node.is_visible_in_tree():
-				continue
-			var local_box := (furniture.global_transform.affine_inverse() * mesh_node.global_transform) * mesh_node.get_aabb()
-			bounds = bounds.merge(local_box) if found else local_box
-			found = true
-		var col := furniture.get_node_or_null("CollisionShape3D") as CollisionShape3D
-		if found and col != null and bounds.size.x > 0.001 and bounds.size.y > 0.001 and bounds.size.z > 0.001:
-			var box := BoxShape3D.new()
-			box.size = bounds.size
-			col.shape = box
-			col.position = bounds.get_center()
+	# Retain the original compact collision shapes on existing furniture bodies.
+	# Do not merge imported mesh bounds into interactive or multi-prop bodies.
+
+func _ensure_gallery_floor_collision() -> void:
+	if main_map == null:
+		return
+	# Visual floor planes have no physics; provide a thin backup below floor level.
+	for room_data in [[Vector3(0, -0.06, -24.8), Vector3(8.0, 0.12, 10.0)], [Vector3(6.9, -0.06, -24.8), Vector3(5.0, 0.12, 5.0)], [Vector3(0, -0.06, -34.2), Vector3(8.0, 0.12, 8.0)], [Vector3(0, -0.06, -19.5), Vector3(7.0, 0.12, 0.8)], [Vector3(4.2, -0.06, -24.8), Vector3(0.5, 0.12, 2.0)], [Vector3(0, -0.06, -30.0), Vector3(2.0, 0.12, 0.8)]]:
+		var body := StaticBody3D.new()
+		body.name = "GalleryFloorBackup"
+		body.collision_layer = 1
+		body.collision_mask = 0
+		museum.add_child(body, true)
+		body.position = room_data[0]
+		var shape := BoxShape3D.new()
+		shape.size = room_data[1]
+		var col := CollisionShape3D.new()
+		col.shape = shape
+		body.add_child(col)
 
 func _mesh_bounds(node: Node3D, relative_to: Node3D) -> AABB:
 	var bounds := AABB()
