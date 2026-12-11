@@ -14,6 +14,15 @@
 [ext_resource type="Script" uid="uid://c3n530ounmld8" path="res://world/checkpoint.gd" id="12_ext"]
 [ext_resource type="Script" uid="uid://d042blvpgn54m" path="res://world/checkpoint_manager.gd" id="13_ext"]
 [ext_resource type="Script" uid="uid://baman2nea2gf6" path="res://visuals/reality_visuals.gd" id="14_ext"]
+[ext_resource type="Script" uid="uid://bp73wyjvwd6rb" path="res://art_integration/museum_art.gd" id="15_art"]
+[ext_resource type="PackedScene" uid="uid://larset35wh52" path="res://art_integration/museum_room_assets/models/scene.glb" id="15_qhcbd"]
+[ext_resource type="PackedScene" path="res://art_integration/museum_decor.tscn" id="16_decor"]
+[ext_resource type="PackedScene" uid="uid://b3ntk6br00v10" path="res://art_integration/models/full_bookshelf.glb" id="20_hb5m1"]
+[ext_resource type="PackedScene" uid="uid://b25261u64s8pb" path="res://art_integration/models/table.glb" id="21_x5p1p"]
+[ext_resource type="PackedScene" uid="uid://3gwe4m4sne73" path="res://art_integration/museum_room_assets/models/candelabra_Brass.glb" id="candelabra_art"]
+[ext_resource type="PackedScene" path="res://art_integration/chair_desk.tscn" id="chair_desk_art"]
+[ext_resource type="PackedScene" path="res://art_integration/museum_bench.tscn" id="museum_bench_art"]
+[ext_resource type="PackedScene" path="res://art_integration/pedestal.tscn" id="pedestal_art"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7"]
 size = Vector3(2, 2.5, 0.2)
@@ -31,8 +40,8 @@ size = Vector3(2, 2.5, 0.8)
 [sub_resource type="BoxShape3D" id="BoxShape3D_10"]
 size = Vector3(8, 3.5, 10)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_11"]
-size = Vector3(0.6, 0.5, 1.6)
+[sub_resource type="BoxShape3D" id="FireBench_art_col"]
+size = Vector3(0.49, 0.72, 1.6)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3"]
 albedo_color = Color(0.35, 0.22, 0.12, 1)
@@ -61,8 +70,8 @@ albedo_color = Color(0.75, 0.6, 0.2, 1)
 material = SubResource("StandardMaterial3D_1")
 size = Vector3(0.8, 1.2, 0.8)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_17"]
-size = Vector3(0.6, 0.5, 1.6)
+[sub_resource type="BoxShape3D" id="CuratorDesk_art_col"]
+size = Vector3(0.73, 0.864, 0.73)
 
 [sub_resource type="BoxMesh" id="BoxMesh_18"]
 material = SubResource("StandardMaterial3D_3")
@@ -92,8 +101,8 @@ albedo_color = Color(0.3, 0.18, 0.1, 1)
 material = SubResource("StandardMaterial3D_4")
 size = Vector3(2, 2.5, 0.4)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_25"]
-size = Vector3(0.6, 0.8, 1.2)
+[sub_resource type="BoxShape3D" id="OfficeDesk_art_col"]
+size = Vector3(2.19, 0.6, 0.67)
 
 [sub_resource type="BoxMesh" id="BoxMesh_26"]
 material = SubResource("StandardMaterial3D_3")
@@ -112,8 +121,8 @@ size = Vector3(0.12, 0.06, 0.25)
 [sub_resource type="BoxShape3D" id="BoxShape3D_29"]
 size = Vector3(5, 3.5, 5)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_30"]
-size = Vector3(1.6, 0.5, 0.6)
+[sub_resource type="BoxShape3D" id="ArchiveDesk_art_col"]
+size = Vector3(0.73, 0.864, 0.73)
 
 [sub_resource type="BoxMesh" id="BoxMesh_31"]
 material = SubResource("StandardMaterial3D_3")
@@ -140,6 +149,9 @@ size = Vector3(8, 3.5, 8)
 size = Vector3(3, 2.5, 1)
 
 [node name="Game" type="Node3D" unique_id=2070895646]
+script = ExtResource("15_art")
+enable_room_preview = false
+museum_path = NodePath(".")
 
 [node name="Museum" parent="." unique_id=968712586 instance=ExtResource("1_ext")]
 
@@ -171,22 +183,29 @@ script = ExtResource("11_ext")
 shape = SubResource("BoxShape3D_10")
 
 [node name="FireBench" type="StaticBody3D" parent="." unique_id=175797400]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0.25, -10.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.35, 0, -12.6)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FireBench" unique_id=351287085]
-shape = SubResource("BoxShape3D_11")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
+shape = SubResource("FireBench_art_col")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="FireBench" unique_id=410515290]
+visible = false
 mesh = SubResource("BoxMesh_12")
+
+[node name="ArtModel" parent="FireBench" unique_id=1700267204 instance=ExtResource("museum_bench_art")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
 [node name="FirePickup" type="StaticBody3D" parent="." unique_id=885924368]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0.55, -10.5)
 script = ExtResource("5_ext")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FirePickup" unique_id=346238272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9128036, 0.03254068, -3.825985)
 shape = SubResource("BoxShape3D_13")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="FirePickup" unique_id=1822922739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9128036, 0.03254068, -3.825985)
 mesh = SubResource("BoxMesh_14")
 
 [node name="FireExhibit" type="StaticBody3D" parent="." unique_id=1654961076]
@@ -200,13 +219,18 @@ shape = SubResource("BoxShape3D_15")
 mesh = SubResource("BoxMesh_16")
 
 [node name="CuratorDesk" type="StaticBody3D" parent="." unique_id=1346503062]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0.25, -23)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0, -22.5)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CuratorDesk" unique_id=549518475]
-shape = SubResource("BoxShape3D_17")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.432, 0)
+shape = SubResource("CuratorDesk_art_col")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="CuratorDesk" unique_id=717734972]
+visible = false
 mesh = SubResource("BoxMesh_18")
+
+[node name="ArtModel" parent="CuratorDesk" unique_id=1674759597 instance=ExtResource("pedestal_art")]
+transform = Transform3D(1.15, 0, 0, 0, 0.72, 0, 0, 0, 1.15, 0, 0, 0)
 
 [node name="CuratorPickup" type="StaticBody3D" parent="." unique_id=963442608]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0.55, -23)
@@ -214,9 +238,11 @@ script = ExtResource("5_ext")
 card_id = "curator_missing"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CuratorPickup" unique_id=1351404250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21721745, 0.35892987, 0.48909187)
 shape = SubResource("BoxShape3D_19")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="CuratorPickup" unique_id=1503328696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21721745, 0.35892987, 0.48909187)
 mesh = SubResource("BoxMesh_20")
 
 [node name="CuratorExhibit" type="StaticBody3D" parent="." unique_id=165672675]
@@ -241,13 +267,20 @@ shape = SubResource("BoxShape3D_23")
 mesh = SubResource("BoxMesh_24")
 
 [node name="OfficeDesk" type="StaticBody3D" parent="." unique_id=539284289]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 0.4, -24.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 0, -25)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="OfficeDesk" unique_id=504591175]
-shape = SubResource("BoxShape3D_25")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0.32)
+shape = SubResource("OfficeDesk_art_col")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="OfficeDesk" unique_id=356571740]
+visible = false
 mesh = SubResource("BoxMesh_26")
+
+[node name="ArtModel" parent="OfficeDesk" unique_id=1862966840 instance=ExtResource("chair_desk_art")]
+
+[node name="BrassCandelabra" parent="OfficeDesk" unique_id=1960162093 instance=ExtResource("candelabra_art")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0.62, 0.32)
 
 [node name="ArchiveKey" type="StaticBody3D" parent="." unique_id=68058801]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 0.85, -24.8)
@@ -258,6 +291,8 @@ shape = SubResource("BoxShape3D_27")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ArchiveKey" unique_id=1737497365]
 mesh = SubResource("BoxMesh_28")
+
+[node name="Sketchfab_Scene" parent="ArchiveKey" unique_id=918266065 instance=ExtResource("15_qhcbd")]
 
 [node name="Checkpoint_office" type="Marker3D" parent="." unique_id=1134050482]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, -24.8)
@@ -272,13 +307,18 @@ script = ExtResource("11_ext")
 shape = SubResource("BoxShape3D_29")
 
 [node name="ArchiveDesk" type="StaticBody3D" parent="." unique_id=1381129822]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.25, -31.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -31.5)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ArchiveDesk" unique_id=1318537535]
-shape = SubResource("BoxShape3D_30")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5092545, 0.432, 0)
+shape = SubResource("ArchiveDesk_art_col")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ArchiveDesk" unique_id=1648980974]
+visible = false
 mesh = SubResource("BoxMesh_31")
+
+[node name="ArtModel" parent="ArchiveDesk" unique_id=643206296 instance=ExtResource("pedestal_art")]
+transform = Transform3D(1.15, 0, 0, 0, 0.72, 0, 0, 0, 1.15, -1.4731164, 0, 0)
 
 [node name="EscapePickup" type="StaticBody3D" parent="." unique_id=157605659]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.55, -31.5)
@@ -286,9 +326,11 @@ script = ExtResource("5_ext")
 card_id = "escape_future"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="EscapePickup" unique_id=1365845316]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.455982, 0.40206575, -0.021463394)
 shape = SubResource("BoxShape3D_32")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="EscapePickup" unique_id=457111065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.455982, 0.40206575, -0.021463394)
 mesh = SubResource("BoxMesh_33")
 
 [node name="FinalExhibit" type="StaticBody3D" parent="." unique_id=259594029]
@@ -297,9 +339,11 @@ script = ExtResource("6_ext")
 exhibit_id = "final_exhibit"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FinalExhibit" unique_id=361928844]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.2208748)
 shape = SubResource("BoxShape3D_34")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="FinalExhibit" unique_id=2134014677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.2208748)
 mesh = SubResource("BoxMesh_35")
 
 [node name="Checkpoint_archive" type="Marker3D" parent="." unique_id=286930507]
@@ -373,7 +417,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0, -13.2)
 [node name="GameUI" parent="." unique_id=2126135991 instance=ExtResource("3_ext")]
 
 [node name="Player" parent="." unique_id=1635912189 instance=ExtResource("2_ext")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.71631, 0.05, -26.225525)
 game_ui_path = NodePath("../GameUI")
 
 [node name="Collector" parent="." unique_id=853072469 instance=ExtResource("4_ext")]
@@ -400,6 +444,131 @@ light_path = NodePath("../Museum/Map/Light_R2")
 normal_energy = 2.0
 altered_energy = 1.3
 
+[node name="StaticArt" parent="." unique_id=852704213 instance=ExtResource("16_decor")]
+
+[node name="Bench1" parent="StaticArt/Lobby" index="0"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.55, 0, -3.55)
+
+[node name="Bench2" parent="StaticArt/Lobby" index="1"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.55, 0, 0.29419762)
+
+[node name="LobbyTable" parent="StaticArt/Lobby" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.35, 0, -2)
+
+[node name="ImportedModel" parent="StaticArt/Lobby/LobbyTable/Visual" index="0"]
+transform = Transform3D(0.16680601, 0, 0, 0, 0.15509057, 0, 0, 0, 0.18930781, 0.021279547, -0.54008305, -0.2905008)
+
+[node name="CollisionShape3D" parent="StaticArt/Lobby/LobbyTable" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
+
+[node name="RedRug" parent="StaticArt/Lobby" index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, -2)
+
+[node name="Painting" parent="StaticArt/Lobby" index="4"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.88, 1.95, -3.8)
+
+[node name="DescriptionPlaque" parent="StaticArt/Lobby/Painting" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3, 0.025)
+
+[node name="Title" parent="StaticArt/Lobby/Painting/DescriptionPlaque" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, 0.025)
+
+[node name="Description" parent="StaticArt/Lobby/Painting/DescriptionPlaque" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.055, 0.025)
+width = 840.0
+
+[node name="FireTable" parent="StaticArt/FireGallery" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 0, -14.25)
+
+[node name="ImportedModel" parent="StaticArt/FireGallery/FireTable/Visual" index="0"]
+transform = Transform3D(0.16680601, 0, 0, 0, 0.15509057, 0, 0, 0, 0.18930782, 0.021279547, -0.54008305, -0.29050076)
+
+[node name="CollisionShape3D" parent="StaticArt/FireGallery/FireTable" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.215873, 0.38, -2.4347515)
+
+[node name="Painting" parent="StaticArt/FireGallery" index="1"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.985, 1.95, -14.5)
+
+[node name="DescriptionPlaque" parent="StaticArt/FireGallery/Painting" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3, 0.025)
+
+[node name="Title" parent="StaticArt/FireGallery/Painting/DescriptionPlaque" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, 0.025)
+
+[node name="Description" parent="StaticArt/FireGallery/Painting/DescriptionPlaque" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.055, 0.025)
+width = 840.0
+
+[node name="Painting" parent="StaticArt/CuratorGallery" index="0"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.88, 1.95, -26)
+
+[node name="DescriptionPlaque" parent="StaticArt/CuratorGallery/Painting" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3, 0.025)
+
+[node name="Title" parent="StaticArt/CuratorGallery/Painting/DescriptionPlaque" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, 0.025)
+
+[node name="Description" parent="StaticArt/CuratorGallery/Painting/DescriptionPlaque" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.055, 0.025)
+width = 840.0
+
+[node name="Bookshelf" parent="StaticArt/HiddenOffice" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6301403, 0, -27.381899)
+
+[node name="full_bookshelf3" parent="StaticArt/HiddenOffice/Bookshelf" index="0" unique_id=1776569454 instance=ExtResource("20_hb5m1")]
+transform = Transform3D(-0.7999016, 0, 0.012548816, 0, 0.8, 0, -0.012548816, 0, -0.7999016, -2.0199804, 0.15583992, 0.13520813)
+
+[node name="full_bookshelf4" parent="StaticArt/HiddenOffice/Bookshelf" index="1" unique_id=1879338285 instance=ExtResource("20_hb5m1")]
+transform = Transform3D(-0.999877, 0, 0.015685955, 0, 1, 0, -0.015685955, 0, -0.999877, -6.9129877, 0.16069126, -10.198389)
+
+[node name="Model" parent="StaticArt/HiddenOffice/Bookshelf" index="2"]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -0.5017595, -0.2344265, 6.2393456)
+
+[node name="CollisionShape3D" parent="StaticArt/HiddenOffice/Bookshelf" index="3"]
+transform = Transform3D(2.7360792, 0, 0, 0, 1.4758586, 0, 0, 0, 0.86451817, -0.50462675, 1.3238362, 0.1931305)
+
+[node name="Painting" parent="StaticArt/HiddenOffice" index="1"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.48, 1.95, -26)
+
+[node name="DescriptionPlaque" parent="StaticArt/HiddenOffice/Painting" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0.025)
+
+[node name="Title" parent="StaticArt/HiddenOffice/Painting/DescriptionPlaque" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, 0.025)
+
+[node name="Description" parent="StaticArt/HiddenOffice/Painting/DescriptionPlaque" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.055, 0.025)
+width = 600.0
+
+[node name="Painting" parent="StaticArt/Archive" index="0"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.88, 1.95, -34)
+
+[node name="DescriptionPlaque" parent="StaticArt/Archive/Painting" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3, 0.025)
+
+[node name="Title" parent="StaticArt/Archive/Painting/DescriptionPlaque" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, 0.025)
+
+[node name="Description" parent="StaticArt/Archive/Painting/DescriptionPlaque" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.055, 0.025)
+width = 840.0
+
+[node name="full_bookshelf" parent="." unique_id=1474952822 instance=ExtResource("20_hb5m1")]
+transform = Transform3D(-0.0038626534, 0, -0.99999255, 0, 1, 0, 0.99999255, 0, -0.0038626534, 3.527108, 0.2658732, -34.87122)
+
+[node name="full_bookshelf3" parent="." unique_id=298803612 instance=ExtResource("20_hb5m1")]
+transform = Transform3D(-0.999877, 0, 0.015685955, 0, 1, 0, -0.015685955, 0, -0.999877, -2.3576593, 0.16069126, -37.580288)
+
+[node name="full_bookshelf4" parent="." unique_id=647725997 instance=ExtResource("20_hb5m1")]
+transform = Transform3D(-0.7999016, 0, 0.012548816, 0, 0.8, 0, -0.012548816, 0, -0.7999016, 8.07704, 0.15583992, -27.202732)
+
+[node name="full_bookshelf2" parent="." unique_id=1668046929 instance=ExtResource("20_hb5m1")]
+transform = Transform3D(-0.0038626534, 0, -0.99999255, 0, 1, 0, 0.99999255, 0, -0.0038626534, 3.527108, 0.21101487, -31.731031)
+
+[node name="table" parent="." unique_id=804878966 instance=ExtResource("21_x5p1p")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 1.9874804, -0.66147685, -36.426373)
+
+[editable path="StaticArt"]
 [node name="HuntSpawn" type="Marker3D" parent="." unique_id=2074433233]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0, -37.2)
 
