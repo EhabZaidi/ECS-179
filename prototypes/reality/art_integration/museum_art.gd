@@ -25,6 +25,7 @@ func _ready() -> void:
 		_use_saved_furniture()
 	else:
 		_replace_furniture()
+	_replace_key_visual()
 	var pickup_names := ["FirePickup", "CuratorPickup", "EscapePickup"]
 	var card_names := ["fire_1987", "curator_missing", "escape_future"]
 	for i in range(pickup_names.size()):
@@ -496,6 +497,30 @@ func _replace_furniture() -> void:
 	_move_pickup("EscapePickup", Vector3(3, 0.885, -31.5))
 
 # Normalize the imported table to a usable footprint regardless of Blender units.
+# Preserve the original ArchiveKey body, interaction and pickup state.
+func _replace_key_visual() -> void:
+	var key := museum.get_node("ArchiveKey") as Node3D
+	var path := MODEL_DIR + "museum_room_assets/models/scene.glb"
+	if not ResourceLoader.exists(path):
+		push_warning("Archive key model missing: " + path)
+		return
+	var packed := load(path) as PackedScene
+	if packed == null:
+		return
+	var pivot := Node3D.new()
+	pivot.name = "KeyArt"
+	key.add_child(pivot)
+	pivot.add_child(packed.instantiate())
+	var bounds := _mesh_bounds(pivot, pivot)
+	var longest := maxf(bounds.size.x, maxf(bounds.size.y, bounds.size.z))
+	if longest <= 0.0001:
+		pivot.queue_free()
+		return
+	# Normalize to a readable 26 cm key and center it just above the desk.
+	pivot.scale = Vector3.ONE * (0.26 / longest)
+	pivot.position = Vector3(-bounds.get_center().x, -bounds.position.y, -bounds.get_center().z) * pivot.scale
+	_hide_placeholder(key)
+
 func _mesh_bounds(node: Node3D, relative_to: Node3D) -> AABB:
 	var bounds := AABB()
 	var found := false
