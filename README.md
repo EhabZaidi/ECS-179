@@ -42,7 +42,7 @@ You start in the lobby. The front doors are locked. Look at an object until a pr
 
 ### Tips
 
-- **Safe rooms:** the lobby, the curator's office and the archive. The Collector will not catch you there during the puzzles (but it ignores them during the final hunt).
+- **Safe rooms:** the lobby and the archive. The Collector will not catch you there during the puzzles (but it ignores them during the final hunt).
 - **Breaking line of sight:** the Collector sees in a cone in front of it. If it chases you, get around a corner or into a safe room. It follows your trail for a few seconds, searches where it last saw you, then goes back to its patrol.
 - **Noise:** it can hear you. Walking is heard from about 3 m and sprinting from about 6 m, even from behind, so walk when it is close and save sprinting for the escape.
 - **Getting caught:** choose Retry to go back to your last checkpoint (lobby, office or archive) and keep everything you have collected or Restart to start over.
@@ -65,16 +65,18 @@ Roles and subroles are from our initial plan. The task schedule is in [docs/team
 ### Ehab Zaidi: Game Logic / Gameplay Testing
 
 **Specific work:**
-- Set up the shared Godot project (`prototypes/reality`) and turned Pritul's PuzzleState into the `GameState` autoload the single source of truth for inventory, puzzle flags, key, capture and checkpoint.
-- Built the `RealityManager` autoload and the reusable `RealityVariant` component. A variant switches visibility and every collision shape inside it when a puzzle flag changes which is how all three puzzles change the world.
+- Set up the shared Godot project (`prototypes/reality`) and turned Pritul's PuzzleState into the `GameState` autoload, the single source of truth for inventory, puzzle flags, key, capture and checkpoint.
+- Built the `RealityManager` autoload and the reusable `RealityVariant` component. A variant switches visibility and every collision shape inside it when a puzzle flag changes, which is how all three puzzles change the world.
 - Built the `Exhibit` and `DescriptionPickup` interactables that every puzzle object uses.
 - Built the Collector enemy: dormant until the first rewrite, then patrol with lookout points, vision cone sight, hearing (walk and sprint distances), chase that follows the player's trail around corners, search, capture, safe zones and checkpoint reset.
 - Added the final escape hunt: after the last rewrite the Collector chases the player from the archive to the exit at a speed between walking and sprinting, with an ambush near the lobby.
+- Gameplay tweaks from playtesting: faster patrol, the inventory no longer pauses the game, clearer objectives and the controls hint moved to the top right.
 - Lighting pass that made the museum readable (ambient light, longer light range).
+- Recorded and edited the [game trailer](docs/media/trailer.mp4).
 
 **Source files:** [game_state.gd](prototypes/reality/systems/game_state.gd), [reality_manager.gd](prototypes/reality/systems/reality_manager.gd), [reality_variant.gd](prototypes/reality/systems/reality_variant.gd), [exhibit.gd](prototypes/reality/systems/exhibit.gd), [description_pickup.gd](prototypes/reality/systems/description_pickup.gd), [collector.gd](prototypes/reality/collector/collector.gd), [collector.tscn](prototypes/reality/collector/collector.tscn), [integration README](prototypes/reality/README.md)
 
-**Pull requests:** [#3 Reality Manager](https://github.com/EhabZaidi/ECS-179/pull/3), [#6 Collector AI](https://github.com/EhabZaidi/ECS-179/pull/6), [#13 Lighting](https://github.com/EhabZaidi/ECS-179/pull/13), [#16 Collector final hunt](https://github.com/EhabZaidi/ECS-179/pull/16)
+**Pull requests:** [#3 Reality Manager](https://github.com/EhabZaidi/ECS-179/pull/3), [#6 Collector AI](https://github.com/EhabZaidi/ECS-179/pull/6), [#13 Lighting](https://github.com/EhabZaidi/ECS-179/pull/13), [#16 Collector final hunt](https://github.com/EhabZaidi/ECS-179/pull/16), [#21 Fire table fix](https://github.com/EhabZaidi/ECS-179/pull/21), [#22 Gameplay tweaks](https://github.com/EhabZaidi/ECS-179/pull/22), [#24 Trailer](https://github.com/EhabZaidi/ECS-179/pull/24)
 
 **Key commits:** [RealityVariant and RealityManager](https://github.com/EhabZaidi/ECS-179/commit/a60fa48), [Exhibit and DescriptionPickup](https://github.com/EhabZaidi/ECS-179/commit/2f70470), [Collector sight, chase and capture](https://github.com/EhabZaidi/ECS-179/commit/b7d7a9a), [search state and safe zones](https://github.com/EhabZaidi/ECS-179/commit/f0f3c43), [trail following and office lookout](https://github.com/EhabZaidi/ECS-179/commit/344fda4), [final escape hunt, ambush and hearing](https://github.com/EhabZaidi/ECS-179/commit/01760ec)
 
@@ -83,6 +85,7 @@ Roles and subroles are from our initial plan. The task schedule is in [docs/team
 - [collector_tests.gd](prototypes/reality/test/collector_tests.gd): 29 automated Collector checks ([first version](https://github.com/EhabZaidi/ECS-179/commit/e72983e), updated for the hunt in [01760ec](https://github.com/EhabZaidi/ECS-179/commit/01760ec)).
 - Grey-box [fire_room.tscn](prototypes/reality/test/fire_room.tscn) with a passage probe, used to prove the first puzzle before the real map existed ([commit](https://github.com/EhabZaidi/ECS-179/commit/65e8a9f)).
 - Iteration: after testing, the Collector was changed to reset away from the player on respawn with 3 seconds of protection, so a retry could not capture the player again immediately ([commit](https://github.com/EhabZaidi/ECS-179/commit/77a795a)).
+- Playtested after each merge and fixed integration bugs, such as a misplaced collision box that blocked the Collector's patrol ([commit](https://github.com/EhabZaidi/ECS-179/commit/807686d)).
 
 ### Shloak Gehani: User Interface and Input / Gameplay Testing
 
@@ -386,3 +389,89 @@ I also used a shared interaction interface with `interact()` and `get_prompt()`.
 I used the Template Method pattern by creating a reusable `TriggerZone` class and extending it with `ExitTrigger`. This prevented duplicating player detection logic while allowing different triggers to perform different actions.
 
 Finally I used group broadcasting for the checkpoint system. This allowed the Collector to respond to player respawning without directly connecting the checkpoint manager to the enemy implementation. These patterns made the game easier to maintain extend and integrate with other gameplay systems.
+
+## Ehab Zaidi
+
+**Individual responsibilities:** game logic (GameState, Reality Manager, puzzle interactables, Collector AI), gameplay testing and merging the team's pull requests.
+
+### Claim 1
+
+**Competency and level:** System Interrelations at Mastery
+
+**Evidence:**
+- Collector activation from game state: [`_sync_with_game_state()`](https://github.com/EhabZaidi/ECS-179/blob/01760ec/prototypes/reality/collector/collector.gd#L117-L126) and [`collector_active()`](https://github.com/EhabZaidi/ECS-179/blob/main/prototypes/reality/systems/game_state.gd#L98)
+- Checkpoint contract: [`on_player_respawned()`](https://github.com/EhabZaidi/ECS-179/blob/01760ec/prototypes/reality/collector/collector.gd#L145-L166) through the `respawn_listener` group
+- Final hunt and ambush: [`_start_hunt()` / `_hunt()` / `_on_ambush_trigger()`](https://github.com/EhabZaidi/ECS-179/blob/01760ec/prototypes/reality/collector/collector.gd#L284-L315)
+- Hearing tied to player movement: [`_can_hear_player()`](https://github.com/EhabZaidi/ECS-179/blob/01760ec/prototypes/reality/collector/collector.gd#L340-L346)
+- Inventory no longer pauses the game: [commit dd5ac9f](https://github.com/EhabZaidi/ECS-179/commit/dd5ac9f)
+- [collector_tests.gd](prototypes/reality/test/collector_tests.gd) (29 checks), [PR #16](https://github.com/EhabZaidi/ECS-179/pull/16)
+
+**Explanation:**
+
+The Collector is the system that connects the most other systems in the game, so I designed it to react to them instead of controlling them. It never checks puzzle objects directly. It listens to `GameState.changed`, so the fire rewrite wakes it up, the curator rewrite turns on the office lookout (a waypoint with an `only_if` flag) and the final rewrite switches it into the hunt. It works with Mehak's checkpoints through the `respawn_listener` group, so neither system needs a reference to the other. Capture goes through `GameState.capture()`, which Shloak's UI already listened to.
+
+These connections create gameplay that no single system has alone. Hearing uses the player's speed, so walking (2 m) and sprinting (6 m) become a stealth decision. Safe zones protect the player during the puzzles but are ignored during the hunt. The office checkpoint respawns the Collector at the fire breach. I also removed the pause from the inventory so that choosing the right description while the Collector is nearby becomes part of the threat. That change connects the puzzle system and the enemy system in a way the original design did not.
+
+I evaluated the result through 29 automated checks covering each state change and playtests after every merge. Playtesting found problems that only appeared when systems interacted. The art layer's furniture collision blocked the patrol, and the hunt retry was too easy because respawn protection from the checkpoint system was also applied during the hunt. I fixed both, which shows the connections were tested in the integrated game, not just separately.
+
+---
+
+### Claim 2
+
+**Competency and level:** Evaluation and Iteration at Developed
+
+**Evidence:**
+- Trail following after the Collector got stuck in doorways: [commit 344fda4](https://github.com/EhabZaidi/ECS-179/commit/344fda4)
+- Hunt, capture distance and retry tuning: [commit 01760ec](https://github.com/EhabZaidi/ECS-179/commit/01760ec)
+- Respawn protection after retries were unfair: [commit 77a795a](https://github.com/EhabZaidi/ECS-179/commit/77a795a)
+- Faster patrol, objective and inventory changes: [commit dd5ac9f](https://github.com/EhabZaidi/ECS-179/commit/dd5ac9f)
+- Patrol blocked by misplaced collision: [commit 807686d](https://github.com/EhabZaidi/ECS-179/commit/807686d)
+
+**Explanation:**
+
+I playtested the Collector repeatedly and changed it based on what I observed. It got stuck on door frames when chasing in a straight line, so I made it follow the player's recorded trail when the direct path is blocked. It could follow right behind a walking player without catching them, because its capture distance (0.8 m) was shorter than the distance at which the two bodies touch (0.75 m plus movement in that frame), so I raised it to 1.0 m. Retrying the hunt was too easy, so it now restarts 3.5 m behind the player. The patrol felt slow, so I raised its speed while keeping it below walking speed so sneaking still works. Each change was tested again in the game and against the automated tests.
+
+---
+
+### Claim 3
+
+**Competency and level:** Game Design Reasoning at Developed
+
+**Evidence:**
+- Office lookout with an `only_if` flag and the office no longer a safe room: [commit 344fda4](https://github.com/EhabZaidi/ECS-179/commit/344fda4)
+- Hunt speed, ambush and hearing exports: [collector.gd](https://github.com/EhabZaidi/ECS-179/blob/01760ec/prototypes/reality/collector/collector.gd)
+- Inventory without pause: [commit dd5ac9f](https://github.com/EhabZaidi/ECS-179/commit/dd5ac9f)
+
+**Explanation:**
+
+I made the Collector's rules support the game's goal of tense, careful exploration. The hunt speed (4.3) is between walking (3.0) and sprinting (4.5), so the player can only escape by sprinting. Hearing is 2 m when walking and 6 m when sprinting, which rewards walking quietly behind it but makes sprinting risky. The office lookout only happens after the curator rewrite, when the player has a reason to be in the office. I removed the office from the safe rooms, because a lookout into a room where you can't be caught has no meaning. The ambush at the fire breach moves the Collector in front of the lobby during the hunt, which forces the player to go around it instead of running in a straight line.
+
+---
+
+### Claim 4
+
+**Competency and level:** Versioning and Team Development at Developed
+
+**Evidence:**
+- Feature branches and pull requests: [#3](https://github.com/EhabZaidi/ECS-179/pull/3), [#6](https://github.com/EhabZaidi/ECS-179/pull/6), [#13](https://github.com/EhabZaidi/ECS-179/pull/13), [#16](https://github.com/EhabZaidi/ECS-179/pull/16), [#21](https://github.com/EhabZaidi/ECS-179/pull/21), [#22](https://github.com/EhabZaidi/ECS-179/pull/22), [#24](https://github.com/EhabZaidi/ECS-179/pull/24)
+- Teammates' PRs I merged: [#1](https://github.com/EhabZaidi/ECS-179/pull/1), [#2](https://github.com/EhabZaidi/ECS-179/pull/2), [#4](https://github.com/EhabZaidi/ECS-179/pull/4), [#5](https://github.com/EhabZaidi/ECS-179/pull/5), [#9](https://github.com/EhabZaidi/ECS-179/pull/9), [#11](https://github.com/EhabZaidi/ECS-179/pull/11), [#12](https://github.com/EhabZaidi/ECS-179/pull/12), [#17](https://github.com/EhabZaidi/ECS-179/pull/17)
+- [.gitignore](.gitignore) and the [integration README](prototypes/reality/README.md)
+
+**Explanation:**
+
+I set up the shared repository and Godot project, and kept the generated `.godot` folder out of version control so teammates on different machines did not get conflicts. Each change I made went on its own branch (`ehab/reality-manager`, `ehab/collector-ai`, `ehab/fire-table-collision` and so on) and was merged through a pull request. As the owner of the repository I checked and merged most of the team's pull requests, pulling each one locally and running the game and the tests before merging. I also wrote the integration README so teammates knew the shared contracts, such as the `GameState` signals and the `respawn_listener` group, before connecting their systems.
+
+---
+
+### Claim 5
+
+**Competency and level:** Code Standards and Review at Developed
+
+**Evidence:**
+- [collector.gd](https://github.com/EhabZaidi/ECS-179/blob/01760ec/prototypes/reality/collector/collector.gd): typed GDScript, exported tuning values and `##` doc comments
+- [reality_variant.gd](prototypes/reality/systems/reality_variant.gd) and [game_state.gd](prototypes/reality/systems/game_state.gd)
+- Fixes after reviewing the art merge: [commit 3c3b5ed](https://github.com/EhabZaidi/ECS-179/commit/3c3b5ed), [commit 807686d](https://github.com/EhabZaidi/ECS-179/commit/807686d)
+
+**Explanation:**
+
+My scripts use static typing, clear section headers and doc comments on public functions. Every tuning value (speeds, sight range, hearing distances, hunt timing) is an `@export`, so designers can change them in the Inspector without editing code, which is how the patrol speed was tuned in `game.tscn`. When reviewing teammates' work before merging, I checked the scene files as well as the scripts. After the art merge, this review found the player start saved inside the sealed office and several collision shapes dragged away from their objects. One of them blocked the Collector's patrol, and I fixed it and reported the issue to the artist.
