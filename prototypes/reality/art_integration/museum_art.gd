@@ -284,6 +284,7 @@ func _style_architecture() -> void:
 			_apply_wall_finish(museum, wall_path, fire_wall)
 	# The archive barrier is a separate interactive door. Its wall-like finish
 	# should match the surrounding gallery while retaining its original script.
+	_apply_wall_finish(museum, "ExitDoor_G4/MeshInstance3D", marble)
 	_apply_wall_finish(museum, "ArchiveDoor_G2/MeshInstance3D", curator_wall)
 	var archive_seal := museum.get_node_or_null("ArchiveDoor_G2/MeshInstance3D") as MeshInstance3D
 	_add_partition_face(archive_seal, archive_wall, false)
