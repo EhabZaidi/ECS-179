@@ -93,7 +93,9 @@ func _preflight() -> bool:
 
 func _setup_exhibit(path: String, flag: String, card: String, _stand_at: Vector3, case_at: Vector3) -> void:
 	var body := museum.get_node(path) as Node3D
-	# Preserve the source scene interaction position.
+	# Place the fire description stand beside the remaining broken display.
+	if flag == "fire_rewritten":
+		body.position = Vector3(-2.95, 0.6, -13.25)
 	_hide_placeholder(body)
 	var stand := _model(body, "exhibit_descrption_stand", Vector3(0, -0.6, 0), -PI / 2.0)
 	stand.scale = Vector3.ONE * 1.15
@@ -106,20 +108,15 @@ func _setup_exhibit(path: String, flag: String, card: String, _stand_at: Vector3
 	box.size = Vector3(0.85, 1.32, 0.49)
 	col.shape = box
 	col.position.y = 0.06
+	# Fire gallery already has a permanently broken display; keep only that one.
+	if flag == "fire_rewritten":
+		return
 	var case_anchor := Node3D.new()
 	case_anchor.name = path + "DisplayCase"
 	museum.add_child(case_anchor)
 	case_anchor.position = case_at
-	var normal: Node3D = case_anchor
-	if flag == "fire_rewritten":
-		normal = _variant(case_anchor, "IntactCase", false, flag)
-	var intact_model := _model(normal, "display_case", Vector3.ZERO)
+	var intact_model := _model(case_anchor, "display_case", Vector3.ZERO)
 	intact_model.scale = Vector3(2.25, 1.85, 2.25)
-	if flag == "fire_rewritten":
-		var broken := _variant(case_anchor, "BrokenCase", true, flag)
-		var broken_model := _model(broken, "broken_into_display_case", Vector3.ZERO)
-		broken_model.scale = intact_model.scale
-		_glass_shards(broken)
 	# Display cases are decorative in recovery mode; original gameplay collision is preserved.
 
 func _hide_placeholder(body: Node3D) -> void:
@@ -234,9 +231,11 @@ func _style_architecture() -> void:
 				room.material_override = marble if room.name == "R1_LOBBY" else aged
 				if room.name in ["R2_EAST_FIRE_GALLERY", "R6_SERVICE_LOOP"] and ResourceLoader.exists(MODEL_DIR + "textures/burned_wall_pattern.jpg"):
 					var burned := _wall_material("burned_wall_pattern", Color(0.85, 0.82, 0.78))
-					burned.uv1_scale = Vector3(0.24, 0.24, 0.24)
+					burned.uv1_scale = Vector3(0.12, 0.12, 0.12) if room.name == "R6_SERVICE_LOOP" else Vector3(0.24, 0.24, 0.24)
 					burned.uv1_triplanar_sharpness = 1.0
 					burned.texture_repeat = true
+					if room.name == "R6_SERVICE_LOOP":
+						burned.uv1_offset = Vector3(0.19, 0.28, 0.13)
 					room.material_override = burned
 	else:
 		var shell := museum.get_node_or_null("Museum") as CSGCombiner3D
@@ -251,7 +250,20 @@ func _style_architecture() -> void:
 		fire_wall.uv1_scale = Vector3(0.24, 0.24, 0.24)
 	if main_map != null:
 		for wall_path in ["G1_FireWall_Intact/Wall/MeshInstance3D", "G1_FireWall_Breached/WallLeft/MeshInstance3D", "G1_FireWall_Breached/WallRight/MeshInstance3D", "G1_FireWall_Breached/WallTop/MeshInstance3D"]:
-			_apply_wall_finish(main_map, wall_path, fire_wall)
+			_apply_wall_finish(main_map, wall_path, aged)
+			var barrier := main_map.get_node_or_null(wall_path) as MeshInstance3D
+			if barrier != null:
+				# BoxMesh faces 0/1 are the front/back pair; use a thin two-sided visual overlay only on fire-facing +Z.
+				var box_mesh := barrier.mesh as BoxMesh
+				if box_mesh != null:
+					var facing := QuadMesh.new()
+					facing.size = Vector2(box_mesh.size.x, box_mesh.size.y)
+					facing.material = fire_wall
+					var face := MeshInstance3D.new()
+					face.name = "FireFacingFinish"
+					face.mesh = facing
+					face.position.z = box_mesh.size.z / 2.0 + 0.002
+					barrier.add_child(face)
 		_apply_wall_finish(main_map, "G3_OfficeWall_Sealed/Wall/MeshInstance3D", aged)
 	else:
 		for wall_path in ["G1_WallIntact/Wall/MeshInstance3D", "G1_WallBreached/WallLeft/MeshInstance3D", "G1_WallBreached/WallRight/MeshInstance3D", "G1_WallBreached/WallTop/MeshInstance3D"]:
