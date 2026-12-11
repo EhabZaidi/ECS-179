@@ -9,7 +9,7 @@ The Museum of Tomorrow is a first-person psychological horror puzzle game. The p
 ## Project Resources
 
 - **Web playable version:** [itch.io link, adding soon]
-- **Trailer:** [trailer link, adding soon]
+- **Trailer:** [Watch the trailer](docs/media/trailer.mp4)
 - **Press kit:** [docs/presskit.md](docs/presskit.md)
 - **Design and narrative package:** [docs/README.md](docs/README.md) (plan, museum layout, puzzle specifications, story and team handoffs)
 - **Standalone narrative prototype:** [prototypes/narrative/README.md](prototypes/narrative/README.md) (checks puzzle progression without the shared game project)
