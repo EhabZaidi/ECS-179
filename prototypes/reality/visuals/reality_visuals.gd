@@ -61,6 +61,5 @@ func _update_hint() -> void:
 		return
 	_hint.visible = not GameState.captured and not GameState.escaped and not GameState.fire_rewritten
 	if GameState.inventory.is_empty():
-		_hint.text = "WASD Move  |  Mouse Look  |  E Interact"
-	else:
-		_hint.text = "I Open inventory and select a description  |  E Use it at an exhibit"
+		_hint.text = "WASD Move  |  Shift Sprint"
+	

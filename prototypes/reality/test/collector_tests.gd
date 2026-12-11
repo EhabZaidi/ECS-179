@@ -122,7 +122,11 @@ func _run() -> void:
 	GameState.collect_card("escape_future")
 	GameState.place_card("final_exhibit", "escape_future")
 	await _frames(2)
-	_check("dormant after final rewrite",
+	_check("final rewrite starts the escape hunt",
+		collector.state == Collector.State.HUNT and collector.visible)
+	GameState.exit_museum()
+	await _frames(2)
+	_check("dormant after escaping",
 		collector.state == Collector.State.DORMANT and not collector.visible)
 
 	print("\n--- Restart ---")
