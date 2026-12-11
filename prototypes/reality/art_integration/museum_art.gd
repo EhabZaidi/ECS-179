@@ -18,9 +18,9 @@ func _ready() -> void:
 		_style_architecture()
 	# Each exhibit retains its original interaction body and script.
 	# The card is a child of a RealityVariant, so restart hides it again.
-	_setup_exhibit("FireExhibit", "fire_rewritten", "fire_1987", Vector3(0.1, 0.6, -19.3), Vector3(2.65, 0, -17.5))
-	_setup_exhibit("CuratorExhibit", "curator_rewritten", "curator_missing", Vector3(0, 0.6, -25), Vector3(2.65, 0, -26.5))
-	_setup_exhibit("FinalExhibit", "final_rewritten", "escape_future", Vector3(0, 0.6, -37.2), Vector3(-2.65, 0, -36.5))
+	_setup_exhibit("FireExhibit", "fire_rewritten", "fire_1987", Vector3(-2.95, 0.6, -13.25), Vector3(-3.02, 0, -11.9))
+	_setup_exhibit("CuratorExhibit", "curator_rewritten", "curator_missing", Vector3(1.35, 0.6, -26.5), Vector3(2.65, 0, -26.5))
+	_setup_exhibit("FinalExhibit", "final_rewritten", "escape_future", Vector3(-1.35, 0.6, -36.5), Vector3(-2.65, 0, -36.5))
 	if museum.has_node("StaticArt"):
 		_use_saved_furniture()
 	else:
@@ -91,11 +91,10 @@ func _preflight() -> bool:
 			ok = false
 	return ok
 
-func _setup_exhibit(path: String, flag: String, card: String, _stand_at: Vector3, case_at: Vector3) -> void:
+func _setup_exhibit(path: String, flag: String, card: String, stand_at: Vector3, case_at: Vector3) -> void:
 	var body := museum.get_node(path) as Node3D
-	# Place the fire description stand beside the remaining broken display.
-	if flag == "fire_rewritten":
-		body.position = Vector3(-2.95, 0.6, -13.25)
+	# Keep every interactive description stand beside its associated display case.
+	body.position = stand_at
 	_hide_placeholder(body)
 	var stand := _model(body, "exhibit_descrption_stand", Vector3(0, -0.6, 0), -PI / 2.0)
 	stand.scale = Vector3.ONE * 1.15
