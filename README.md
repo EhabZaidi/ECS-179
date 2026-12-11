@@ -154,22 +154,139 @@ Roles and subroles are from our initial plan. The task schedule is in [docs/team
 - [visuals_tests.gd](prototypes/reality/test/visuals_tests.gd): 10 automated checks for the tutorial hint sequence and the lighting change.
 - *(Omar: add playtest notes or iteration here.)*
 
-### Pritul Vachhani: Game Design / Narrative Design and Storytelling
+## Pritul Vachhani: Game Design, Narrative Design and Storytelling
 
-**Specific work:**
-- Came up with the game concept and wrote the design package: game design document, museum layout, the three puzzle specifications, integration plan and team schedule.
-- Wrote the story, the intro and ending text and the three exhibit descriptions used in the game ([content.json](prototypes/reality/systems/content.json)).
-- Built a standalone narrative prototype with `PuzzleState` which became the shared `GameState` and a text walkthrough of the full route.
+**Individual responsibilities:** Game concept, gameplay and puzzle design, museum layout, narrative content, progression prototype, implementation documentation, and playtesting feedback.
 
-**Source files:** [docs/README.md](docs/README.md), [game-design.md](docs/game-design.md), [museum-layout.md](docs/museum-layout.md), [puzzle-specs.md](docs/puzzle-specs.md), [narrative.md](docs/narrative.md), [integration.md](docs/integration.md), [team-plan.md](docs/team-plan.md), [narrative prototype](prototypes/narrative)
+### Specific work
 
-**Pull requests:** [#1 Design, narrative and puzzle prototype](https://github.com/EhabZaidi/ECS-179/pull/1)
+- Developed the concept of a museum where changing an exhibit’s description changes reality, connecting the story directly to the player’s actions.
+- Produced the game design document defining the exploration loop, interaction rules, inventory behavior, progression gates, Collector behavior, checkpoints, and ending conditions.
+- Designed the museum layout, including room connections, player spawn, safe spaces, the fire passage, hidden office, archive, and return route to the exit.
+- Specified all three puzzles: **The Forgotten Fire**, **The Missing Curator**, and **The Museum of Tomorrow**. Each specification includes prerequisites, clues, required actions, world changes, recovery behavior, and acceptance criteria.
+- Wrote the backstory, opening, ending, exhibit descriptions, environmental notes, and proposed hint text. The three collectible descriptions were incorporated into the shared game’s narrative data.
+- Contributed a standalone Godot narrative prototype containing `PuzzleState`, a button-based walkthrough, and automated progression tests. Teammates subsequently adapted the progression logic into the shared `GameState`.
+- Provided an integration guide and team schedule identifying responsibilities, dependencies, testing checkpoints, and scope reductions.
+- Playtested the assembled prototype and provided feedback on inconsistent versions, wall decoration placement, and the Collector becoming stuck behind glass display cases.
 
-**Key commits:** [design, narrative and puzzle prototype](https://github.com/EhabZaidi/ECS-179/commit/1db04a2)
+### Source files
 
-**Testing and iteration:**
-- [test_progression.gd](prototypes/narrative/tests/test_progression.gd): 44 automated checks that every puzzle step only works in the right order and that invalid actions never change the state. Run with `godot --headless --path prototypes/narrative --script tests/test_progression.gd`.
-- *(Pritul: add playtest results here.)*
+- [Design package](docs/README.md)
+- [Game design document](docs/game-design.md)
+- [Museum layout](docs/museum-layout.md)
+- [Puzzle specifications](docs/puzzle-specs.md)
+- [Narrative script](docs/narrative.md)
+- [Integration guide](docs/integration.md)
+- [Team plan](docs/team-plan.md)
+- [Narrative prototype](prototypes/narrative)
+- [Shared narrative content](prototypes/reality/systems/content.json)
+
+**Pull request:** [#1 — Design, narrative and puzzle prototype](https://github.com/EhabZaidi/ECS-179/pull/1)
+
+**Key commit:** [1db04a2 — Design, narrative and puzzle prototype](https://github.com/EhabZaidi/ECS-179/commit/1db04a2)
+
+### Claim 1: Game Systems
+
+**Evidence:**
+
+- [Puzzle specifications](docs/puzzle-specs.md)
+- [Game design document](docs/game-design.md)
+- [PuzzleState implementation](prototypes/narrative/puzzle_state.gd)
+- [Museum layout](docs/museum-layout.md)
+
+**Explanation:**
+
+My contribution established a connected progression system across the three puzzles. The fire rewrite opens the route to the curator gallery, the curator rewrite reveals an office containing the archive key, and the final rewrite unlocks the museum exit. The player must then physically leave to complete the game.
+
+The specifications address unsuccessful actions as well as the intended solution. Incorrect descriptions consume nothing, repeated interactions do not duplicate rewards, and checkpoint retry retains completed progress. Restart clears the run.
+
+The standalone prototype demonstrates these rules independently of the 3D environment. It connects inventory, puzzle prerequisites, checkpoints, and completion conditions into a working progression system.
+
+The documentation also establishes how the narrative supports gameplay. Each description explains a change that helps the player overcome an obstacle, making the story part of the puzzle solution.
+
+### Claim 2: Design Patterns
+
+**Evidence:**
+
+- [PuzzleState](prototypes/narrative/puzzle_state.gd)
+- [Walkthrough interface](prototypes/narrative/walkthrough.gd)
+- [Narrative data](prototypes/narrative/content.json)
+- [Integration guide](docs/integration.md)
+
+**Explanation:**
+
+The prototype separates progression logic, narrative content, and interface behavior. `PuzzleState` validates actions and stores progress without depending on room scenes or player coordinates. Narrative descriptions are stored in JSON, while the walkthrough displays information and forwards interaction requests.
+
+The `changed` signal applies the Observer Pattern: the interface listens for state changes and refreshes its display. This avoids maintaining a second copy of progression inside the interface.
+
+The separation allows the same rules to support different interfaces. The button-based walkthrough provides a way to test progression before connecting it to player movement, physical exhibits, and room transformations.
+
+Teammates later adapted the progression logic into the shared `GameState`. This demonstrates the handoff and reuse of the original architecture; their implementation of the shared systems remains their contribution.
+
+### Claim 3: Versioning and Team Development
+
+**Evidence:**
+
+- [Merged PR #1](https://github.com/EhabZaidi/ECS-179/pull/1)
+- [Contribution commit](https://github.com/EhabZaidi/ECS-179/commit/1db04a2)
+- [Team plan](docs/team-plan.md)
+- [Integration guide](docs/integration.md)
+
+**Explanation:**
+
+My contribution was submitted through the separate `pritul/museum-design-narrative` branch and merged through PR #1. The standalone prototype allowed teammates to develop the shared game independently.
+
+The documentation established consistent card and exhibit IDs, room names, progression flags, implementation boundaries, and acceptance criteria. The team plan identified dependencies between design, programming, environment assembly, visuals, and UI.
+
+During playtesting, some players appeared to be using different prototype versions. I investigated the differences with assistance by comparing repository revisions and launch scenes and trying fresh copies. This highlighted the importance of identifying the exact commit and scene used for a playtest.
+
+My contribution supported collaboration through a traceable PR, implementation documentation, and feedback about version consistency.
+
+### Claim 4: Debugging and Testing
+
+**Evidence:**
+
+- [Automated progression tests](prototypes/narrative/tests/test_progression.gd)
+- [Validation record and acceptance matrix](docs/integration.md)
+- [Prototype run instructions](prototypes/narrative/README.md)
+- Playtesting observations documented below
+
+**Explanation:**
+
+The contribution includes 44 automated checks covering progression and invalid interactions. These check missing prerequisites, incorrect descriptions, duplicate collection, repeated rewrites, capture, retained checkpoint progress, ending conditions, and restart.
+
+The recorded prototype validation passed all 44 checks. The suite also checks narrative data for valid mappings, nonempty descriptions, and unique IDs.
+
+I also playtested the assembled prototype and provided feedback on problems that progression tests alone would not reveal:
+
+- **Version consistency:** Some players appeared to be running different versions of the prototype. I investigated repository and launch-scene differences with assistance.
+- **Decoration placement:** Some wall decorations extended outside their intended display areas. I recommended reviewing their placement and scale.
+- **Collector movement:** The Collector became stuck behind glass display cases. I flagged the issue and recommended checking collision boundaries, object clearance, and the pursuit route.
+
+These observations demonstrate testing and diagnosis of the assembled experience. They do not establish that I personally implemented or verified every resulting fix.
+
+### Testing and iteration
+
+**Recorded prototype validation:**
+
+- 44 automated progression and content checks passed.
+- The standalone walkthrough started without script or resource errors.
+- Narrative data and documentation links were checked for consistency.
+
+**Personal playtesting and feedback:**
+
+- Investigated inconsistent prototype versions and differences between launch scenes.
+- Identified wall decorations extending outside their intended placement areas.
+- Observed the Collector getting stuck behind glass display cases.
+- Provided feedback on environment placement and enemy movement.
+- Recommended sharing an exact commit and launch scene so testers could reproduce problems consistently.
+
+**Follow-up verification:**
+
+- Confirm testers are using the same repository version and launch scene.
+- Inspect wall decorations after placement and scale adjustments.
+- Repeat Collector encounters around the glass display cases to check whether pursuit remains blocked.
+- Complete a full run covering all three puzzles, capture and retry, escape, and restart.
 
 ### Akshitha Rajendran: Animation and Visuals
 
