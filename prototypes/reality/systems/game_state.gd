@@ -96,7 +96,7 @@ func enter_archive() -> String:
 	return "The final exhibit describes you. Read the alternate account on the desk."
 
 func collector_active() -> bool:
-	return fire_rewritten and not final_rewritten and not escaped
+	return fire_rewritten and not escaped
 
 func capture() -> String:
 	if not _blocked().is_empty():
@@ -142,7 +142,7 @@ func objective() -> String:
 	if captured:
 		return "Retry checkpoint or restart."
 	if final_rewritten:
-		return "Return to the lobby and leave."
+		return "RUN. Get back to the lobby exit!"
 	if archive_entered:
 		return "Rewrite your future using the alternate description."
 	if has_archive_key:

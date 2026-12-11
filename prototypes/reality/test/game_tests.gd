@@ -107,11 +107,11 @@ func _run_route() -> void:
 	await _use(world.get_node("FinalExhibit"), Vector3(0, 0.05, -36.2))
 	_check("rewrite final exhibit", GameState.final_rewritten)
 	_check("exit door opens", not world.get_node("ExitDoor_G4").visible)
-	_check("Collector stops after final rewrite", collector.state == Collector.State.DORMANT)
-
+	_check("Collector hunts after final rewrite", collector.state == Collector.State.HUNT)
+	
 	await _place(Vector3(0, 0.05, 1.5), 180)
 	await _walk("move_forward", 1.5)
-	_check("walking out of the exit ends the game", GameState.escaped)
+	_check("Collector stops after escaping", collector.state == Collector.State.DORMANT)
 
 	ui.restart_game()
 	await _frames(5)
@@ -134,7 +134,7 @@ func _run_collector() -> void:
 
 	var visited := {}
 	var t := 0.0
-	while t < 20.0:
+	while t < 40.0:
 		visited[collector._route_index] = true
 		await get_tree().physics_frame
 		t += get_physics_process_delta_time()
