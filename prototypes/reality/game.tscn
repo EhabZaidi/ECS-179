@@ -383,7 +383,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0, -13.2)
 [node name="GameUI" parent="." unique_id=2126135991 instance=ExtResource("3_ext")]
 
 [node name="Player" parent="." unique_id=1635912189 instance=ExtResource("2_ext")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1019812, 0.05, -13.970161)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5393324, 0.05, -27.015446)
 game_ui_path = NodePath("../GameUI")
 
 [node name="Collector" parent="." unique_id=853072469 instance=ExtResource("4_ext")]
