@@ -60,7 +60,7 @@ Roles and subroles are from our initial plan. The task schedule is in [docs/team
 | Diego Sanz | Procedural Content Design | Audio |
 | Omar Odeh | Technical Artist | Player Onboarding and Tutorial Design |
 | Pritul Vachhani | Game Design | Narrative Design and Storytelling |
-| Akshitha Rajendran | Animation and Visuals | *(to be added)* |
+| Akshitha Rajendran | Animation and Visuals | Environment Design |
 
 ### Ehab Zaidi: Game Logic / Gameplay Testing
 
@@ -184,6 +184,34 @@ Roles and subroles are from our initial plan. The task schedule is in [docs/team
 **Pull request:** [#1 — Design, narrative and puzzle prototype](https://github.com/EhabZaidi/ECS-179/pull/1)
 
 **Key commit:** [1db04a2 — Design, narrative and puzzle prototype](https://github.com/EhabZaidi/ECS-179/commit/1db04a2)
+
+
+### Akshitha Rajendran: Animation and Visuals / Environmental Design
+
+**Specific work:**
+
+- **3D modeling:** Created original museum assets in Blender including regular and broken display cases, columns, broken columns, benches, tables, desks, bookshelves, pedestals, picture frames and exhibit stands. Created both damaged and undamaged props to support the reality rewriting mechanic.
+- **Environmental design:** Developed distinct visual identities for each room through wall, floor and ceiling textures, materials and furniture arrangements. Used marble textures and a red carpet for the lobby, burned textures and damaged props for the fire gallery and wooden textures and office furniture for the curator's office.
+- **Environmental storytelling:** Selected, scaled and positioned paintings throughout the museum based on the theme of each room. Added picture frames and description plaques to create a more believable museum environment and communicate the narrative through visuals.
+- **Spatial design and difficulty:** Carefully positioned and scaled props with the player and Collector's movement in mind. Considered available paths, visibility, hiding opportunities and gradual difficulty progression when arranging furniture and displays.
+- **Static and dynamic assets:** Integrated Blender models into Godot and worked on their scene hierarchies, materials, scaling and collisions. Modified existing objects such as the archive key and Collector to accommodate the new models while preserving their gameplay functionality.
+- **Collector visuals:** Modeled and integrated the Collector's visual model with Ehab's existing enemy system, accounting for collision geometry, movement and navigation.
+- **Integration:** Developed a separate art test scene `museum_art_test.tscn` to experiment with models and textures without altering the main game during development. Integrated the art layer and assets into `game.tscn` while working with the existing map, reality variants, puzzle interactions and enemy systems.
+
+**Source files:** [museum_art.gd](prototypes/reality/art_integration/museum_art.gd), [museum_art_test.tscn](prototypes/reality/art_integration/museum_art_test.tscn), [game.tscn](prototypes/reality/game.tscn), [collector.tscn](prototypes/reality/collector/collector.tscn), [Models](prototypes/reality/art_integration/models), [Textures](prototypes/reality/art_integration/textures), [Original Blender files](assets)
+
+**Pull requests:** [#15 Asset integration](https://github.com/EhabZaidi/ECS-179/pull/15), [#20 Integration fixes](https://github.com/EhabZaidi/ECS-179/pull/20)
+
+**Key commits:** [Model upload](https://github.com/EhabZaidi/ECS-179/commit/676f21b), [Asset integration](https://github.com/EhabZaidi/ECS-179/commit/be1bffe)
+
+**Testing and iteration:**
+
+- [museum_art_test.tscn](prototypes/reality/art_integration/museum_art_test.tscn): Separate test environment for evaluating imported models, textures, materials, scaling and positioning without interfering with the main game or other team members' development.
+- Iterated on room textures, painting sizes, furniture arrangements and prop placement based on the player's first-person perspective.
+- Repeatedly adjusted the positioning, scaling and collisions of props to accommodate player movement and Collector pathing while providing hiding opportunities and balancing difficulty.
+- Addressed display cases obstructing the Collector in the curator gallery and archive, paintings interfering with doorways, overlapping furniture, disappearing textures and incorrect model normals.
+- Tested the integrated visuals in `game.tscn` and worked with Ehab to resolve integration issues and merge conflicts while prioritizing gameplay functionality.
+
 
 ### Claim 1: Interaction Design
 
