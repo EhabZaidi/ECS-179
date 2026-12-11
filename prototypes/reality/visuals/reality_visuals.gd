@@ -26,13 +26,11 @@ func _ready() -> void:
 	_flash.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_hint = Label.new()
 	_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_hint.add_theme_color_override("font_shadow_color", Color.BLACK)
-	_hint.add_theme_constant_override("shadow_offset_x", 2)
-	_hint.add_theme_constant_override("shadow_offset_y", 2)
+	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_hint.add_theme_font_size_override("font_size", 20)
 	layer.add_child(_hint)
-	_hint.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
-	_hint.position.y = 60
+	_hint.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_hint.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 20)
 	_hint.visible = show_controls
 	RealityManager.reality_shifted.connect(_on_reality_shifted)
 	GameState.changed.connect(_update_hint)
