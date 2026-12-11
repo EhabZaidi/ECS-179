@@ -163,7 +163,10 @@ func _tex(parent: Node3D, asset: String, size: Vector2, at: Vector3, angles: Vec
 	var quad := QuadMesh.new()
 	quad.size = size
 	var mat := StandardMaterial3D.new()
-	mat.albedo_texture = load(MODEL_DIR + "textures/" + asset + ".png") as Texture2D
+	var texture_path := MODEL_DIR + "textures/" + asset + ".png"
+	if asset == "gallery_fire" and ResourceLoader.exists(MODEL_DIR + "textures/Great_Fire_London.jpg"):
+		texture_path = MODEL_DIR + "textures/Great_Fire_London.jpg"
+	mat.albedo_texture = load(texture_path) as Texture2D
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	quad.material = mat
@@ -226,6 +229,8 @@ func _style_architecture() -> void:
 		for room in main_map.get_children():
 			if room is CSGCombiner3D:
 				room.material_override = aged
+				if room.name == "R2_EAST_FIRE_GALLERY" and ResourceLoader.exists(MODEL_DIR + "textures/burned_wall_pattern.jpg"):
+					room.material_override = _wall_material("burned_wall_pattern", Color.WHITE)
 	else:
 		var shell := museum.get_node_or_null("Museum") as CSGCombiner3D
 		if shell == null:
