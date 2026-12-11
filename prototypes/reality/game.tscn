@@ -22,6 +22,8 @@
 [ext_resource type="PackedScene" path="res://art_integration/museum_bench.tscn" id="museum_bench_art"]
 [ext_resource type="PackedScene" path="res://art_integration/pedestal.tscn" id="pedestal_art"]
 
+[ext_resource type="PackedScene" path="res://art_integration/museum_room_assets/models/candelabra_Brass.glb" id="candelabra_art"]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_7"]
 size = Vector3(2, 2.5, 0.2)
 
@@ -273,6 +275,10 @@ visible = false
 mesh = SubResource("BoxMesh_26")
 
 [node name="ArtModel" parent="OfficeDesk" unique_id=1862966840 instance=ExtResource("chair_desk_art")]
+
+[node name="BrassCandelabra" parent="OfficeDesk" instance=ExtResource("candelabra_art")]
+position = Vector3(-0.65, 0.62, 0.32)
+
 
 [node name="ArchiveKey" type="StaticBody3D" parent="." unique_id=68058801]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 0.85, -24.8)
