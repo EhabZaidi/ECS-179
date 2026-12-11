@@ -19,8 +19,8 @@ func _ready() -> void:
 	# Each exhibit retains its original interaction body and script.
 	# The card is a child of a RealityVariant, so restart hides it again.
 	_setup_exhibit("FireExhibit", "fire_rewritten", "fire_1987", Vector3(-2.95, 0.6, -13.25), Vector3(-3.02, 0, -11.9))
-	_setup_exhibit("CuratorExhibit", "curator_rewritten", "curator_missing", Vector3(1.35, 0.6, -26.5), Vector3(2.65, 0, -26.5))
-	_setup_exhibit("FinalExhibit", "final_rewritten", "escape_future", Vector3(-1.35, 0.6, -36.5), Vector3(-2.65, 0, -36.5))
+	_setup_exhibit("CuratorExhibit", "curator_rewritten", "curator_missing", Vector3(2.35, 0.6, -27.7), Vector3(3.15, 0, -28.7))
+	_setup_exhibit("FinalExhibit", "final_rewritten", "escape_future", Vector3(-2.1, 0.6, -33.5), Vector3(-3.15, 0, -34.5))
 	if museum.has_node("StaticArt"):
 		_use_saved_furniture()
 	else:
@@ -117,7 +117,7 @@ func _setup_exhibit(path: String, flag: String, card: String, stand_at: Vector3,
 	var box := BoxShape3D.new()
 	box.size = Vector3(0.85, 1.32, 0.49)
 	col.shape = box
-	col.position.y = 0.06
+	col.transform = Transform3D(Basis.IDENTITY, Vector3(0, 0.06, 0))
 	# Fire gallery already has a permanently broken display; keep only that one.
 	if flag == "fire_rewritten":
 		return
@@ -126,7 +126,7 @@ func _setup_exhibit(path: String, flag: String, card: String, stand_at: Vector3,
 	museum.add_child(case_anchor)
 	case_anchor.position = case_at
 	var intact_model := _model(case_anchor, "display_case", Vector3.ZERO)
-	intact_model.scale = Vector3(2.25, 1.85, 2.25)
+	intact_model.scale = Vector3(1.55, 1.65, 1.55)
 	_add_prop_collision(intact_model)
 
 func _hide_placeholder(body: Node3D) -> void:
@@ -516,7 +516,12 @@ func _use_saved_furniture() -> void:
 	var key := museum.get_node("ArchiveKey") as Node3D
 	key.position = museum.to_local(office.to_global(Vector3(0, 0.64, 0.32)))
 	var archive := museum.get_node("ArchiveDesk") as Node3D
-	_move_pickup("EscapePickup", museum.to_local(archive.to_global(Vector3(0, 0.885, 0))))
+	var archive_art := archive.get_node_or_null("ArtModel") as Node3D
+	var pickup_at := archive.to_global(Vector3(0, 0.885, 0))
+	if archive_art != null:
+		pickup_at.x = archive_art.global_position.x
+		pickup_at.z = archive_art.global_position.z
+	_move_pickup("EscapePickup", museum.to_local(pickup_at))
 
 func _replace_furniture() -> void:
 	# Bench is 1.60 m long and approximately 0.72 m tall after normalization.
