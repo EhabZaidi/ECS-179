@@ -16,7 +16,8 @@
 [ext_resource type="Script" uid="uid://baman2nea2gf6" path="res://visuals/reality_visuals.gd" id="14_ext"]
 [ext_resource type="Script" uid="uid://bp73wyjvwd6rb" path="res://art_integration/museum_art.gd" id="15_art"]
 [ext_resource type="PackedScene" path="res://art_integration/museum_decor.tscn" id="16_decor"]
-[ext_resource type="PackedScene" uid="uid://cm0hepe4fvmoy" path="res://art_integration/models/bookshelf.glb" id="20_e36ub"]
+[ext_resource type="PackedScene" uid="uid://b3ntk6br00v10" path="res://art_integration/models/full_bookshelf.glb" id="20_hb5m1"]
+[ext_resource type="PackedScene" uid="uid://b25261u64s8pb" path="res://art_integration/models/table.glb" id="21_x5p1p"]
 [ext_resource type="PackedScene" path="res://art_integration/chair_desk.tscn" id="chair_desk_art"]
 [ext_resource type="PackedScene" path="res://art_integration/museum_bench.tscn" id="museum_bench_art"]
 [ext_resource type="PackedScene" path="res://art_integration/pedestal.tscn" id="pedestal_art"]
@@ -299,7 +300,7 @@ shape = SubResource("BoxShape3D_29")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -31.5)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ArchiveDesk" unique_id=1318537535]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.432, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5092545, 0.432, 0)
 shape = SubResource("ArchiveDesk_art_col")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ArchiveDesk" unique_id=1648980974]
@@ -307,7 +308,7 @@ visible = false
 mesh = SubResource("BoxMesh_31")
 
 [node name="ArtModel" parent="ArchiveDesk" unique_id=643206296 instance=ExtResource("pedestal_art")]
-transform = Transform3D(1.15, 0, 0, 0, 0.72, 0, 0, 0, 1.15, 0, 0, 0)
+transform = Transform3D(1.15, 0, 0, 0, 0.72, 0, 0, 0, 1.15, -1.4731164, 0, 0)
 
 [node name="EscapePickup" type="StaticBody3D" parent="." unique_id=157605659]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.55, -31.5)
@@ -315,9 +316,11 @@ script = ExtResource("5_ext")
 card_id = "escape_future"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="EscapePickup" unique_id=1365845316]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.455982, 0.40206575, -0.021463394)
 shape = SubResource("BoxShape3D_32")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="EscapePickup" unique_id=457111065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.455982, 0.40206575, -0.021463394)
 mesh = SubResource("BoxMesh_33")
 
 [node name="FinalExhibit" type="StaticBody3D" parent="." unique_id=259594029]
@@ -326,9 +329,11 @@ script = ExtResource("6_ext")
 exhibit_id = "final_exhibit"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FinalExhibit" unique_id=361928844]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.2208748)
 shape = SubResource("BoxShape3D_34")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="FinalExhibit" unique_id=2134014677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.2208748)
 mesh = SubResource("BoxMesh_35")
 
 [node name="Checkpoint_archive" type="Marker3D" parent="." unique_id=286930507]
@@ -378,7 +383,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0, -13.2)
 [node name="GameUI" parent="." unique_id=2126135991 instance=ExtResource("3_ext")]
 
 [node name="Player" parent="." unique_id=1635912189 instance=ExtResource("2_ext")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1493335, 0.2830332, -25.401505)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.569, 0.05, -27.049)
 game_ui_path = NodePath("../GameUI")
 
 [node name="Collector" parent="." unique_id=853072469 instance=ExtResource("4_ext")]
@@ -473,13 +478,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.055, 0.025)
 width = 840.0
 
 [node name="Bookshelf" parent="StaticArt/HiddenOffice" index="0"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6301403, 0, -26.98)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6301403, 0, -27.381899)
 
-[node name="Model" parent="StaticArt/HiddenOffice/Bookshelf" index="0"]
-transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0.020676136, -0.42493272, -0.05143547)
+[node name="full_bookshelf3" parent="StaticArt/HiddenOffice/Bookshelf" index="0" unique_id=1776569454 instance=ExtResource("20_hb5m1")]
+transform = Transform3D(-0.7999016, 0, 0.012548816, 0, 0.8, 0, -0.012548816, 0, -0.7999016, -2.0199804, 0.15583992, 0.13520813)
 
-[node name="CollisionShape3D" parent="StaticArt/HiddenOffice/Bookshelf" index="1"]
-transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0.1672535, 1.3238362, 0)
+[node name="full_bookshelf4" parent="StaticArt/HiddenOffice/Bookshelf" index="1" unique_id=1879338285 instance=ExtResource("20_hb5m1")]
+transform = Transform3D(-0.999877, 0, 0.015685955, 0, 1, 0, -0.015685955, 0, -0.999877, -6.9129877, 0.16069126, -10.198389)
+
+[node name="Model" parent="StaticArt/HiddenOffice/Bookshelf" index="2"]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -0.5017595, -0.2344265, 6.2393456)
+
+[node name="CollisionShape3D" parent="StaticArt/HiddenOffice/Bookshelf" index="3"]
+transform = Transform3D(2.7360792, 0, 0, 0, 1.4758586, 0, 0, 0, 0.86451817, -0.50462675, 1.3238362, 0.1931305)
 
 [node name="Painting" parent="StaticArt/HiddenOffice" index="1"]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.48, 1.95, -26)
@@ -507,7 +518,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, 0.025)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.055, 0.025)
 width = 840.0
 
-[node name="bookshelf" parent="." unique_id=1036972457 instance=ExtResource("20_e36ub")]
-transform = Transform3D(-0.010800771, 0, -0.99874926, 0, 0.99880767, 0, 0.99874926, 0, -0.010800771, 3.658029, 0.08281386, -36.358612)
+[node name="full_bookshelf" parent="." unique_id=1474952822 instance=ExtResource("20_hb5m1")]
+transform = Transform3D(-0.0038626534, 0, -0.99999255, 0, 1, 0, 0.99999255, 0, -0.0038626534, 3.527108, 0.2658732, -34.87122)
+
+[node name="full_bookshelf3" parent="." unique_id=298803612 instance=ExtResource("20_hb5m1")]
+transform = Transform3D(-0.999877, 0, 0.015685955, 0, 1, 0, -0.015685955, 0, -0.999877, -2.3576593, 0.16069126, -37.580288)
+
+[node name="full_bookshelf4" parent="." unique_id=647725997 instance=ExtResource("20_hb5m1")]
+transform = Transform3D(-0.7999016, 0, 0.012548816, 0, 0.8, 0, -0.012548816, 0, -0.7999016, 8.07704, 0.15583992, -27.202732)
+
+[node name="full_bookshelf2" parent="." unique_id=1668046929 instance=ExtResource("20_hb5m1")]
+transform = Transform3D(-0.0038626534, 0, -0.99999255, 0, 1, 0, 0.99999255, 0, -0.0038626534, 3.527108, 0.21101487, -31.731031)
+
+[node name="table" parent="." unique_id=804878966 instance=ExtResource("21_x5p1p")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 1.9874804, -0.66147685, -36.426373)
 
 [editable path="StaticArt"]
