@@ -39,8 +39,8 @@ func _ready() -> void:
 	plaque.scale = Vector3.ONE * 1.6
 	_tex(museum, "plaque", Vector2(0.43, 0.15), Vector3(-3.80, 1.15, -14.5), Vector3(0, PI / 2.0, 0))
 	for z in [-4.8, -2.2]:
-		_model(museum, "museum_bench", Vector3(3.55, 0, z), -PI / 2.0)
-		_model(museum, "museum_bench", Vector3(-3.55, 0, z), PI / 2.0)
+		_model(museum, "museum_bench", Vector3(3.55, 0, z), PI)
+		_model(museum, "museum_bench", Vector3(-3.55, 0, z), 0.0)
 	# A permanently damaged case in the fire gallery, away from the puzzle stand.
 	var old_case_anchor := Node3D.new()
 	old_case_anchor.name = "OldFireDisplay"
