@@ -484,7 +484,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 0, -14.25)
 transform = Transform3D(0.16680601, 0, 0, 0, 0.15509057, 0, 0, 0, 0.18930782, 0.021279547, -0.54008305, -0.29050076)
 
 [node name="CollisionShape3D" parent="StaticArt/FireGallery/FireTable" index="1"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.215873, 0.38, -2.4347515)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
 
 [node name="Painting" parent="StaticArt/FireGallery" index="1"]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.985, 1.95, -14.5)
