@@ -272,12 +272,17 @@ func _style_architecture() -> void:
 					face.position.z = box_mesh.size.z / 2.0 + 0.002
 					barrier.add_child(face)
 		_apply_wall_finish(main_map, "G3_OfficeWall_Sealed/Wall/MeshInstance3D", curator_wall)
+		# The sealed partition is shared: +X faces the hidden study.
+		var office_seal := main_map.get_node_or_null("G3_OfficeWall_Sealed/Wall/MeshInstance3D") as MeshInstance3D
+		_add_partition_face(office_seal, study_wall, true)
 	else:
 		for wall_path in ["G1_WallIntact/Wall/MeshInstance3D", "G1_WallBreached/WallLeft/MeshInstance3D", "G1_WallBreached/WallRight/MeshInstance3D", "G1_WallBreached/WallTop/MeshInstance3D"]:
 			_apply_wall_finish(museum, wall_path, fire_wall)
 	# The archive barrier is a separate interactive door. Its wall-like finish
 	# should match the surrounding gallery while retaining its original script.
 	_apply_wall_finish(museum, "ArchiveDoor_G2/MeshInstance3D", curator_wall)
+	var archive_seal := museum.get_node_or_null("ArchiveDoor_G2/MeshInstance3D") as MeshInstance3D
+	_add_partition_face(archive_seal, archive_wall, false)
 	# Thin visual-only planes cover the existing floor without changing physics.
 	_floor_surface("MainFloorArt", Vector3(0, 0.008, -19), Vector2(8.0, 38.0), "stone_floor", Color(0.92, 0.89, 0.84))
 	var curator_floor := _theme_finish("curator_floor.jpg", "stone_floor.jpg", Color(0.58, 0.55, 0.49))
@@ -324,6 +329,8 @@ func _theme_finish(file_name: String, fallback: String, tint: Color) -> Standard
 # Three columns per side, clear of the central carpet and doors.
 func _add_lobby_columns() -> void:
 	var path := MODEL_DIR + "models/COLUMN.glb"
+	if not ResourceLoader.exists(path):
+		path = MODEL_DIR + "museum_room_assets/models/COLUMN.glb"
 	var packed: PackedScene = null
 	if ResourceLoader.exists(path):
 		packed = load(path) as PackedScene
@@ -374,6 +381,25 @@ func _add_lobby_columns() -> void:
 			body.add_child(collision)
 			collision.position.y = 1.725
 
+# Match the opposite face without altering the shared door or wall collision.
+func _add_partition_face(barrier: MeshInstance3D, finish: StandardMaterial3D, east: bool) -> void:
+	if barrier == null or not barrier.mesh is BoxMesh:
+		return
+	var box := barrier.mesh as BoxMesh
+	var quad := QuadMesh.new()
+	quad.size = Vector2(box.size.z if east else box.size.x, box.size.y)
+	quad.material = finish
+	var face := MeshInstance3D.new()
+	face.name = "OppositeRoomFinish"
+	face.mesh = quad
+	barrier.add_child(face)
+	if east:
+		face.rotation.y = PI / 2.0
+		face.position.x = box.size.x / 2.0 + 0.002
+	else:
+		face.rotation.y = PI
+		face.position.z = -box.size.z / 2.0 - 0.002
+
 func _apply_wall_finish(root: Node3D, path: String, finish: StandardMaterial3D) -> void:
 	var wall_mesh := root.get_node_or_null(path) as MeshInstance3D
 	if wall_mesh != null:
@@ -382,6 +408,8 @@ func _apply_wall_finish(root: Node3D, path: String, finish: StandardMaterial3D) 
 func _optional_surface_material(file_name: String, fallback: Color, uv_scale: Vector3) -> StandardMaterial3D:
 	var mat := StandardMaterial3D.new()
 	var path := MODEL_DIR + "textures/" + file_name
+	if not ResourceLoader.exists(path):
+		path = MODEL_DIR + "museum_room_assets/textures/" + file_name
 	mat.albedo_color = fallback
 	if ResourceLoader.exists(path):
 		mat.albedo_texture = load(path) as Texture2D
