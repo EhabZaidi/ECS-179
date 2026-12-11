@@ -41,6 +41,7 @@ func _ready() -> void:
 		for z in [-3.55, -0.45]:
 			_model(museum, "museum_bench", Vector3(3.55, 0, z), PI)
 		_add_table("LobbyTable", Vector3(3.35, 0, -2.0))
+	_add_lobby_columns()
 	# A permanently damaged case in the fire gallery, away from the puzzle stand.
 	var old_case_anchor := Node3D.new()
 	old_case_anchor.name = "OldFireDisplay"
@@ -224,10 +225,17 @@ func _style_architecture() -> void:
 	var aged := _wall_material("aged_plaster", Color(0.83, 0.79, 0.72))
 	var marble := _optional_surface_material("lobby_marble.jpg", Color(0.85, 0.83, 0.79), Vector3(0.32, 0.32, 0.32))
 	marble.roughness = 0.55
+	var curator_wall := _theme_finish("curator_wall.jpg", "aged_plaster.jpg", Color(0.55, 0.60, 0.40))
+	var study_wall := _theme_finish("study_wall.jpg", "aged_plaster.jpg", Color(0.84, 0.64, 0.42))
+	var archive_wall := _theme_finish("archive_wall.jpg", "archive_concrete.jpg", Color(0.65, 0.72, 0.79))
 	if main_map != null:
 		for room in main_map.get_children():
 			if room is CSGCombiner3D:
 				room.material_override = marble if room.name == "R1_LOBBY" else aged
+				match String(room.name):
+					"R3_CURATOR_GALLERY": room.material_override = curator_wall
+					"R4_HIDDEN_OFFICE": room.material_override = study_wall
+					"R5_CENTRAL_ARCHIVE": room.material_override = archive_wall
 				if room.name in ["R2_EAST_FIRE_GALLERY", "R6_SERVICE_LOOP"] and ResourceLoader.exists(MODEL_DIR + "textures/burned_wall_pattern.jpg"):
 					var burned := _wall_material("burned_wall_pattern", Color(0.85, 0.82, 0.78))
 					burned.uv1_scale = Vector3(0.12, 0.12, 0.12) if room.name == "R6_SERVICE_LOOP" else Vector3(0.24, 0.24, 0.24)
@@ -249,7 +257,7 @@ func _style_architecture() -> void:
 		fire_wall.uv1_scale = Vector3(0.24, 0.24, 0.24)
 	if main_map != null:
 		for wall_path in ["G1_FireWall_Intact/Wall/MeshInstance3D", "G1_FireWall_Breached/WallLeft/MeshInstance3D", "G1_FireWall_Breached/WallRight/MeshInstance3D", "G1_FireWall_Breached/WallTop/MeshInstance3D"]:
-			_apply_wall_finish(main_map, wall_path, aged)
+			_apply_wall_finish(main_map, wall_path, curator_wall)
 			var barrier := main_map.get_node_or_null(wall_path) as MeshInstance3D
 			if barrier != null:
 				# BoxMesh faces 0/1 are the front/back pair; use a thin two-sided visual overlay only on fire-facing +Z.
@@ -263,16 +271,27 @@ func _style_architecture() -> void:
 					face.mesh = facing
 					face.position.z = box_mesh.size.z / 2.0 + 0.002
 					barrier.add_child(face)
-		_apply_wall_finish(main_map, "G3_OfficeWall_Sealed/Wall/MeshInstance3D", aged)
+		_apply_wall_finish(main_map, "G3_OfficeWall_Sealed/Wall/MeshInstance3D", curator_wall)
 	else:
 		for wall_path in ["G1_WallIntact/Wall/MeshInstance3D", "G1_WallBreached/WallLeft/MeshInstance3D", "G1_WallBreached/WallRight/MeshInstance3D", "G1_WallBreached/WallTop/MeshInstance3D"]:
 			_apply_wall_finish(museum, wall_path, fire_wall)
 	# The archive barrier is a separate interactive door. Its wall-like finish
 	# should match the surrounding gallery while retaining its original script.
-	_apply_wall_finish(museum, "ArchiveDoor_G2/MeshInstance3D", aged)
+	_apply_wall_finish(museum, "ArchiveDoor_G2/MeshInstance3D", curator_wall)
 	# Thin visual-only planes cover the existing floor without changing physics.
 	_floor_surface("MainFloorArt", Vector3(0, 0.008, -19), Vector2(8.0, 38.0), "stone_floor", Color(0.92, 0.89, 0.84))
-	_floor_surface("OfficeFloorArt", Vector3(6.65, 0.008, -25), Vector2(4.7, 5.0), "stone_floor", Color(0.86, 0.80, 0.71))
+	var curator_floor := _theme_finish("curator_floor.jpg", "stone_floor.jpg", Color(0.58, 0.55, 0.49))
+	curator_floor.uv1_scale = Vector3(0.65, 0.65, 0.65)
+	_surface_panel("CuratorFloor", Vector3(0, 0.016, -24.8), Vector2(7.99, 9.99), curator_floor)
+	var archive_floor := _theme_finish("archive_floor.jpg", "stone_floor.jpg", Color(0.78, 0.80, 0.82))
+	archive_floor.uv1_scale = Vector3(0.65, 0.65, 0.65)
+	_surface_panel("ArchiveFloor", Vector3(0, 0.016, -34.2), Vector2(7.99, 7.99), archive_floor)
+	var study_floor := StandardMaterial3D.new()
+	study_floor.albedo_texture = load(MODEL_DIR + "models/table_lacquered_cherry_wood_diff_4k.jpg") as Texture2D
+	study_floor.albedo_color = Color(0.75, 0.66, 0.56)
+	study_floor.roughness = 0.78
+	study_floor.uv1_scale = Vector3(2.0, 3.0, 1.0)
+	_surface_panel("OfficeFloorArt", Vector3(6.9, 0.016, -24.8), Vector2(5.0, 5.0), study_floor)
 	# Separate visual ceiling panels hide the repeated wall projection overhead.
 	if main_map != null:
 		for room_data in [[Vector3(0, 3.485, -2), Vector2(8, 10)], [Vector3(0, 3.485, -13.4), Vector2(8, 12)], [Vector3(0, 3.485, -24.8), Vector2(8, 10)], [Vector3(6.9, 3.485, -24.8), Vector2(5, 5)], [Vector3(0, 3.485, -34.2), Vector2(8, 8)], [Vector3(7.15, 3.485, -10.2), Vector2(5.5, 3)], [Vector3(8.4, 3.485, -13.2), Vector2(3, 3)], [Vector3(7.15, 3.485, -16.2), Vector2(5.5, 3)]]:
@@ -295,6 +314,65 @@ func _style_architecture() -> void:
 			light.light_color = colors[light_name]
 			light.light_energy = 1.15
 
+
+func _theme_finish(file_name: String, fallback: String, tint: Color) -> StandardMaterial3D:
+	var mat := _optional_surface_material(file_name, tint, Vector3(0.24, 0.24, 0.24))
+	if mat.albedo_texture == null:
+		mat.albedo_texture = load(MODEL_DIR + "textures/" + fallback) as Texture2D
+	return mat
+
+# Three columns per side, clear of the central carpet and doors.
+func _add_lobby_columns() -> void:
+	var path := MODEL_DIR + "models/COLUMN.glb"
+	var packed: PackedScene = null
+	if ResourceLoader.exists(path):
+		packed = load(path) as PackedScene
+	var group := Node3D.new()
+	group.name = "LobbyColumns"
+	museum.add_child(group)
+	var finish := _optional_surface_material("lobby_marble.jpg", Color(0.78, 0.75, 0.69), Vector3(0.4, 0.4, 0.4))
+	for x in [-1.95, 1.95]:
+		for z in [-5.2, -2.0, 1.2]:
+			var body := StaticBody3D.new()
+			group.add_child(body, true)
+			body.position = Vector3(x, 0, z)
+			if packed != null:
+				var pivot := Node3D.new()
+				body.add_child(pivot)
+				pivot.add_child(packed.instantiate())
+				var bounds := _mesh_bounds(pivot, pivot)
+				if bounds.size.y > 0.001:
+					pivot.scale = Vector3.ONE * (3.45 / bounds.size.y)
+					pivot.position = -Vector3(bounds.get_center().x, bounds.position.y, bounds.get_center().z) * pivot.scale
+				for child in pivot.find_children("*", "MeshInstance3D", true, false):
+					(child as MeshInstance3D).material_override = finish
+			else:
+				# Match the uploaded model's simple shaft and square end blocks.
+				var shaft := CylinderMesh.new()
+				shaft.top_radius = 0.22
+				shaft.bottom_radius = 0.22
+				shaft.height = 3.30
+				shaft.radial_segments = 12
+				shaft.material = finish
+				var visual := MeshInstance3D.new()
+				visual.mesh = shaft
+				body.add_child(visual)
+				visual.position.y = 1.725
+				for y in [0.0375, 3.4125]:
+					var block := BoxMesh.new()
+					block.size = Vector3(0.58, 0.075, 0.58)
+					block.material = finish
+					var cap := MeshInstance3D.new()
+					cap.mesh = block
+					body.add_child(cap)
+					cap.position.y = y
+			var collision := CollisionShape3D.new()
+			var cylinder := CylinderShape3D.new()
+			cylinder.radius = 0.29
+			cylinder.height = 3.45
+			collision.shape = cylinder
+			body.add_child(collision)
+			collision.position.y = 1.725
 
 func _apply_wall_finish(root: Node3D, path: String, finish: StandardMaterial3D) -> void:
 	var wall_mesh := root.get_node_or_null(path) as MeshInstance3D
