@@ -184,6 +184,98 @@ Roles and subroles are from our initial plan. The task schedule is in [docs/team
 
 ## Competency Claims
 
+## Omar Odeh
+
+**Main role:** Technical Artist · **Sub-role:** Player Onboarding and Tutorial Design
+
+**Individual responsibilities:** Reality visuals, lighting, tutorial design and testing.
+
+### Claim 1
+
+**Competency and level:** UI/UX at Developed
+
+**Evidence:**
+
+- [Reality visuals and tutorial](prototypes/reality/visuals/reality_visuals.gd)
+- [Visual tests](prototypes/reality/test/visuals_tests.gd)
+- [Pull Request #9](https://github.com/EhabZaidi/ECS-179/pull/9)
+
+**Explanation:**
+
+My main goal with the tutorial was to help the player understand the mechanics without giving away too much information. Since our game is a horror game I didn't want there to be instructions constantly on the screen.
+
+I made the tutorial depend on the player's progression and had it disappear after the first reality rewrite. I also added visual feedback through lighting changes and a short fade so the player can tell when they changed reality without having to rely entirely on text.
+
+---
+
+### Claim 2
+
+**Competency and level:** System Interrelations at Developed
+
+**Evidence:**
+
+- [Reality visuals](prototypes/reality/visuals/reality_visuals.gd)
+- [Main game scene](prototypes/reality/game.tscn)
+- [Implementation commit](https://github.com/EhabZaidi/ECS-179/commit/e0d3baa)
+
+**Explanation:**
+
+I connected my visual system to Ehab's GameState and RealityManager using Godot's signals. This allowed my system to respond to changes in the game without having to create another system that keeps track of player progression.
+
+For example when the fire exhibit is rewritten the lighting changes and the tutorial disappears. My system is responsible for the visual feedback while the actual puzzle logic is handled separately.
+
+---
+
+### Claim 3
+
+**Competency and level:** Evaluation and Iteration at Developed
+
+**Evidence:**
+
+- [Automated visual tests](prototypes/reality/test/visuals_tests.gd)
+
+**Explanation:**
+
+I created 10 automated checks for my implementation. Some of these include checking the normal and altered lighting, making sure the transition clears and checking that restarting the game restores the original lighting.
+
+I also included checks for the tutorial. I wanted to make sure the visual changes were happening at the right points in the game and not just whenever the player picked up an object. Having these tests gives us a way to check for issues when other changes are made to the game.
+
+---
+
+### Claim 4
+
+**Competency and level:** Design Context at Developed
+
+**Evidence:**
+
+- [Game design document](docs/game-design.md)
+- [Reality visuals](prototypes/reality/visuals/reality_visuals.gd)
+
+**Explanation:**
+
+Since our game is based around psychological horror I wanted the lighting to contribute to the atmosphere while also having an actual purpose.
+
+I used warmer lighting for the normal museum and cooler and dimmer lighting for the altered state. This helps the player distinguish between the two. I also went with a short fade rather than a flashing screen because I wanted the player to notice the change but still be able to focus on the game itself.
+
+---
+
+### Claim 5
+
+**Competency and level:** Versioning and Team Development at Developed
+
+**Evidence:**
+
+- [Pull Request #9](https://github.com/EhabZaidi/ECS-179/pull/9)
+- [Reality visuals and tutorial commit](https://github.com/EhabZaidi/ECS-179/commit/e0d3baa)
+
+**Explanation:**
+
+I used GitHub to contribute my part of the game while my teammates were working on their own systems. I had to make sure my visuals and tutorial worked with the existing game logic rather than making unnecessary changes to other people's work.
+
+My implementation and tests were submitted through a pull request so they could be integrated into the shared project.
+
+---
+
 ## Shloak Gehani
 
 **Individual responsibilities:** UI development, input handling, gameplay integration and testing.
@@ -386,96 +478,3 @@ I also used a shared interaction interface with `interact()` and `get_prompt()`.
 I used the Template Method pattern by creating a reusable `TriggerZone` class and extending it with `ExitTrigger`. This prevented duplicating player detection logic while allowing different triggers to perform different actions.
 
 Finally I used group broadcasting for the checkpoint system. This allowed the Collector to respond to player respawning without directly connecting the checkpoint manager to the enemy implementation. These patterns made the game easier to maintain extend and integrate with other gameplay systems.
-
-
----
-
-## Omar Odeh
-
-**Main role:** Technical Artist · **Sub-role:** Player Onboarding and Tutorial Design
-
-**Individual responsibilities:** Reality visuals, lighting, tutorial design and testing.
-
-### Claim 1
-
-**Competency and level:** UI/UX at Developed
-
-**Evidence:**
-
-- [Reality visuals and tutorial](prototypes/reality/visuals/reality_visuals.gd)
-- [Visual tests](prototypes/reality/test/visuals_tests.gd)
-- [Pull Request #9](https://github.com/EhabZaidi/ECS-179/pull/9)
-
-**Explanation:**
-
-My main goal with the tutorial was to help the player understand the mechanics without giving away too much information. Since our game is a horror game I didn't want there to be instructions constantly on the screen.
-
-I made the tutorial depend on the player's progression and had it disappear after the first reality rewrite. I also added visual feedback through lighting changes and a short fade so the player can tell when they changed reality without having to rely entirely on text.
-
----
-
-### Claim 2
-
-**Competency and level:** System Interrelations at Developed
-
-**Evidence:**
-
-- [Reality visuals](prototypes/reality/visuals/reality_visuals.gd)
-- [Main game scene](prototypes/reality/game.tscn)
-- [Implementation commit](https://github.com/EhabZaidi/ECS-179/commit/e0d3baa)
-
-**Explanation:**
-
-I connected my visual system to Ehab's GameState and RealityManager using Godot's signals. This allowed my system to respond to changes in the game without having to create another system that keeps track of player progression.
-
-For example when the fire exhibit is rewritten the lighting changes and the tutorial disappears. My system is responsible for the visual feedback while the actual puzzle logic is handled separately.
-
----
-
-### Claim 3
-
-**Competency and level:** Evaluation and Iteration at Developed
-
-**Evidence:**
-
-- [Automated visual tests](prototypes/reality/test/visuals_tests.gd)
-
-**Explanation:**
-
-I created 10 automated checks for my implementation. Some of these include checking the normal and altered lighting, making sure the transition clears and checking that restarting the game restores the original lighting.
-
-I also included checks for the tutorial. I wanted to make sure the visual changes were happening at the right points in the game and not just whenever the player picked up an object. Having these tests gives us a way to check for issues when other changes are made to the game.
-
----
-
-### Claim 4
-
-**Competency and level:** Design Context at Developed
-
-**Evidence:**
-
-- [Game design document](docs/game-design.md)
-- [Reality visuals](prototypes/reality/visuals/reality_visuals.gd)
-
-**Explanation:**
-
-Since our game is based around psychological horror I wanted the lighting to contribute to the atmosphere while also having an actual purpose.
-
-I used warmer lighting for the normal museum and cooler and dimmer lighting for the altered state. This helps the player distinguish between the two. I also went with a short fade rather than a flashing screen because I wanted the player to notice the change but still be able to focus on the game itself.
-
----
-
-### Claim 5
-
-**Competency and level:** Versioning and Team Development at Developed
-
-**Evidence:**
-
-- [Pull Request #9](https://github.com/EhabZaidi/ECS-179/pull/9)
-- [Reality visuals and tutorial commit](https://github.com/EhabZaidi/ECS-179/commit/e0d3baa)
-
-**Explanation:**
-
-I used GitHub to contribute my part of the game while my teammates were working on their own systems. I had to make sure my visuals and tutorial worked with the existing game logic rather than making unnecessary changes to other people's work.
-
-My implementation and tests were submitted through a pull request so they could be integrated into the shared project.
