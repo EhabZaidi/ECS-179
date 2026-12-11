@@ -40,8 +40,9 @@ func _ready() -> void:
 		_gallery_frame("hidden_study", "Candlelit Study", "A private study of manuscripts and sealed correspondence.", Vector3(4.48 if main_map != null else 4.38, 1.95, -26.0), 2.0)
 		_gallery_frame("archive", "Scholars in the Archive", "The preservation of knowledge across generations.", Vector3(-3.88, 1.95, -34.0))
 		for z in [-3.55, -0.45]:
-			_model(museum, "museum_bench", Vector3(3.55, 0, z), PI)
+			_add_prop_collision(_model(museum, "museum_bench", Vector3(3.55, 0, z), PI))
 		_add_table("LobbyTable", Vector3(3.35, 0, -2.0))
+	_add_saved_prop_collisions()
 	_add_lobby_columns()
 	# A permanently damaged case in the fire gallery, away from the puzzle stand.
 	var old_case_anchor := Node3D.new()
@@ -50,6 +51,7 @@ func _ready() -> void:
 	old_case_anchor.position = Vector3(-3.02, 0, -11.9)
 	var old_case := _model(old_case_anchor, "broken_into_display_case", Vector3.ZERO, PI / 2.0)
 	old_case.scale = Vector3(1.55, 1.65, 1.55)
+	_add_prop_collision(old_case)
 	_glass_shards(old_case_anchor)
 	# Office seating is included in the new desk model.
 	var debris := _variant(museum, "BrokenPillarReveal", true)
@@ -118,7 +120,7 @@ func _setup_exhibit(path: String, flag: String, card: String, stand_at: Vector3,
 	case_anchor.position = case_at
 	var intact_model := _model(case_anchor, "display_case", Vector3.ZERO)
 	intact_model.scale = Vector3(2.25, 1.85, 2.25)
-	# Display cases are decorative in recovery mode; original gameplay collision is preserved.
+	_add_prop_collision(intact_model)
 
 func _hide_placeholder(body: Node3D) -> void:
 	var old := body.get_node_or_null("MeshInstance3D") as Node3D
@@ -520,6 +522,50 @@ func _replace_key_visual() -> void:
 	pivot.scale = Vector3.ONE * (0.26 / longest)
 	pivot.position = Vector3(-bounds.get_center().x, -bounds.position.y, -bounds.get_center().z) * pivot.scale
 	_hide_placeholder(key)
+
+# Build simple, solid collision from the visible model at its saved transform.
+# Use a separate body so interactive pickups retain their existing raycast targets.
+func _add_prop_collision(prop: Node3D) -> void:
+	if prop == null or not prop.is_visible_in_tree() or prop.has_node("ArtSolid"):
+		return
+	var bounds := _mesh_bounds(prop, prop)
+	if bounds.size.x < 0.001 or bounds.size.y < 0.001 or bounds.size.z < 0.001:
+		return
+	var body := StaticBody3D.new()
+	body.name = "ArtSolid"
+	body.collision_layer = 1
+	body.collision_mask = 0
+	prop.add_child(body)
+	var collision := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = bounds.size
+	collision.shape = box
+	body.add_child(collision)
+	collision.position = bounds.get_center()
+
+func _add_saved_prop_collisions() -> void:
+	for path in ["StaticArt/Lobby/Bench1", "StaticArt/Lobby/Bench2", "full_bookshelf", "full_bookshelf2", "full_bookshelf3", "full_bookshelf4", "table", "StaticArt/HiddenOffice/Bookshelf/full_bookshelf3", "StaticArt/HiddenOffice/Bookshelf/full_bookshelf4"]:
+		_add_prop_collision(museum.get_node_or_null(path) as Node3D)
+	# Refresh furniture collision from actual visible meshes, including editor changes.
+	for path in ["FireBench", "CuratorDesk", "ArchiveDesk", "StaticArt/Lobby/LobbyTable", "StaticArt/FireGallery/FireTable", "StaticArt/HiddenOffice/Bookshelf"]:
+		var furniture := museum.get_node_or_null(path) as StaticBody3D
+		if furniture == null:
+			continue
+		var bounds := AABB()
+		var found := false
+		for child in furniture.find_children("*", "MeshInstance3D", true, false):
+			var mesh_node := child as MeshInstance3D
+			if mesh_node.mesh == null or not mesh_node.is_visible_in_tree():
+				continue
+			var local_box := (furniture.global_transform.affine_inverse() * mesh_node.global_transform) * mesh_node.get_aabb()
+			bounds = bounds.merge(local_box) if found else local_box
+			found = true
+		var col := furniture.get_node_or_null("CollisionShape3D") as CollisionShape3D
+		if found and col != null and bounds.size.x > 0.001 and bounds.size.y > 0.001 and bounds.size.z > 0.001:
+			var box := BoxShape3D.new()
+			box.size = bounds.size
+			col.shape = box
+			col.position = bounds.get_center()
 
 func _mesh_bounds(node: Node3D, relative_to: Node3D) -> AABB:
 	var bounds := AABB()
