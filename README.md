@@ -185,43 +185,50 @@ Roles and subroles are from our initial plan. The task schedule is in [docs/team
 
 **Key commit:** [1db04a2 — Design, narrative and puzzle prototype](https://github.com/EhabZaidi/ECS-179/commit/1db04a2)
 
-### Claim 1: Game Systems
+### Claim 1: Interaction Design
 
 **Evidence:**
 
-- [Puzzle specifications](docs/puzzle-specs.md)
 - [Game design document](docs/game-design.md)
-- [PuzzleState implementation](prototypes/narrative/puzzle_state.gd)
+- [Puzzle specifications](docs/puzzle-specs.md)
 - [Museum layout](docs/museum-layout.md)
+- [Narrative script](docs/narrative.md)
+- [Narrative walkthrough](prototypes/narrative/walkthrough.gd)
 
 **Explanation:**
 
-My contribution established a connected progression system across the three puzzles. The fire rewrite opens the route to the curator gallery, the curator rewrite reveals an office containing the archive key, and the final rewrite unlocks the museum exit. The player must then physically leave to complete the game.
+My contribution defined how players discover, understand, and interact with the game's puzzles. I designed the sequence of exploring the museum, collecting descriptions, reading their clues, selecting a description, and placing it on the matching exhibit to change reality.
 
-The specifications address unsuccessful actions as well as the intended solution. Incorrect descriptions consume nothing, repeated interactions do not duplicate rewards, and checkpoint retry retains completed progress. Restart clears the run.
+For each puzzle, I specified the initial obstacle, available clues, required interaction, resulting world change, and next objective. In the fire puzzle, for example, the description connects a historical fire to a collapsed wall, helping the player understand why rewriting the exhibit creates a passage.
 
-The standalone prototype demonstrates these rules independently of the 3D environment. It connects inventory, puzzle prerequisites, checkpoints, and completion conditions into a working progression system.
+I also specified feedback and recovery behavior. Incorrect descriptions consume nothing, repeated interactions do not duplicate rewards, and checkpoints preserve completed progress after capture. The design includes proposed hint ladders and consistent names for cards, exhibits, and locations to help players understand their next action.
 
-The documentation also establishes how the narrative supports gameplay. Each description explains a change that helps the player overcome an obstacle, making the story part of the puzzle solution.
+The standalone walkthrough demonstrates the interaction sequence before its integration into the 3D environment. My teammates implemented the shared UI and first-person interaction systems; my contribution established the intended player experience and the rules those systems support.
 
-### Claim 2: Design Patterns
+This supports Developed because the contribution addresses player actions, understandable feedback, discoverable clues, and recovery from unsuccessful interactions.
+
+### Claim 2: Evaluation and Iteration
 
 **Evidence:**
 
-- [PuzzleState](prototypes/narrative/puzzle_state.gd)
-- [Walkthrough interface](prototypes/narrative/walkthrough.gd)
-- [Narrative data](prototypes/narrative/content.json)
-- [Integration guide](docs/integration.md)
+- [Integration guide and manual acceptance criteria](docs/integration.md)
+- [Puzzle acceptance criteria](docs/puzzle-specs.md)
+- [Original design and prototype PR](https://github.com/EhabZaidi/ECS-179/pull/1)
+- Playtesting observations and feedback documented below
 
 **Explanation:**
 
-The prototype separates progression logic, narrative content, and interface behavior. `PuzzleState` validates actions and stores progress without depending on room scenes or player coordinates. Narrative descriptions are stored in JSON, while the walkthrough displays information and forwards interaction requests.
+I evaluated the assembled prototype by playing it and comparing the experience with the intended design. My feedback addressed whether players were testing the same version, whether the environment displayed correctly, and whether the Collector could move through the playable space.
 
-The `changed` signal applies the Observer Pattern: the interface listens for state changes and refreshes its display. This avoids maintaining a second copy of progression inside the interface.
+During playtesting, I identified three specific issues:
 
-The separation allows the same rules to support different interfaces. The button-based walkthrough provides a way to test progression before connecting it to player movement, physical exhibits, and room transformations.
+- **Prototype version differences:** Some players appeared to be running different versions. I investigated the differences with assistance by comparing repository revisions and launch scenes and trying fresh copies. This led to recommending an exact commit and launch scene for shared playtests.
+- **Wall decoration placement:** Some decorations extended outside their intended display areas. I provided feedback that their scale and position needed adjustment to fit the surrounding environment.
+- **Collector movement:** The Collector became stuck behind glass display cases. I flagged this because it interrupted pursuit and reduced the intended tension, and recommended reviewing collision boundaries, object clearance, and the pursuit route.
 
-Teammates later adapted the progression logic into the shared `GameState`. This demonstrates the handoff and reuse of the original architecture; their implementation of the shared systems remains their contribution.
+These observations translated playtest experiences into specific improvement requests. They also showed why testing individual systems is insufficient: environment placement and collision can change how the complete game feels and behaves.
+
+My evidence currently demonstrates evaluation and feedback that can guide iteration. Confirming the effectiveness of resulting changes requires repeating the affected situations in an updated build. I do not claim that every reported issue was fixed or that I personally implemented those fixes.
 
 ### Claim 3: Versioning and Team Development
 
