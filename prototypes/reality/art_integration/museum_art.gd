@@ -288,6 +288,17 @@ func _style_architecture() -> void:
 	_apply_wall_finish(museum, "ArchiveDoor_G2/MeshInstance3D", curator_wall)
 	var archive_seal := museum.get_node_or_null("ArchiveDoor_G2/MeshInstance3D") as MeshInstance3D
 	_add_partition_face(archive_seal, archive_wall, false)
+	# Door artwork is mapped once per face, never tiled like the room walls.
+	_door_art(museum.get_node_or_null("ExitDoor_G4/MeshInstance3D") as MeshInstance3D, "lobby", Vector3(0, 0, -1))
+	_door_art(archive_seal, "curator", Vector3(0, 0, 1))
+	_door_art(archive_seal, "archive", Vector3(0, 0, -1))
+	if main_map != null:
+		var fire_gate := main_map.get_node_or_null("G1_FireWall_Intact/Wall/MeshInstance3D") as MeshInstance3D
+		_door_art(fire_gate, "fire", Vector3(0, 0, 1), 1.8, 2.5)
+		_door_art(fire_gate, "curator", Vector3(0, 0, -1), 1.8, 2.5)
+		var study_gate := main_map.get_node_or_null("G3_OfficeWall_Sealed/Wall/MeshInstance3D") as MeshInstance3D
+		_door_art(study_gate, "curator", Vector3(-1, 0, 0))
+		_door_art(study_gate, "study", Vector3(1, 0, 0))
 	# Thin visual-only planes cover the existing floor without changing physics.
 	_floor_surface("MainFloorArt", Vector3(0, 0.008, -19), Vector2(8.0, 38.0), "stone_floor", Color(0.92, 0.89, 0.84))
 	var curator_floor := _theme_finish("curator_floor.jpg", "stone_floor.jpg", Color(0.58, 0.55, 0.49))
@@ -387,6 +398,39 @@ func _add_lobby_columns() -> void:
 			collision.position.y = 1.725
 
 # Match the opposite face without altering the shared door or wall collision.
+func _door_art(barrier: MeshInstance3D, theme: String, normal: Vector3, width_limit: float = 0.0, height_limit: float = 0.0) -> void:
+	if barrier == null or not barrier.mesh is BoxMesh:
+		return
+	var path := MODEL_DIR + "textures/doors/" + theme + "_door.jpg"
+	if not ResourceLoader.exists(path):
+		return
+	var texture := load(path) as Texture2D
+	if texture == null:
+		return
+	var box := barrier.mesh as BoxMesh
+	var width := box.size.z if absf(normal.x) > 0.5 else box.size.x
+	var height := box.size.y
+	if width_limit > 0.0:
+		width = minf(width, width_limit)
+	if height_limit > 0.0:
+		height = minf(height, height_limit)
+	var finish := StandardMaterial3D.new()
+	finish.albedo_texture = texture
+	finish.roughness = 0.82
+	finish.texture_repeat = false
+	var quad := QuadMesh.new()
+	quad.size = Vector2(width, height)
+	quad.material = finish
+	var face := MeshInstance3D.new()
+	face.name = theme.capitalize() + "DoorArt"
+	face.mesh = quad
+	face.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	barrier.add_child(face, true)
+	face.rotation.y = atan2(normal.x, normal.z)
+	var depth := box.size.x if absf(normal.x) > 0.5 else box.size.z
+	face.position = normal * (depth / 2.0 + 0.006)
+	face.position.y = (height - box.size.y) / 2.0
+
 func _add_partition_face(barrier: MeshInstance3D, finish: StandardMaterial3D, east: bool) -> void:
 	if barrier == null or not barrier.mesh is BoxMesh:
 		return
