@@ -19,8 +19,8 @@ func _ready() -> void:
 	# Each exhibit retains its original interaction body and script.
 	# The card is a child of a RealityVariant, so restart hides it again.
 	_setup_exhibit("FireExhibit", "fire_rewritten", "fire_1987", Vector3(-2.95, 0.6, -13.25), Vector3(-3.02, 0, -11.9))
-	_setup_exhibit("CuratorExhibit", "curator_rewritten", "curator_missing", Vector3(2.35, 0.6, -27.7), Vector3(3.05, 0, -22.8))
-	_setup_exhibit("FinalExhibit", "final_rewritten", "escape_future", Vector3(-1.65, 0.6, -34.6), Vector3(-3.05, 0, -32.0))
+	_setup_exhibit("CuratorExhibit", "curator_rewritten", "curator_missing", Vector3(3.05, 0.6, -28.45), Vector3(-3.15, 0, -25.0))
+	_setup_exhibit("FinalExhibit", "final_rewritten", "escape_future", Vector3(-0.75, 0.6, -35.5), Vector3(-3.15, 0, -33.1))
 	if museum.has_node("StaticArt"):
 		_use_saved_furniture()
 	else:
@@ -37,7 +37,7 @@ func _ready() -> void:
 		_gallery_frame("lobby", "The Grand Museum", "A vision of the museum in its former glory.", Vector3(-3.88, 1.95, -3.8))
 		_gallery_frame("great_fire", "City in Flames", "A city consumed by fire; its history survives in fragments.", Vector3(-3.88, 1.95, -14.5))
 		_gallery_frame("curator", "The Curator", "A keeper of objects, records and forgotten histories.", Vector3(-3.88, 1.95, -26.0))
-		_gallery_frame("hidden_study", "Candlelit Study", "A private study of manuscripts and sealed correspondence.", Vector3(4.48 if main_map != null else 4.38, 1.95, -26.0), 2.0)
+		_gallery_frame("hidden_study", "Candlelit Study", "A private study of manuscripts and sealed correspondence.", Vector3(4.48 if main_map != null else 4.38, 1.95, -26.8), 1.0)
 		_gallery_frame("archive", "Scholars in the Archive", "The preservation of knowledge across generations.", Vector3(-3.88, 1.95, -34.0))
 		for z in [-3.55, -0.45]:
 			_add_prop_collision(_model(museum, "museum_bench", Vector3(3.55, 0, z), PI))
@@ -118,6 +118,16 @@ func _setup_exhibit(path: String, flag: String, card: String, stand_at: Vector3,
 	box.size = Vector3(0.85, 1.65, 0.85)
 	col.shape = box
 	col.transform = Transform3D(Basis.IDENTITY, Vector3(0, 0.225, 0))
+	if flag == "final_rewritten":
+		# A generous upper target lets the player aim at the sloped plaque itself.
+		# It belongs to the same Exhibit body, so the existing E interaction works.
+		var plaque_target := CollisionShape3D.new()
+		plaque_target.name = "PlacementTarget"
+		var plaque_box := BoxShape3D.new()
+		plaque_box.size = Vector3(1.05, 0.55, 1.05)
+		plaque_target.shape = plaque_box
+		body.add_child(plaque_target)
+		plaque_target.position = Vector3(0, 0.75, 0)
 	# Fire gallery already has a permanently broken display; keep only that one.
 	if flag == "fire_rewritten":
 		return
@@ -505,6 +515,11 @@ func _floor_surface(node_name: String, at: Vector3, size: Vector2, texture_name:
 # Scene-owned furniture stays editable; only pickup alignment is calculated at runtime.
 func _use_saved_furniture() -> void:
 	var decor := museum.get_node("StaticArt") as Node3D
+	# Keep the painting and its plaque entirely outside the office doorway.
+	var study_painting := decor.get_node_or_null("HiddenOffice/Painting") as Node3D
+	if study_painting != null:
+		study_painting.position = Vector3(4.48, 1.95, -26.8)
+		study_painting.scale = Vector3.ONE * 0.5
 	for body_name in ["FireBench", "CuratorDesk", "OfficeDesk", "ArchiveDesk"]:
 		var body := museum.get_node(body_name) as Node3D
 		_hide_placeholder(body)
