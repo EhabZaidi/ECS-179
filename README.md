@@ -1,12 +1,186 @@
-# ECS-179
-Gameplay programming Final
+# The Museum of Tomorrow
 
+ECS 179 Gameplay Programming Final Project
 
-## The Museum of Tomorrow
+## Game Summary
 
-See the [design and narrative package](docs/README.md) for the December 6, 2026 plan, museum layout, three puzzle specifications, story and team handoffs.
+The Museum of Tomorrow is a first-person psychological horror puzzle game. The player is locked inside a museum after closing time. To escape, they collect exhibit descriptions and place them on displays, and each description rewrites reality to match the event it describes. A fire from 1987 burns open a wall, a missing curator's office appears, and a final exhibit about a visitor who left opens the front doors. Placing the first description also wakes the Collector, an entity that patrols the galleries and captures anyone it sees. The player cannot fight it, so they have to break its line of sight and reach a safe room. The game builds tension by making the player decide when it is safe to change reality, not with jump scares.
 
-The [standalone Godot narrative prototype](prototypes/narrative/README.md) validates puzzle progression without modifying a shared game project.
+## Project Resources
+
+- **Web playable version:** [itch.io link, adding soon]
+- **Trailer:** [trailer link, adding soon]
+- **Press kit:** [docs/presskit.md](docs/presskit.md)
+- **Design and narrative package:** [docs/README.md](docs/README.md) (plan, museum layout, puzzle specifications, story and team handoffs)
+- **Standalone narrative prototype:** [prototypes/narrative/README.md](prototypes/narrative/README.md) (checks puzzle progression without the shared game project)
+- **Main Godot project:** [prototypes/reality](prototypes/reality) (open `project.godot` in Godot 4.7; the main scene is `game.tscn`)
+
+## Gameplay Explanation
+
+### Controls
+
+| Key | Action |
+| --- | --- |
+| W A S D | Move |
+| Shift | Sprint |
+| Mouse | Look around |
+| E | Interact (pick up a description, use an exhibit, take the key, open a door) |
+| I | Open the inventory and select a description |
+| Esc | Pause menu (resume, restart, quit) |
+
+### How to play
+
+You start in the lobby. The front doors are locked. Look at an object until a prompt appears then press E. To use a description on an exhibit open the inventory with I, select the description, close it and press E at the exhibit.
+
+### Walkthrough
+
+1. **The Forgotten Fire (fire gallery).** Walk north from the lobby into the fire gallery. Pick up *The Great Museum Fire, 1987* from the bench on the left. The way north is blocked by a wall. Select the card and use it on the fire exhibit near that wall. Reality changes: the hallway becomes burned the lighting shifts and the wall collapses opening a passage north. **The Collector wakes up now** and patrols the fire gallery and the service corridor.
+2. **The Missing Curator (curator gallery).** Go through the burned gap into the curator gallery. Pick up *The Disappearance of the Curator* from the desk on the left and use it on the curator exhibit. A hidden office appears on the east wall.
+3. **The Archive Key (curator's office).** Enter the office and take the key from the desk. The office is a safe room and a checkpoint.
+4. **The Visitor Who Left (archive).** Use the key on the archive door at the north end of the curator gallery. Inside pick up *The Visitor Who Left* from the desk and use it on the final exhibit at the far end. This exhibit predicted your disappearance and rewriting it unlocks the front doors.
+5. **Escape.** The front doors are open, but the Collector now appears in the archive and **hunts you all the way to the exit**. After a 2 second head start it always knows where you are and ignores safe rooms. Sprint back through the curator gallery, the burned breach and the fire gallery. It runs faster than you walk but slower than you sprint. Watch out: once you pass back through the breach it can cut ahead of you near the lobby. Run through the front doors to reach the ending.
+
+### Tips
+
+- **Safe rooms:** the lobby, the curator's office and the archive. The Collector will not catch you there during the puzzles (but it ignores them during the final hunt).
+- **Breaking line of sight:** the Collector sees in a cone in front of it. If it chases you, get around a corner or into a safe room. It follows your trail for a few seconds, searches where it last saw you, then goes back to its patrol.
+- **Noise:** it can hear you. Walking is heard from about 3 m and sprinting from about 6 m, even from behind, so walk when it is close and save sprinting for the escape.
+- **Getting caught:** choose Retry to go back to your last checkpoint (lobby, office or archive) and keep everything you have collected or Restart to start over.
+- Read each description in the inventory. The text tells you what will change in the world when you use it.
+
+## Team Roles and Contributions
+
+Roles and subroles are from our initial plan. The task schedule is in [docs/team-plan.md](docs/team-plan.md). This section lists what each member built, where to find it and how it was tested. Each members competency claims further down give the detailed reasoning and evaluation.
+
+| Member | Main role | Sub-role |
+| --- | --- | --- |
+| Ehab Zaidi | Game Logic | Gameplay Testing |
+| Shloak Gehani | User Interface and Input | Gameplay Testing |
+| Mehak Gulati | Player Control and Movement | Door and Trigger System |
+| Diego Sanz | Procedural Content Design | Audio |
+| Omar Odeh | Technical Artist | Player Onboarding and Tutorial Design |
+| Pritul Vachhani | Game Design | Narrative Design and Storytelling |
+| Akshitha Rajendran | Animation and Visuals | *(to be added)* |
+
+### Ehab Zaidi: Game Logic / Gameplay Testing
+
+**Specific work:**
+- Set up the shared Godot project (`prototypes/reality`) and turned Pritul's PuzzleState into the `GameState` autoload the single source of truth for inventory, puzzle flags, key, capture and checkpoint.
+- Built the `RealityManager` autoload and the reusable `RealityVariant` component. A variant switches visibility and every collision shape inside it when a puzzle flag changes which is how all three puzzles change the world.
+- Built the `Exhibit` and `DescriptionPickup` interactables that every puzzle object uses.
+- Built the Collector enemy: dormant until the first rewrite, then patrol with lookout points, vision cone sight, hearing (walk and sprint distances), chase that follows the player's trail around corners, search, capture, safe zones and checkpoint reset.
+- Added the final escape hunt: after the last rewrite the Collector chases the player from the archive to the exit at a speed between walking and sprinting, with an ambush near the lobby.
+- Lighting pass that made the museum readable (ambient light, longer light range).
+
+**Source files:** [game_state.gd](prototypes/reality/systems/game_state.gd), [reality_manager.gd](prototypes/reality/systems/reality_manager.gd), [reality_variant.gd](prototypes/reality/systems/reality_variant.gd), [exhibit.gd](prototypes/reality/systems/exhibit.gd), [description_pickup.gd](prototypes/reality/systems/description_pickup.gd), [collector.gd](prototypes/reality/collector/collector.gd), [collector.tscn](prototypes/reality/collector/collector.tscn), [integration README](prototypes/reality/README.md)
+
+**Pull requests:** [#3 Reality Manager](https://github.com/EhabZaidi/ECS-179/pull/3), [#6 Collector AI](https://github.com/EhabZaidi/ECS-179/pull/6), [#13 Lighting](https://github.com/EhabZaidi/ECS-179/pull/13), [#16 Collector final hunt](https://github.com/EhabZaidi/ECS-179/pull/16)
+
+**Key commits:** [RealityVariant and RealityManager](https://github.com/EhabZaidi/ECS-179/commit/a60fa48), [Exhibit and DescriptionPickup](https://github.com/EhabZaidi/ECS-179/commit/2f70470), [Collector sight, chase and capture](https://github.com/EhabZaidi/ECS-179/commit/b7d7a9a), [search state and safe zones](https://github.com/EhabZaidi/ECS-179/commit/f0f3c43), [trail following and office lookout](https://github.com/EhabZaidi/ECS-179/commit/344fda4), [final escape hunt, ambush and hearing](https://github.com/EhabZaidi/ECS-179/commit/01760ec)
+
+**Testing and iteration:**
+- [reality_tests.gd](prototypes/reality/test/reality_tests.gd): 29 automated edge case checks for the Reality Manager and fire puzzle ([commit](https://github.com/EhabZaidi/ECS-179/commit/d60757e)).
+- [collector_tests.gd](prototypes/reality/test/collector_tests.gd): 29 automated Collector checks ([first version](https://github.com/EhabZaidi/ECS-179/commit/e72983e), updated for the hunt in [01760ec](https://github.com/EhabZaidi/ECS-179/commit/01760ec)).
+- Grey-box [fire_room.tscn](prototypes/reality/test/fire_room.tscn) with a passage probe, used to prove the first puzzle before the real map existed ([commit](https://github.com/EhabZaidi/ECS-179/commit/65e8a9f)).
+- Iteration: after testing, the Collector was changed to reset away from the player on respawn with 3 seconds of protection, so a retry could not capture the player again immediately ([commit](https://github.com/EhabZaidi/ECS-179/commit/77a795a)).
+
+### Shloak Gehani: User Interface and Input / Gameplay Testing
+
+**Specific work:**
+- HUD with interaction prompts and success or failure feedback.
+- Inventory that lists collected descriptions, shows their text, pauses gameplay while open and lets the player select a card to place.
+- Pause menu (resume, restart, quit), capture screen with checkpoint retry, and ending screen.
+- Connected the UI to the shared `GameState` and gave other systems a small API (`get_selected_card_id`, `show_interaction_prompt`, `show_feedback`, `is_menu_open`, retry and restart signals).
+
+**Source files:** [ui_controller.gd](prototypes/reality/scripts/ui_controller.gd), [hud.gd](prototypes/reality/scripts/hud.gd), [inventory.gd](prototypes/reality/scripts/inventory.gd), [pause_menu.gd](prototypes/reality/scripts/pause_menu.gd), [capture_screen.gd](prototypes/reality/scripts/capture_screen.gd), [ending_screen.gd](prototypes/reality/scripts/ending_screen.gd), [game_ui.tscn](prototypes/reality/scenes/game_ui.tscn), [UI integration guide](prototypes/reality/UI_INTEGRATION.md), [standalone UI prototype](prototypes/ui)
+
+**Pull requests:** [#2 UI and input](https://github.com/EhabZaidi/ECS-179/pull/2), [#4 UI integration](https://github.com/EhabZaidi/ECS-179/pull/4), [#10 Competency claims and testing evidence](https://github.com/EhabZaidi/ECS-179/pull/10), [#14 Design Context claim](https://github.com/EhabZaidi/ECS-179/pull/14)
+
+**Key commits:** [dynamic inventory and description reading](https://github.com/EhabZaidi/ECS-179/commit/9e15dc2), [pause menu](https://github.com/EhabZaidi/ECS-179/commit/92d49a8), [capture, retry and ending screens](https://github.com/EhabZaidi/ECS-179/commit/9b3738f), [integration with GameState](https://github.com/EhabZaidi/ECS-179/commit/d9e1ff6)
+
+**Testing and iteration:**
+- [ui_integration_test.tscn](prototypes/reality/test/ui_integration_test.tscn) and the UI prototype's [hud_test.gd](prototypes/ui/scripts/hud_test.gd): test scenes for collecting, placing, restarting and checking the passage.
+- [Gameplay testing screenshots](docs/competency-claims/shloak/evidence): interaction prompt, inventory, placing without a selection, correct and incorrect placement, pause, capture, retry and ending.
+
+### Mehak Gulati: Player Control and Movement / Door and Trigger System
+
+**Specific work:**
+- **Player control and movement:** first-person `CharacterBody3D` controller with walking (3 m/s), sprinting (4.5 m/s), gravity, mouse look with a pitch limit and WASD, Shift and E input actions. Movement and look stop while a menu is open.
+- **Interaction:** a 2 m `RayCast3D` from the camera that stops at walls shows the targets and calls `interact()` with the selected card. It refreshes the ray when E is pressed so the player can never use an object they have already looked away from.
+- **Doors and triggers:** archive key, archive door (opens with the key), lobby exit door (opens after the final rewrite), exit trigger that ends the game and a reusable `TriggerZone` used for exits and the Collectors safe rooms.
+- **Checkpoints:** lobby, office and archive checkpoint markers and a checkpoint manager that moves the player on Retry and Restart and tells the Collector to reset.
+- **Integration:** moved Diego's map into the shared project, fixed its missing archive collision, added the solid and burned fire walls, the sealed office wall and the locked door as reality variants and built the main game scene `game.tscn` that connects the map, player, UI, puzzles, doors, checkpoints, safe zones, Collector and reality visuals.
+
+**Source files:** [player.gd](prototypes/reality/player/player.gd), [player.tscn](prototypes/reality/player/player.tscn), [archive_key.gd](prototypes/reality/world/archive_key.gd), [archive_door.gd](prototypes/reality/world/archive_door.gd), [exit_door.gd](prototypes/reality/world/exit_door.gd), [exit_trigger.gd](prototypes/reality/world/exit_trigger.gd), [trigger_zone.gd](prototypes/reality/world/trigger_zone.gd), [checkpoint.gd](prototypes/reality/world/checkpoint.gd), [checkpoint_manager.gd](prototypes/reality/world/checkpoint_manager.gd), [game.tscn](prototypes/reality/game.tscn), [map/world.tscn](prototypes/reality/map/world.tscn), [PLAYER.md](prototypes/reality/PLAYER.md)
+
+**Pull requests:** [#5 Player, doors, triggers and checkpoints](https://github.com/EhabZaidi/ECS-179/pull/5), [#11 Map integration, reality walls and main game scene](https://github.com/EhabZaidi/ECS-179/pull/11), [#12 Interaction fix and competency claims](https://github.com/EhabZaidi/ECS-179/pull/12)
+
+**Key commits:** [player controller, interaction, doors, triggers and checkpoints](https://github.com/EhabZaidi/ECS-179/commit/66b23b0), [map move, reality walls and game scene](https://github.com/EhabZaidi/ECS-179/commit/9de0202), [interaction refresh fix and regression test](https://github.com/EhabZaidi/ECS-179/commit/3aa5dbc)
+
+**Testing and iteration:**
+- [player_tests.gd](prototypes/reality/test/player_tests.gd): Drive the real player with input actions through a grey box museum: walk and sprint speed, walls, reach, all three puzzles, doors, exit, retry and restart.
+- [game_tests.gd](prototypes/reality/test/game_tests.gd): On the real map which found the missing archive collision and the fire wall that blocked nothing.
+- Playable test level [player_test.tscn](prototypes/reality/test/player_test.tscn) with a fake capture key for checking retry by hand.
+
+### Diego Sanz: Procedural Content Design / Audio
+
+**Specific work:**
+- Built the museum map: lobby, fire gallery, curator gallery, curator's office, archive and service corridor, with floors, walls, doorways and room lights.
+
+**Source files:** [map/world.tscn](prototypes/reality/map/world.tscn) (current version in the game), [original map project](prototypes/map)
+
+**Pull requests:** [#8 Map](https://github.com/EhabZaidi/ECS-179/pull/8)
+
+**Key commits:** [basic map added](https://github.com/EhabZaidi/ECS-179/commit/3edadb7), [map project](https://github.com/EhabZaidi/ECS-179/commit/3c2fc84), [small fix](https://github.com/EhabZaidi/ECS-179/commit/ca33cc9)
+
+**Testing and iteration:** *(Diego: add your audio work, playtesting of the layout and any iteration here.)*
+
+### Omar Odeh: Technical Artist / Player Onboarding and Tutorial Design
+
+**Specific work:**
+- Reality visuals: the gallery light changes color and strength when reality is rewritten with a timed transition so the player can see that the world changed.
+- On screen tutorial hints that guide a new player: movement and interaction first then how to open the inventory and use a description hiding after the first rewrite.
+
+**Source files:** [reality_visuals.gd](prototypes/reality/visuals/reality_visuals.gd)
+
+**Pull requests:** [#9 Reality visuals](https://github.com/EhabZaidi/ECS-179/pull/9)
+
+**Key commits:** [reality lighting, transitions and tutorial](https://github.com/EhabZaidi/ECS-179/commit/e0d3baa)
+
+**Testing and iteration:**
+- [visuals_tests.gd](prototypes/reality/test/visuals_tests.gd): 10 automated checks for the tutorial hint sequence and the lighting change.
+- *(Omar: add playtest notes or iteration here.)*
+
+### Pritul Vachhani: Game Design / Narrative Design and Storytelling
+
+**Specific work:**
+- Came up with the game concept and wrote the design package: game design document, museum layout, the three puzzle specifications, integration plan and team schedule.
+- Wrote the story, the intro and ending text and the three exhibit descriptions used in the game ([content.json](prototypes/reality/systems/content.json)).
+- Built a standalone narrative prototype with `PuzzleState` which became the shared `GameState` and a text walkthrough of the full route.
+
+**Source files:** [docs/README.md](docs/README.md), [game-design.md](docs/game-design.md), [museum-layout.md](docs/museum-layout.md), [puzzle-specs.md](docs/puzzle-specs.md), [narrative.md](docs/narrative.md), [integration.md](docs/integration.md), [team-plan.md](docs/team-plan.md), [narrative prototype](prototypes/narrative)
+
+**Pull requests:** [#1 Design, narrative and puzzle prototype](https://github.com/EhabZaidi/ECS-179/pull/1)
+
+**Key commits:** [design, narrative and puzzle prototype](https://github.com/EhabZaidi/ECS-179/commit/1db04a2)
+
+**Testing and iteration:**
+- [test_progression.gd](prototypes/narrative/tests/test_progression.gd): 44 automated checks that every puzzle step only works in the right order and that invalid actions never change the state. Run with `godot --headless --path prototypes/narrative --script tests/test_progression.gd`.
+- *(Pritul: add playtest results here.)*
+
+### Akshitha Rajendran: Animation and Visuals
+
+**Specific work:**
+- Modeled museum props in Blender (broken columns, broken display case, broken wall, exhibit description stand, museum bench, pedestal, picture frame) and added a bookshelf, chairs, display case, description plaque and a suit model for the Collector.
+- Exported the models to `.glb` and built an art layer (`museum_art.gd`) that adds textured walls and floors, gallery paintings, exhibit plaques and card textures, replaces placeholder furniture, and puts the suit model on the Collector without changing any collision or puzzle scripts.
+
+**Source files:** [art_integration/museum_art.gd](prototypes/reality/art_integration/museum_art.gd), [art_integration/models](prototypes/reality/art_integration/models), [art_integration/textures](prototypes/reality/art_integration/textures), [art test scene](prototypes/reality/art_integration/museum_art_test.tscn), [original .blend files](assets)
+
+**Pull requests:** [#15 Asset integration](https://github.com/EhabZaidi/ECS-179/pull/15)
+
+**Key commits:** [model upload](https://github.com/EhabZaidi/ECS-179/commit/676f21b), [asset integration](https://github.com/EhabZaidi/ECS-179/commit/be1bffe)
+
+**Testing and iteration:** *(Akshitha: add your sub role, how the models were brought into Godot and any iteration here.)*
 
 ## Competency Claims
 
@@ -133,41 +307,14 @@ I believe this demonstrates Developed because I consistently applied coding stan
 
 ## Mehak Gulati
 
+**Main role:** Player Control and Movement · **Sub-role:** Door and Trigger System
+
 **Individual responsibilities:** Player control and movement, interaction system, doors, triggers, checkpoints and integrating the main game scene.
 
 **Collaboration:** Diego built the original museum map, Ehab built GameState, the Reality Manager and the Collector, Shloak built the UI, Omar built the reality visuals and Pritul wrote the design documents. My parts are the files listed under each claim, plus moving Diego's map into the shared project and adding its collision fix and reality walls in [Pull Request #11](https://github.com/EhabZaidi/ECS-179/pull/11).
 
+
 ### Claim 1
-
-**Competency and level:** Debugging and Testing at Mastered
-
-**Evidence:**
-
-- [Player test suite, 31 checks](https://github.com/EhabZaidi/ECS-179/blob/66b23b0/prototypes/reality/test/player_tests.gd)
-- [Real-map game test suite, 37 checks](https://github.com/EhabZaidi/ECS-179/blob/9de0202/prototypes/reality/test/game_tests.gd)
-- [Archive floor and wall collision checks](https://github.com/EhabZaidi/ECS-179/blob/9de0202/prototypes/reality/test/game_tests.gd#L39-L44)
-- [Fire wall checks before and after the rewrite](https://github.com/EhabZaidi/ECS-179/blob/9de0202/prototypes/reality/test/game_tests.gd#L46-L70)
-- [Restart checks](https://github.com/EhabZaidi/ECS-179/blob/9de0202/prototypes/reality/test/game_tests.gd#L116-L125)
-- [Sprint speed check](https://github.com/EhabZaidi/ECS-179/blob/66b23b0/prototypes/reality/test/player_tests.gd#L32-L37)
-- [Look away interaction test and fix](https://github.com/EhabZaidi/ECS-179/blob/3aa5dbc/prototypes/reality/test/player_tests.gd#L56-L61)
-- [Archive collision fix in the map](https://github.com/EhabZaidi/ECS-179/blob/9de0202/prototypes/reality/map/world.tscn#L169-L170)
-- [Pull Request #5](https://github.com/EhabZaidi/ECS-179/pull/5), [Pull Request #11](https://github.com/EhabZaidi/ECS-179/pull/11)
-
-**Explanation:**
-
-I developed and tested the first person player controller, interaction system, doors, triggers and checkpoints. I used automated testing to check player movement, collision detection, interaction distance and puzzle progression. The two test suites contain a total of 68 automated checks. The tests drive the real player through the game by pressing the movement and interaction actions rather than calling puzzle functions directly so they test what a player would actually experience.
-
-I found two collision problems by running the player through the real museum map in automated tests. The player could fall through the archive floor because the archive was missing collision. The burned hallways fire wall also had no collision so it blocked nothing before the puzzle was solved. I fixed both: I added collision to the archive and replaced the fire wall with a solid version and a burned version that switch when reality changes. Then I added checks for the archive floor and walls and for whether the player can walk through the burned hallway only after the reality change. I also added tests to check that doors, the key, the walls and checkpoints all return to their starting state after restarting the game.
-
-I also evaluated my own tests. My first sprint test passed for the wrong reason: the player ran into the exit door and a loose tolerance hid it. I moved the starting position into open space and tightened the check, so it now confirms the player covers 4.5 m in one second.
-
-These tests helped identify integration problems and gave me a way to check that changes to one system did not break other systems. After each change I re ran every team suite: game 37/37, player 31/31, Collector 28/28, Reality Manager 29/29 and visuals 10/10 all passed.
-
-While playing the game I noticed that if the player quickly looked away from an exhibit and pressed E they could still interact with the previous exhibit. This happened because the interaction system was using the target saved from the previous physics frame. I wrote an automated test that looks at an exhibit, turns away instantly and presses E. I first tried calling _update_target() at the start of _interact() but the test still failed because RayCast3D only updates once per physics frame. I added ray.force_raycast_update() before it and the test passed.
-
----
-
-### Claim 2
 
 **Competency and level:** System Interrelations at Mastered
 
@@ -192,7 +339,7 @@ The trade off I accepted is that every door listens to every GameState change ev
 
 ---
 
-### Claim 3
+### Claim 2
 
 **Competency and level:** Game Systems at Mastered
 
@@ -216,7 +363,7 @@ I asked two of my friends to play the game without giving them any instructions.
 
 ---
 
-### Claim 4
+### Claim 3
 
 **Competency and level:** Design Patterns at Mastered
 
