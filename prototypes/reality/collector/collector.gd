@@ -2,7 +2,7 @@ class_name Collector
 extends CharacterBody3D
 ## The Collector. Dormant -> Patrol -> Chase -> Search. Values from docs/game-design.md.
 
-enum State { DORMANT, PATROL, CHASE, SEARCH }
+enum State { DORMANT, PATROL, CHASE, SEARCH, HUNT }
 
 signal state_changed(new_state: State)
 
@@ -21,6 +21,20 @@ signal state_changed(new_state: State)
 @export var spawn_point_path: NodePath
 ## The Player node.                                                               
 @export var player_path: NodePath
+## Final escape: the Collector hunts the player all the way to the exit.
+@export var hunt_speed := 4.0      # faster than walking (3), slower than sprinting (4.5)
+@export var hunt_delay := 2.0      # seconds it waits before it starts running
+## Marker3D where the hunt starts (in the archive).
+@export var hunt_spawn_path: NodePath
+@export var hunt_retry_distance := 3.5
+## Marker3D at the fire breach. Used when the player respawns at the office checkpoint.
+@export var office_respawn_path: NodePath
+@export var ambush_trigger_path: NodePath
+@export var ambush_spot_path: NodePath
+@export var ambush_delay := 0.8   
+@export var hear_walk_distance := 3.1
+@export var hear_sprint_distance := 6.0
+@export var sprint_threshold := 3.5
 
 var state := State.DORMANT
 var _route: Array[Vector3] = []
@@ -41,6 +55,7 @@ var _trail: Array[Vector3] = []
 var _path_target := Vector3.ZERO
 var _direct := true
 var _repath_time := 0.0
+var _ambush_done := false
 
 @onready var _shape: CollisionShape3D = $CollisionShape3D
 @onready var _player: Node3D = get_node(player_path)  
@@ -55,8 +70,11 @@ func _ready() -> void:
 			_route_face.append(point.get_meta("face") if point.has_meta("face") else null)
 			_route_only_if.append(String(point.get_meta("only_if", "")))
 	RealityManager.reality_shifted.connect(func(_flag, _value): _sync_with_game_state())
+	GameState.changed.connect(_sync_with_game_state)
 	_go_dormant()
 	_sync_with_game_state()
+	if not ambush_trigger_path.is_empty():
+		(get_node(ambush_trigger_path) as Area3D).body_entered.connect(_on_ambush_trigger)
 
 
 func _physics_process(delta: float) -> void:
@@ -76,6 +94,8 @@ func _physics_process(delta: float) -> void:
 			_chase(delta)
 		State.SEARCH:
 			_search(delta)
+		State.HUNT:
+			_hunt(delta)
 	move_and_slide()
 
 
@@ -95,12 +115,15 @@ func _set_state(new_state: State) -> void:
 # ---------- activation ----------
 
 func _sync_with_game_state() -> void:
-	var should_be_active := GameState.collector_active()
-	if should_be_active and state == State.DORMANT:
+	if not GameState.collector_active():
+		if state != State.DORMANT:
+			_go_dormant()
+	elif GameState.final_rewritten:
+		if state != State.HUNT:
+			_start_hunt()
+	elif state == State.DORMANT:
 		_route_index = 0
 		_activate((get_node(spawn_point_path) as Node3D).global_position)
-	elif not should_be_active and state != State.DORMANT:
-		_go_dormant()
 
 
 func _activate(at: Vector3) -> void:
@@ -119,13 +142,26 @@ func _go_dormant() -> void:
 
 
 ## Called by Mehak's CheckpointManager on Retry/Restart, AFTER the player has been moved.
-func on_player_respawned(_checkpoint: String) -> void:
+func on_player_respawned(checkpoint: String) -> void:
 	_trail.clear()
 	_go_dormant()
 	if not GameState.collector_active():
 		return   # Restart: stays dormant until the fire is rewritten again
-	_route_index = _farthest_waypoint_from_player()
-	_activate(_route[_route_index])
+	if GameState.final_rewritten:
+		_start_hunt()   # same 1 s pause as the first time
+		# Start the same distance behind the player as the first time, not all the way back in the corner.
+		var back := global_position - _player.global_position
+		back.y = 0.0
+		if back.length() > hunt_retry_distance:
+			var p := _player.global_position + back.normalized() * hunt_retry_distance
+			global_position = Vector3(p.x, global_position.y, p.z)
+		return
+	if checkpoint == "office" and not office_respawn_path.is_empty():
+		_activate((get_node(office_respawn_path) as Node3D).global_position)
+		_route_index = _nearest_reachable_waypoint()
+	else:
+		_route_index = _farthest_waypoint_from_player()
+		_activate(_route[_route_index])
 	_protected_time = respawn_protection
 	print("Collector: reset after respawn, protected for %.0f s" % respawn_protection)
 
@@ -133,6 +169,9 @@ func on_player_respawned(_checkpoint: String) -> void:
 # ---------- patrol ----------
 
 func _patrol(delta: float) -> void:
+	if _can_hear_player():
+		_set_state(State.CHASE)
+		return
 	if _can_see_player(true):
 		_seen_time += delta
 		if _seen_time >= time_to_notice:
@@ -240,6 +279,40 @@ func _nearest_reachable_waypoint() -> int:
 			best = i
 	return best
 
+# ---------- final hunt ----------
+
+func _start_hunt() -> void:
+	if not hunt_spawn_path.is_empty():
+		global_position = (get_node(hunt_spawn_path) as Node3D).global_position
+	velocity = Vector3.ZERO
+	visible = true
+	_shape.set_deferred("disabled", false)
+	_protected_time = hunt_delay
+	_ambush_done = false
+	_set_state(State.HUNT)
+
+
+## Always knows where the player is. Ignores safe rooms, sight and giving up.
+func _hunt(delta: float) -> void:
+	if _protected_time > 0.0:   # short pause so the player can start running
+		velocity.x = 0.0
+		velocity.z = 0.0
+		return
+	_pursue(_player.global_position, hunt_speed, delta)
+	if _flat_distance(_player.global_position) <= capture_distance:
+		GameState.capture()
+
+## The player made it back through the fire breach: jump ahead of them, near the lobby.
+func _on_ambush_trigger(body: Node3D) -> void:
+	if body != _player or state != State.HUNT or _ambush_done or ambush_spot_path.is_empty():
+		return
+	_ambush_done = true
+	global_position = (get_node(ambush_spot_path) as Node3D).global_position
+	velocity = Vector3.ZERO
+	_repath_time = 0.0
+	_protected_time = ambush_delay
+	print("Collector: ambush")
+
 
 # ---------- sight (NEW) ----------
 
@@ -263,6 +336,14 @@ func _can_see_player(use_cone: bool) -> bool:
 	query.exclude = [get_rid()]
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	return not hit.is_empty() and hit.collider == _player
+
+func _can_hear_player() -> bool:
+	var body := _player as CharacterBody3D
+	var speed := Vector2(body.velocity.x, body.velocity.z).length()
+	var radius := hear_sprint_distance if speed > sprint_threshold else hear_walk_distance
+	if _flat_distance(_player.global_position) > radius:
+		return false
+	return _can_see_player(false)   # same wall, safe-room and protection checks as sight, but no cone
 
 
 # ---------- helpers ----------
