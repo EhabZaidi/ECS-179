@@ -15,14 +15,14 @@
 [ext_resource type="Script" uid="uid://d042blvpgn54m" path="res://world/checkpoint_manager.gd" id="13_ext"]
 [ext_resource type="Script" uid="uid://baman2nea2gf6" path="res://visuals/reality_visuals.gd" id="14_ext"]
 [ext_resource type="Script" uid="uid://bp73wyjvwd6rb" path="res://art_integration/museum_art.gd" id="15_art"]
+[ext_resource type="PackedScene" uid="uid://larset35wh52" path="res://art_integration/museum_room_assets/models/scene.glb" id="15_qhcbd"]
 [ext_resource type="PackedScene" path="res://art_integration/museum_decor.tscn" id="16_decor"]
 [ext_resource type="PackedScene" uid="uid://b3ntk6br00v10" path="res://art_integration/models/full_bookshelf.glb" id="20_hb5m1"]
 [ext_resource type="PackedScene" uid="uid://b25261u64s8pb" path="res://art_integration/models/table.glb" id="21_x5p1p"]
+[ext_resource type="PackedScene" uid="uid://3gwe4m4sne73" path="res://art_integration/museum_room_assets/models/candelabra_Brass.glb" id="candelabra_art"]
 [ext_resource type="PackedScene" path="res://art_integration/chair_desk.tscn" id="chair_desk_art"]
 [ext_resource type="PackedScene" path="res://art_integration/museum_bench.tscn" id="museum_bench_art"]
 [ext_resource type="PackedScene" path="res://art_integration/pedestal.tscn" id="pedestal_art"]
-
-[ext_resource type="PackedScene" path="res://art_integration/museum_room_assets/models/candelabra_Brass.glb" id="candelabra_art"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7"]
 size = Vector3(2, 2.5, 0.2)
@@ -276,9 +276,8 @@ mesh = SubResource("BoxMesh_26")
 
 [node name="ArtModel" parent="OfficeDesk" unique_id=1862966840 instance=ExtResource("chair_desk_art")]
 
-[node name="BrassCandelabra" parent="OfficeDesk" instance=ExtResource("candelabra_art")]
-position = Vector3(-0.65, 0.62, 0.32)
-
+[node name="BrassCandelabra" parent="OfficeDesk" unique_id=1960162093 instance=ExtResource("candelabra_art")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0.62, 0.32)
 
 [node name="ArchiveKey" type="StaticBody3D" parent="." unique_id=68058801]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 0.85, -24.8)
@@ -289,6 +288,8 @@ shape = SubResource("BoxShape3D_27")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ArchiveKey" unique_id=1737497365]
 mesh = SubResource("BoxMesh_28")
+
+[node name="Sketchfab_Scene" parent="ArchiveKey" unique_id=918266065 instance=ExtResource("15_qhcbd")]
 
 [node name="Checkpoint_office" type="Marker3D" parent="." unique_id=1134050482]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, -24.8)
@@ -389,7 +390,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0, -13.2)
 [node name="GameUI" parent="." unique_id=2126135991 instance=ExtResource("3_ext")]
 
 [node name="Player" parent="." unique_id=1635912189 instance=ExtResource("2_ext")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5393324, 0.05, -27.015446)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7699232, 0.05, -35.608284)
 game_ui_path = NodePath("../GameUI")
 
 [node name="Collector" parent="." unique_id=853072469 instance=ExtResource("4_ext")]
@@ -421,7 +422,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.55
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.35, 0, -2)
 
 [node name="ImportedModel" parent="StaticArt/Lobby/LobbyTable/Visual" index="0"]
-transform = Transform3D(0.16680601, 0, 0, 0, 0.15509057, 0, 0, 0, 0.18930781, 0.021279573, -0.54008305, 0.1072377)
+transform = Transform3D(0.16680601, 0, 0, 0, 0.15509057, 0, 0, 0, 0.18930781, 0.021279547, -0.54008305, -0.2905008)
 
 [node name="CollisionShape3D" parent="StaticArt/Lobby/LobbyTable" index="1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
@@ -446,7 +447,7 @@ width = 840.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 0, -14.25)
 
 [node name="ImportedModel" parent="StaticArt/FireGallery/FireTable/Visual" index="0"]
-transform = Transform3D(0.16680601, 0, 0, 0, 0.15509057, 0, 0, 0, 0.18930782, 0.021279573, -0.54008305, -0.62816525)
+transform = Transform3D(0.16680601, 0, 0, 0, 0.15509057, 0, 0, 0, 0.18930782, 0.021279547, -0.54008305, -0.29050076)
 
 [node name="CollisionShape3D" parent="StaticArt/FireGallery/FireTable" index="1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.215873, 0.38, -2.4347515)
