@@ -220,7 +220,8 @@ func _wall_material(texture_name: String, tint: Color) -> StandardMaterial3D:
 	mat.roughness = 0.95
 	mat.uv1_triplanar = true
 	mat.uv1_world_triplanar = true
-	mat.uv1_scale = Vector3(0.7, 0.7, 0.7)
+	mat.uv1_scale = Vector3(0.38, 0.38, 0.38)
+	mat.uv1_triplanar_sharpness = 1.0
 	return mat
 
 func _style_architecture() -> void:
@@ -229,8 +230,12 @@ func _style_architecture() -> void:
 		for room in main_map.get_children():
 			if room is CSGCombiner3D:
 				room.material_override = aged
-				if room.name == "R2_EAST_FIRE_GALLERY" and ResourceLoader.exists(MODEL_DIR + "textures/burned_wall_pattern.jpg"):
-					room.material_override = _wall_material("burned_wall_pattern", Color.WHITE)
+				if room.name in ["R2_EAST_FIRE_GALLERY", "R6_SERVICE_LOOP"] and ResourceLoader.exists(MODEL_DIR + "textures/burned_wall_pattern.jpg"):
+					var burned := _wall_material("burned_wall_pattern", Color(0.85, 0.82, 0.78))
+					burned.uv1_scale = Vector3(0.24, 0.24, 0.24)
+					burned.uv1_triplanar_sharpness = 1.0
+					burned.texture_repeat = true
+					room.material_override = burned
 	else:
 		var shell := museum.get_node_or_null("Museum") as CSGCombiner3D
 		if shell == null:
