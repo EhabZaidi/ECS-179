@@ -719,3 +719,125 @@ I set up the shared repository and Godot project, and kept the generated `.godot
 **Explanation:**
 
 My scripts use static typing, clear section headers and doc comments on public functions. Every tuning value (speeds, sight range, hearing distances, hunt timing) is an `@export`, so designers can change them in the Inspector without editing code, which is how the patrol speed was tuned in `game.tscn`. When reviewing teammates' work before merging, I checked the scene files as well as the scripts. After the art merge, this review found the player start saved inside the sealed office and several collision shapes dragged away from their objects. One of them blocked the Collector's patrol, and I fixed it and reported the issue to the artist.
+
+
+## Akshitha Rajendran
+
+**Main role:** Animation and Visuals
+
+**Sub-role:** Environmental Design
+
+**Individual responsibilities:** Original 3D modeling, visual direction, environmental storytelling, static and dynamic asset integration, materials, textures, spatial design and testing.
+
+**Collaboration:** Worked with Diego's museum layout, Ehab's reality and Collector systems and Mehak's integrated game scene to develop the museum's visual environment without compromising the existing gameplay mechanics.
+
+### Claim 1
+
+**Competency and level:** Design Context at Mastered
+
+**Evidence:**
+
+- [Original Blender models](assets)
+- [Museum models](prototypes/reality/art_integration/models)
+- [Textures](prototypes/reality/art_integration/textures)
+- [Museum art integration](prototypes/reality/art_integration/museum_art.gd)
+- [Main game scene](prototypes/reality/game.tscn)
+- [Game design document](docs/game-design.md)
+- [Asset integration PR](https://github.com/EhabZaidi/ECS-179/pull/15)
+
+**Explanation:**
+
+My responsibility was to develop the visual identity of the museum and make the environment support the narrative and gameplay of our psychological horror game. I wanted the museum to feel like an actual place with a history behind it rather than just a series of rooms the player has to walk through.
+
+I designed and modeled a large variety of museum assets in Blender including display cases, columns, benches, tables, desks, bookshelves, pedestals, picture frames, description plaques and exhibit stands. I made decisions about where each asset would be used based on the context of the room. I also created damaged versions of display cases and columns since the game revolves around rewriting reality and changing the environment.
+
+A large part of my environmental design was working on the wall and floor textures. I used marble textures, columns, traditional furniture and a red carpet in the lobby to establish what the museum normally looks like. I contrasted this with burned textures and damaged display cases in the fire gallery to communicate the destruction that took place. For the curator's office I used wooden textures, bookshelves and office furniture to make it feel more personal and different from the public exhibition areas. I also selected and positioned paintings throughout the museum based on the visual theme of each room.
+
+Rather than reusing the same textures and props throughout the museum, I created distinct environments to give each room its own visual identity while maintaining a consistent overall aesthetic.
+
+The props were also carefully positioned with both the player and the Collector's movement in mind. I considered the spacing between objects, available paths, visibility and opportunities for the player to hide. I wanted the placement of each asset to serve a visual purpose while also contributing to the gameplay and difficulty of each room.
+
+I believe this demonstrates Mastery because my design decisions were based on the genre, narrative, spatial layout and player experience rather than purely aesthetics. I used the environment as another way of telling the story while also supporting the core gameplay mechanics.
+
+---
+
+### Claim 2
+
+**Competency and level:** Evaluation and Iteration at Mastered
+
+**Evidence:**
+
+- [Museum art test scene](prototypes/reality/art_integration/museum_art_test.tscn)
+- [Museum art integration](prototypes/reality/art_integration/museum_art.gd)
+- [Main game scene](prototypes/reality/game.tscn)
+- [Asset integration PR](https://github.com/EhabZaidi/ECS-179/pull/15)
+- [Integration fixes PR](https://github.com/EhabZaidi/ECS-179/pull/20)
+
+**Explanation:**
+
+Throughout development I went through several iterations of my models, textures and environmental design. I created a separate test scene (`museum_art_test.tscn`) to evaluate the appearance, scale and positioning of my assets without directly altering the main game. This allowed me to experiment with my models and textures without interfering with the systems my teammates were still developing.
+
+One of the bigger challenges was adapting my prop placement to work with the Collector's pathing. I had to repeatedly adjust the positioning, scaling and collision of display cases, columns, benches and tables to allow both the player and the Collector to move freely while still giving the player opportunities to hide behind larger objects and break the Collector's line of sight.
+
+I also considered how the arrangement and spacing of props could affect the difficulty of each room. I iterated on these arrangements with the goal of creating a gradual increase in difficulty as the player progressed through the museum. I wanted escaping the Collector to feel challenging but not unfair due to poorly positioned objects or restricted movement.
+
+Some specific issues I worked on were display cases obstructing the Collector in the curator gallery and archive, paintings interfering with doorways and overlapping furniture. I also made several revisions to wall textures, painting sizes and furniture arrangements based on how they looked from the player's perspective.
+
+Aside from the design decisions I also had to work through technical issues such as disappearing textures, incorrect model normals and missing collisions. Integrating everything into the main game brought up additional issues that I worked with Ehab to resolve.
+
+I believe this demonstrates Mastery because my iterations went beyond improving the appearance of the game. I evaluated how my environmental design affected difficulty, enemy navigation, player movement and the overall gameplay experience and made changes accordingly.
+
+---
+
+### Claim 3
+
+**Competency and level:** System Interrelations at Developed
+
+**Evidence:**
+
+- [Museum art integration](prototypes/reality/art_integration/museum_art.gd)
+- [Main game scene](prototypes/reality/game.tscn)
+- [Models](prototypes/reality/art_integration/models)
+- [Collector scene](prototypes/reality/collector/collector.tscn)
+- [Pull Request #15](https://github.com/EhabZaidi/ECS-179/pull/15)
+- [Pull Request #20](https://github.com/EhabZaidi/ECS-179/pull/20)
+
+**Explanation:**
+
+One of the bigger challenges with my role was integrating the visual environment with systems that were being developed independently by my teammates. This required more than just importing my Blender models into Godot.
+
+For existing objects such as the archive key and the Collector I had to modify node types and scene hierarchies to accommodate the new models while maintaining their original functionality. I also had to rework collision shapes and adjust them according to the dimensions and positioning of the imported models so that interactions and movement would still work as intended.
+
+I worked with static and dynamic assets and had to consider how they would behave alongside the reality rewriting mechanic. The visuals needed to support the changes happening in the game without interfering with the existing puzzle logic.
+
+I also modeled and integrated the Collector's visual model with Ehab's existing enemy system. I had to account for the relationship between the model, its collision geometry and the existing movement and navigation behavior rather than treating the model as a separate visual object.
+
+This also applied to environmental props. For example a display case could look fine visually but still prevent the Collector from reaching the player or interfere with an exhibit interaction. I had to account for how the visual geometry, physics and interaction systems worked together.
+
+This project helped me understand how closely the visual, physics and gameplay systems are connected and how integrating new assets can require changes to several existing systems.
+
+---
+
+### Claim 4
+
+**Competency and level:** Versioning and Team Development at Developed
+
+**Evidence:**
+
+- [Model upload commit](https://github.com/EhabZaidi/ECS-179/commit/676f21b)
+- [Asset integration commit](https://github.com/EhabZaidi/ECS-179/commit/be1bffe)
+- [Museum art test scene](prototypes/reality/art_integration/museum_art_test.tscn)
+- [Pull Request #15](https://github.com/EhabZaidi/ECS-179/pull/15)
+- [Pull Request #20](https://github.com/EhabZaidi/ECS-179/pull/20)
+
+**Explanation:**
+
+I used GitHub throughout development to manage my original Blender models, exported assets, textures and Godot integration. Since the museum's environment was connected to almost every other part of the game I had to be careful about how I introduced my changes into the shared project.
+
+I intentionally developed and tested my visuals in a separate scene so my teammates could continue working on their systems without being affected by my changes. Once I was ready to integrate the visuals into the main game I had to account for changes my teammates had made to the map, puzzle systems and Collector.
+
+I ran into merge conflicts involving the main game scene and had to make decisions about which changes to preserve. My priority was maintaining a functional game even if that meant losing or reworking some of my own visual additions.
+
+I communicated with my teammates throughout the integration process and worked with Ehab to test and resolve issues with the final version of the game.
+
+This gave me experience managing a large number of visual assets within a collaborative programming project and understanding how to safely integrate my work with systems developed by other people.
