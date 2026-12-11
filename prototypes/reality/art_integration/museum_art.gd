@@ -243,6 +243,22 @@ func _style_architecture() -> void:
 		if shell == null:
 			return
 		shell.material_override = aged
+	# Puzzle walls are separate meshes, not part of the CSG room shells.
+	# Texture both intact and breached variants without touching their visibility or collision.
+	var fire_wall := aged
+	if ResourceLoader.exists(MODEL_DIR + "textures/burned_wall_pattern.jpg"):
+		fire_wall = _wall_material("burned_wall_pattern", Color(0.85, 0.82, 0.78))
+		fire_wall.uv1_scale = Vector3(0.24, 0.24, 0.24)
+	if main_map != null:
+		for wall_path in ["G1_FireWall_Intact/Wall/MeshInstance3D", "G1_FireWall_Breached/WallLeft/MeshInstance3D", "G1_FireWall_Breached/WallRight/MeshInstance3D", "G1_FireWall_Breached/WallTop/MeshInstance3D"]:
+			_apply_wall_finish(main_map, wall_path, fire_wall)
+		_apply_wall_finish(main_map, "G3_OfficeWall_Sealed/Wall/MeshInstance3D", aged)
+	else:
+		for wall_path in ["G1_WallIntact/Wall/MeshInstance3D", "G1_WallBreached/WallLeft/MeshInstance3D", "G1_WallBreached/WallRight/MeshInstance3D", "G1_WallBreached/WallTop/MeshInstance3D"]:
+			_apply_wall_finish(museum, wall_path, fire_wall)
+	# The archive barrier is a separate interactive door. Its wall-like finish
+	# should match the surrounding gallery while retaining its original script.
+	_apply_wall_finish(museum, "ArchiveDoor_G2/MeshInstance3D", aged)
 	# Thin visual-only planes cover the existing floor without changing physics.
 	_floor_surface("MainFloorArt", Vector3(0, 0.008, -19), Vector2(8.0, 38.0), "stone_floor", Color(0.92, 0.89, 0.84))
 	_floor_surface("OfficeFloorArt", Vector3(6.65, 0.008, -25), Vector2(4.7, 5.0), "stone_floor", Color(0.86, 0.80, 0.71))
@@ -268,6 +284,11 @@ func _style_architecture() -> void:
 			light.light_color = colors[light_name]
 			light.light_energy = 1.15
 
+
+func _apply_wall_finish(root: Node3D, path: String, finish: StandardMaterial3D) -> void:
+	var wall_mesh := root.get_node_or_null(path) as MeshInstance3D
+	if wall_mesh != null:
+		wall_mesh.material_override = finish
 
 func _optional_surface_material(file_name: String, fallback: Color, uv_scale: Vector3) -> StandardMaterial3D:
 	var mat := StandardMaterial3D.new()
