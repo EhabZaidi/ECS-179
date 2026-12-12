@@ -129,14 +129,17 @@ Roles and subroles are from our initial plan. The task schedule is in [docs/team
 
 **Specific work:**
 - Built the museum map: lobby, fire gallery, curator gallery, curator's office, archive and service corridor, with floors, walls, doorways and room lights.
+- Provided the game with realistic sound effects and ambience with the objective of making it a more inmersive experience and enhancing the factor of horror that the game attempts to deliver.
 
-**Source files:** [map/world.tscn](prototypes/reality/map/world.tscn) (current version in the game), [original map project](prototypes/map)
+**Source files:** [map/world.tscn](prototypes/reality/map/world.tscn) (current version in the game), [original map project](prototypes/map) [audio files](prototypes/reality/sfx)
 
-**Pull requests:** [#8 Map](https://github.com/EhabZaidi/ECS-179/pull/8)
+**Pull requests:** [#8 Map](https://github.com/EhabZaidi/ECS-179/pull/8) [#26 Game with audio](https://github.com/EhabZaidi/ECS-179/pull/26)
 
-**Key commits:** [basic map added](https://github.com/EhabZaidi/ECS-179/commit/3edadb7), [map project](https://github.com/EhabZaidi/ECS-179/commit/3c2fc84), [small fix](https://github.com/EhabZaidi/ECS-179/commit/ca33cc9)
+**Key commits:** [basic map added](https://github.com/EhabZaidi/ECS-179/commit/3edadb7), [map project](https://github.com/EhabZaidi/ECS-179/commit/3c2fc84), [small fix](https://github.com/EhabZaidi/ECS-179/commit/ca33cc9) [game with audio](https://github.com/EhabZaidi/ECS-179/commit/190eb1a)
 
-**Testing and iteration:** *(Diego: add your audio work, playtesting of the layout and any iteration here.)*
+**Testing and iteration:** [map/world.tscn](prototypes/reality/map/world.tscn) is a more advanced version of the initial map, which initially consisted in the layout with light to make visualization easier. The version currently available added sections of the map that would vary according to the actions of the player.
+
+Audio testing was performed implementing it in one of the versions closest to the final one and playing it, since audio is not a part of the design in which any other members of the group relies a lot to do their part.
 
 ### Omar Odeh: Technical Artist / Player Onboarding and Tutorial Design
 
@@ -841,3 +844,76 @@ I ran into merge conflicts involving the main game scene and had to make decisio
 I communicated with my teammates throughout the integration process and worked with Ehab to test and resolve issues with the final version of the game.
 
 This gave me experience managing a large number of visual assets within a collaborative programming project and understanding how to safely integrate my work with systems developed by other people.
+
+
+## Diego Sanz
+
+**Main role:** Procedural content design
+
+**Sub-role:** Audio
+
+**Individual responsibilities:** Map layout, design and transformations; audio implementation.
+
+**Collaboration:** The first phase of my work involved me having to design a baseline for other group members to work, but the more advanced the creation of the map became, the more I benefitted from collaboration with my peers. When that part was done and all I had left was sound implementation, I completely relied on the structures that the rest of the group had created to be able to do my job correctly and test it easily.
+
+### Claim 1
+
+**Competency and level:** Debugging and Testing at Developed
+
+**Evidence:**
+
+- [Capture screen audio moved to `open_capture_screen()` to fix respawn-trigger bug](prototypes/reality/scripts/capture_screen.gd)
+- [Pickup audio reference fix on `DescriptionPickup` and `ArchiveKey`](prototypes/reality/systems/description_pickup.gd)
+- [Inventory state separation fixing "Back to Inventory" double-trigger](prototypes/reality/scripts/inventory.gd)
+- [Commit history showing audio integration and bug fixes](https://github.com/EhabZaidi/ECS-179/pull/26)
+
+**Explanation:**
+
+I systematically investigated and resolved several runtime failures while integrating audio across the player, NPC, pickups, and UI systems.
+
+When implementing the capture/lose sound effect, testing showed that the sound only played when the player respawned rather than when they were caught. By tracing the capture and respawn lifecycle across `Collector`, `Player`, and the capture screen, I determined that tying the sound to the player/NPC flow conflicted with reset behavior and moved the trigger to `open_capture_screen()` on the capture screen `CanvasLayer` instead.
+
+When adding pickup sounds to `DescriptionPickup` and `ArchiveKey`, both failed silently. Rather than guessing, I added targeted runtime logging inside `interact()` to inspect both the `AudioStreamPlayer` reference and its `stream` property. The log output showed that both were `null` at runtime even though the node and audio file existed in the scene, which isolated the failure to `@onready` scene-tree path resolution rather than audio bus or import settings. I then resolved the reference issue and verified playback in-game.
+
+I also diagnosed a UI state bug where clicking "Back to Inventory" from a description view re-triggered the inventory-open sound. By tracing how visibility and open state were handled, I separated the overall inventory open state from the description-view state so returning to the inventory no longer replays the open cue.
+
+---
+
+### Claim 2
+
+**Competency and level:** Interaction Design at Developed
+
+**Evidence:**
+
+- [Player footstep cadence tied to walk/sprint speed and grounded state](prototypes/reality/player/player.gd)
+- [Collector audio feedback distinguishing active threat states from patrol/dormant](prototypes/reality/collector/collector.gd)
+- [Inventory audio distinguishing open, description reading, and general button presses](prototypes/reality/scripts/inventory.gd)
+- [Capture screen audio cue on player loss](prototypes/reality/scripts/capture_screen.gd)
+
+**Explanation:**
+
+I designed and implemented audio feedback across gameplay and UI interactions so players receive clear, responsive cues about movement, enemy threat level, and menu actions without relying solely on visuals.
+
+For player movement, I tied randomized footstep sounds to a step interval that only fires while the player is grounded, moving, and not in a menu, with a faster cadence when sprinting than when walking. This gives immediate tactile feedback for movement speed and aligns with the Collector's hearing mechanics. For enemy encounters, I attached 3D positional noise to the Collector only during `CHASE`, `SEARCH`, and `HUNT` states (silencing it in `PATROL` and `DORMANT`), so players can read when they have been detected and gauge the enemy's proximity in 3D space.
+
+In the UI, I iterated on the inventory audio after testing revealed two interaction issues: returning from a description view via "Back to Inventory" was re-triggering the inventory-open sound, and description reads needed to feel distinct from standard button clicks. I separated inventory open state from description-view state so "Back to Inventory" no longer replays the open cue, and routed the description action to its own `AudioStreamPlayer` while keeping other inventory buttons on a shared click sound.
+
+---
+
+### Claim 3
+
+**Competency and level:** Game Design Reasoning at Developed
+
+**Evidence:**
+
+- [Museum level scene and spatial layout (`game.tscn` / `museum.tscn`)](prototypes/map/world.tscn)
+- [Initial museum layout sketch / design document](docs/museum-layout.md)
+- [Dynamic world structures responding to player actions](prototypes/reality/game.tscn)
+
+**Explanation:**
+
+I translated our initial concept of a museum setting into a playable 3D level with dimensions, sightlines, and dynamic structures designed to support exploration, puzzle solving, and stealth/chase encounters, while also being mindful of keeping the layout realistic at the same time as comfortable.
+
+To turn the concept into a functional space, I calibrated room sizes, hallway widths, and object placement to the game's movement and interaction metrics, ensuring doors were wide enough to navigate smoothly while sprinting or evading the Collector, yet within the realm of realistic proportions, which would also give corners and sightlines tactical value. Rather than building a linear set of rooms, I organized the layout to encourage spatial orientation and backtracking between exhibits, safe areas, and key objectives.
+
+I also integrated structures within the museum that change in response to player actions (such as doors unlocking or environmental elements shifting as puzzles are solved and items are collected). Tying physical changes in the map to player progression makes the environment feel reactive and communicates progress spatially—opening new routes and altering how the player navigates the museum without relying solely on text prompts.
